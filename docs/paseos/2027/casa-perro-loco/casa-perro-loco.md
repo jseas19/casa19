@@ -20,7 +20,7 @@
 
 ## Sobre la casa y destacados
 
-- **Cerca de Playa Blanca:** Playa Blanca está a poca distancia a pie, a unos **2 minutos caminando** desde la casa.
+- **Cerca de Playa Blanca:** Según el resumen automático de Airbnb, Playa Blanca está a "2 minutos a pie"; **sin embargo**, las coordenadas reales y la dirección (*500 m suroeste de la plaza de deportes de Paraíso*) ubican la casa en el pueblo de Paraíso, a unos **3 km (~6–8 minutos en carro)** de Playa Blanca. *(Conviene confirmar con Roger y Cristina si la ubicación exacta es el pin en Paraíso o más cerca de la costa).*
 - **Piscina infinita privada de agua salada:** Terraza techada en madera con vista a la vegetación y piscina infinita privada de agua salada, ideal para refrescarse al volver de la playa.
 - **Anfitriones atentos y serviciales:** Roger y Cristina cuentan con excelentes reseñas por sus respuestas rápidas y sus recomendaciones locales.
 
@@ -43,7 +43,7 @@
 
 ## Dinámica diaria del viaje
 
-- **6:00 AM – 8:30 AM:** Mañana tranquila para ti (café en la terraza, piscina o caminata temprana a Playa Blanca).
+- **6:00 AM – 8:30 AM:** Mañana tranquila para ti (café en la terraza, piscina o caminata matutina por los alrededores de Paraíso).
 - **8:30 AM – 10:00 AM:** Desayuno en la casa *(encargada: tu esposa)*.
 - **10:00 AM – 12:30 PM / 1:00 PM:** Descanso y disfrute de la piscina infinita y la casa.
 - **12:30 PM – 5:45 PM:** Salida a almorzar a una **soda tradicional o restaurante local accesible con buenas reseñas** + visita a **una playa diferente cada día** hasta el atardecer.
@@ -55,7 +55,7 @@
 
 | Día | Almuerzo (Plan A / Plan B) | Playa (Plan A / Plan B) | Distancia aprox. desde Casa Paraíso |
 | :--- | :--- | :--- | :---: |
-| **Vie. 8 ene** | **A:** Fogón Típico Santacruceño *(Soda La Salvadita)*<br>**B:** Sodas del Mercado Municipal *(Santa Cruz)* | **A:** Playa Blanca<br>**B:** Playa Junquillal | 2 min a pie / 10 min |
+| **Vie. 8 ene** | **A:** Fogón Típico Santacruceño *(Soda La Salvadita)*<br>**B:** Sodas del Mercado Municipal *(Santa Cruz)* | **A:** Playa Blanca<br>**B:** Playa Junquillal | 6–10 min en carro |
 | **Sáb. 9 ene** | **A:** Restaurante Latino *(Playa Negra)*<br>**B:** Grill Alvarito Q Tuanis *(27 de Abril)* | **A:** Playa Callejones<br>**B:** Playa Negra | 10–15 min |
 | **Dom. 10 ene** | **A:** Soda El Guanacaste *(Villarreal)*<br>**B:** Soda Las Palmas *(Villarreal)* | **A:** Playa Avellanas<br>**B:** Playa Langosta | 25–35 min |
 | **Lun. 11 ene** | **A:** Soda Victoria *(Marbella)*<br>**B:** Soda Casa de Doña Marta *(Ostional)* | **A:** Playa San Juanillo<br>**B:** Playa Marbella | 25–45 min |
@@ -74,8 +74,8 @@
   - **Compras:** Hacer el súper grande en Santa Cruz (Auto Mercado, Maxi Palí o similar) para llevar todos los ingredientes de desayunos y cenas.
 - **2:00 PM (Check-in):** Llegada a Casa Paraíso, instalarse y estrenar la piscina infinita de agua salada.
 - **4:30 PM – 5:45 PM (Playa del día):**
-  - **Playa — Opción A:** **Playa Blanca** *(a 2 minutos caminando de la casa)* — arena clara y ambiente súper tranquilo para el primer atardecer sin volver a usar el carro.
-  - **Playa — Opción B:** **Playa Junquillal** *(~5–10 min en carro)* — extensa, muy natural, casi sin gente y con atardeceres espectaculares.
+  - **Playa — Opción A:** **Playa Blanca** *(~3 km / 6–8 min en carro hacia el oeste por la calle de Playa Blanca)* — arena clara y ambiente súper tranquilo para el primer atardecer.
+  - **Playa — Opción B:** **Playa Junquillal** *(~4–5 km / 8–10 min en carro)* — extensa, muy natural, casi sin gente y con atardeceres espectaculares.
 - **Noche:** Cena en casa preparada por ti.
 
 ---
@@ -137,7 +137,7 @@
 ---
 
 ### Día 6 — Miércoles 13 de enero (Regreso a Santo Domingo, Heredia)
-- **6:30 AM – 9:30 AM:** Café en la terraza, último ratito en la piscina o caminata corta a Playa Blanca, desayuno de tu esposa y recoger todo.
+- **6:30 AM – 9:30 AM:** Café en la terraza, último ratito en la piscina, desayuno de tu esposa y recoger todo.
 - **Antes de las 10:00 AM:** Check-out.
 - **12:00 PM – 1:00 PM (Almuerzo en ruta de regreso):**
   - **Opción A:** **Santa Cruz** *(Fogón Típico Santacruceño / Soda La Salvadita o Mercado Municipal, si no pasaron el primer día)*.
@@ -160,4 +160,5 @@
 - [x] Confirmar el mes exacto de 2027 (*enero de 2027*)
 - [x] Definir horario de check-in (vie. 8 ene, desde las 14:00) y check-out (mié. 13 ene, antes de las 10:00)
 - [x] Definir plan de comidas y actividades por día (con Plan A y Plan B en cada restaurante y playa)
+- [ ] Confirmar con Roger y Cristina el pin exacto de la casa (para verificar si está en Paraíso a ~6–8 min en carro de Playa Blanca o más cerca de la costa)
 - [ ] Hacer lista de compras para desayunos (esposa) y cenas (tú) antes de pasar al súper en Santa Cruz
