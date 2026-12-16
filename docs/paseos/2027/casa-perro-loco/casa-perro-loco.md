@@ -43,11 +43,11 @@
 
 ## Dinámica diaria del viaje
 
-- **6:00 AM – 8:30 AM:** Mañana tranquila para ti (café en la terraza, piscina o caminata matutina por los alrededores de Paraíso).
-- **8:30 AM – 10:00 AM:** Desayuno en la casa *(encargada: tu esposa)*.
+- **6:00 AM – 8:30 AM:** Mañana tranquila para **Jeffry** (café en la terraza, piscina o caminata matutina por los alrededores de Paraíso) mientras **Ilse** descansa un poco más.
+- **8:30 AM – 10:00 AM:** Desayuno en la casa *(encargada: **Ilse**)*.
 - **10:00 AM – 12:30 PM / 1:00 PM:** Descanso y disfrute de la piscina infinita y la casa.
 - **12:30 PM – 5:45 PM:** Salida a almorzar a una **soda tradicional o restaurante local accesible con buenas reseñas** + visita a **una playa diferente cada día** hasta el atardecer.
-- **6:30 PM en adelante:** Regreso a la casa y cena *(encargado: tú)*.
+- **6:30 PM en adelante:** Regreso a la casa y cena *(encargado: **Jeffry**)*.
 
 ---
 
@@ -78,14 +78,14 @@
   - **Playa — Opción A:** **Playa Blanca** *(~3 km / 6–8 min en carro hacia el oeste por la calle de Playa Blanca)* — arena clara y ambiente súper tranquilo para el primer atardecer.
   - **Playa — Opción B:** **Playa Junquillal** *(~4–5 km / 8–10 min en carro)* — extensa, muy natural, casi sin gente y con atardeceres espectaculares.
   - **Playa — Opción C:** **Playa Callejones** *(~4–5 km / 8–12 min en carro por Carret. Callejones)* — bonita, calmada y muy cerca de la casa.
-- **Noche:** Cena en casa preparada por ti.
+- **Noche:** Cena en casa preparada por **Jeffry**.
 
 ---
 
 ### Día 2 — Sábado 9 de enero (Zona cercana: Playa Negra / 27 de Abril)
 > *Día cercano (10–20 min en carro) para descansar del manejo largo del día anterior.*
 
-- **6:00 AM – 12:30 PM:** Tu mañana tranquila, desayuno preparado por tu esposa y piscina en casa.
+- **6:00 AM – 12:30 PM:** Mañana tranquila para Jeffry, desayuno preparado por **Ilse** y piscina en casa.
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Restaurante Latino** *(Playa Negra / Los Pargos, ~10–15 min)* — ambiente estilo soda con las "3 B" para zona de playa; destacan el arroz con camarones, pescado a la plancha y pargo entero.
   - **Restaurante — Opción B:** **Grill Alvarito Q Tuanis** *(27 de Abril, ~15 min)* — bar-restaurante típico guanacasteco muy bien valorado por su sabor casero y precios justos.
@@ -94,14 +94,14 @@
   - **Playa — Opción A:** **Playa Callejones** *(~10–12 min)* — amplia, calmada y muy bonita para bañarse y caminar.
   - **Playa — Opción B:** **Playa Negra** *(~12–15 min)* — famosa por sus formaciones rocosas, pozas en marea baja y ambiente de surf para ver el atardecer.
   - **Playa — Opción C:** **Playa Lagartillo** *(~18–20 min, entre Playa Negra y Avellanas)* — tesoro escondido muy poco concurrido con pozas de marea y sensación de playa privada *(recomendable vehículo alto/SUV)*.
-- **6:00 PM:** Regreso corto a Casa Paraíso (~15–20 min) y cena preparada por ti.
+- **6:00 PM:** Regreso corto a Casa Paraíso (~15–20 min) y cena preparada por **Jeffry**.
 
 ---
 
 ### Día 3 — Domingo 10 de enero (Ruta Norte cercana: Villarreal / Avellanas)
 > *Almuerzo 100% tico y económico en Villarreal + tarde en playa amplia y muy fotogénica.*
 
-- **6:00 AM – 12:30 PM:** Mañana relajada, desayuno en casa y piscina.
+- **6:00 AM – 12:30 PM:** Mañana relajada, desayuno preparado por **Ilse** y piscina.
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Soda El Guanacaste** *(Villarreal, ~30 min)* — clásica soda de carretera con mesas de madera, porciones generosas y precios excelentes (casados, pescado al ajillo, arroz con camarones y empanadas).
   - **Restaurante — Opción B:** **Soda Las Palmas** *(Villarreal, ~30 min)* — ambiente familiar, buen parqueo, servicio rápido y comida típica abundante.
@@ -110,14 +110,14 @@
   - **Playa — Opción A:** **Playa Avellanas** *(~15 min desde Villarreal / ~25 min de vuelta por Los Pargos)* — extensa, arena clara, sendero de manglar y excelente atardecer.
   - **Playa — Opción B:** **Playa Langosta** *(~15 min desde Villarreal, al sur de Tamarindo)* — más tranquila que Tamarindo, con estero, buena sombra y vista abierta al atardecer.
   - **Playa — Opción C:** **Playa Grande** *(~25 min desde Villarreal, al norte de Tamarindo)* — playa enorme y muy natural dentro del parque marino, ideal para caminar y ver un atardecer amplio sin el bullicio del centro de Tamarindo.
-- **6:00 PM:** Regreso a Casa Paraíso (~25–45 min según la playa) y cena preparada por ti.
+- **6:00 PM:** Regreso a Casa Paraíso (~25–45 min según la playa) y cena preparada por **Jeffry**.
 
 ---
 
 ### Día 4 — Lunes 11 de enero (Ruta Sur escénica: Marbella / San Juanillo)
 > *En enero es plena época seca, por lo que los caminos costeros hacia el sur suelen estar en muy buen estado (igual conviene confirmar con Roger y Cristina antes de salir).*
 
-- **6:00 AM – 12:00 PM:** Mañana en casa, desayuno y piscina *(salir tipo 12:00–12:15 PM para aprovechar bien la tarde)*.
+- **6:00 AM – 12:00 PM:** Mañana en casa, desayuno preparado por **Ilse** y piscina *(salir tipo 12:00–12:15 PM para aprovechar bien la tarde)*.
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Soda Victoria** *(calle principal de Marbella, ~25–30 min al sur)* — parada clásica de locales y surfistas con casados, picadillos y comida típica tica a precio justo.
   - **Restaurante — Opción B:** **Soda Casa de Doña Marta** *(Ostional, ~15 min al sur de San Juanillo)* — cocina casera muy elogiada por sus casados, fajitas, frescos naturales y salsa picante casera.
@@ -126,14 +126,14 @@
   - **Playa — Opción A:** **Playa San Juanillo** *(~40 min de la casa)* — dos bahías de arena blanca divididas por una península rocosa, aguas turquesa muy tranquilas ideales para nadar o hacer snorkel y vista increíble al atardecer.
   - **Playa — Opción B:** **Playa Marbella** *(~25–30 min de la casa)* — más cercana, amplia, virgen y con muy poca gente si prefieren manejar menos.
   - **Playa — Opción C:** **Playa Pitahaya** *(~25 min al sur de Paraíso)* — playa amplia y virgen enmarcada por acantilados y vegetación, prácticamente solitaria para desconexión total.
-- **5:30 PM:** Regreso a Casa Paraíso (~25–45 min; recomendable salir al caer el sol para evitar manejar tramos de lastre de noche) y cena preparada por ti.
+- **5:30 PM:** Regreso a Casa Paraíso (~25–45 min; recomendable salir al caer el sol para evitar manejar tramos de lastre de noche) y cena preparada por **Jeffry**.
 
 ---
 
 ### Día 5 — Martes 12 de enero (Excursión Norte: Brasilito / Conchal)
 > *Cierre del viaje con broche de oro en una de las playas más famosas de Guanacaste (~50–55 min por carretera asfaltada).*
 
-- **6:00 AM – 12:00 PM:** Última mañana larga de piscina y desayuno en casa.
+- **6:00 AM – 12:00 PM:** Última mañana larga de piscina y desayuno preparado por **Ilse**.
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Soda Brasilito** *(frente a la plaza de fútbol de Brasilito, ~50–55 min)* — la soda más famosa y mejor reseñada del pueblo; porciones grandes de casados, arroz con pollo y arroz con mariscos a precios locales.
   - **Restaurante — Opción B:** **Soda El Coco** *(a pasos de la arena en Brasilito)* — negocio familiar muy acogedor con excelente ceviche y casados económicos.
@@ -142,12 +142,12 @@
   - **Playa — Opción A:** **Playa Conchal** *(10–15 min caminando por la arena desde el extremo sur de Brasilito)* — arena de conchitas trituradas y agua turquesa cristalina; perfecta para nadar y despedir el viaje.
   - **Playa — Opción B:** **Playa Flamingo** *(~10 min al norte de Brasilito)* — arena blanca muy fina, bahía amplia y agua calmada.
   - **Playa — Opción C:** **Playa Penca** *(~15 min al norte de Brasilito, por Potrero)* — cala escondida de arena blanca y aguas muy tranquilas *(o **Playa Junquillal** a 10 min de Casa Paraíso si ese día prefieren manejar poco)*.
-- **5:45 PM:** Regreso a Casa Paraíso (~50–60 min) y cena de despedida preparada por ti.
+- **5:45 PM:** Regreso a Casa Paraíso (~50–60 min) y cena de despedida preparada por **Jeffry**.
 
 ---
 
 ### Día 6 — Miércoles 13 de enero (Regreso a Santo Domingo, Heredia)
-- **6:30 AM – 9:30 AM:** Café en la terraza, último ratito en la piscina, desayuno de tu esposa y recoger todo.
+- **6:30 AM – 9:30 AM:** Café en la terraza, último ratito en la piscina, desayuno preparado por **Ilse** y recoger todo.
 - **Antes de las 10:00 AM:** Check-out.
 - **12:00 PM – 1:00 PM (Almuerzo en ruta de regreso):**
   - **Opción A:** **Santa Cruz** *(Fogón Típico Santacruceño / Soda La Salvadita o Mercado Municipal, si no pasaron el primer día)*.
@@ -172,4 +172,4 @@
 - [x] Definir horario de check-in (vie. 8 ene, desde las 14:00) y check-out (mié. 13 ene, antes de las 10:00)
 - [x] Definir plan de comidas y actividades por día (con Opciones A, B y C en cada restaurante y playa)
 - [ ] Confirmar con Roger y Cristina el pin exacto de la casa (para verificar si está en Paraíso a ~6–8 min en carro de Playa Blanca o más cerca de la costa)
-- [ ] Hacer lista de compras para desayunos (esposa) y cenas (tú) antes de pasar al súper en Santa Cruz
+- [ ] Hacer lista de compras para desayunos (**Ilse**) y cenas (**Jeffry**) antes de pasar al súper en Santa Cruz
