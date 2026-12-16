@@ -51,16 +51,16 @@
 
 ---
 
-## Resumen de rutas (Plan A y Plan B)
+## Resumen de rutas (Opciones A, B y C)
 
-| Día | Almuerzo (Plan A / Plan B) | Playa (Plan A / Plan B) | Distancia aprox. desde Casa Paraíso |
+| Día | Almuerzo (Opciones A / B / C) | Playa (Opciones A / B / C) | Distancia aprox. desde Casa Paraíso |
 | :--- | :--- | :--- | :---: |
-| **Vie. 8 ene** | **A:** Fogón Típico Santacruceño *(Soda La Salvadita)*<br>**B:** Sodas del Mercado Municipal *(Santa Cruz)* | **A:** Playa Blanca<br>**B:** Playa Junquillal | 6–10 min en carro |
-| **Sáb. 9 ene** | **A:** Restaurante Latino *(Playa Negra)*<br>**B:** Grill Alvarito Q Tuanis *(27 de Abril)* | **A:** Playa Callejones<br>**B:** Playa Negra | 10–15 min |
-| **Dom. 10 ene** | **A:** Soda El Guanacaste *(Villarreal)*<br>**B:** Soda Las Palmas *(Villarreal)* | **A:** Playa Avellanas<br>**B:** Playa Langosta | 25–35 min |
-| **Lun. 11 ene** | **A:** Soda Victoria *(Marbella)*<br>**B:** Soda Casa de Doña Marta *(Ostional)* | **A:** Playa San Juanillo<br>**B:** Playa Marbella | 25–45 min |
-| **Mar. 12 ene** | **A:** Soda Brasilito *(Brasilito)*<br>**B:** Soda El Coco *(Brasilito)* | **A:** Playa Conchal<br>**B:** Playa Flamingo *(o Junquillal si prefieren cerca)* | 50–55 min *(o 10 min)* |
-| **Mié. 13 ene** | **A:** Santa Cruz *(Soda La Salvadita / Mercado)*<br>**B:** Soda en ruta *(Limonal / Esparza / Orotina)* | Regreso al GAM | ~4 h 30 min |
+| **Vie. 8 ene** | **A:** Fogón Típico Santacruceño *(Soda La Salvadita)*<br>**B:** Sodas del Mercado Municipal *(Santa Cruz)*<br>**C:** Marisquería y Taberna La Flaca *(Paraíso)* | **A:** Playa Blanca<br>**B:** Playa Junquillal<br>**C:** Playa Callejones | 6–12 min en carro |
+| **Sáb. 9 ene** | **A:** Restaurante Latino *(Playa Negra)*<br>**B:** Grill Alvarito Q Tuanis *(27 de Abril)*<br>**C:** Soda Las Delicias *(27 de Abril)* | **A:** Playa Callejones<br>**B:** Playa Negra<br>**C:** Playa Lagartillo | 10–20 min |
+| **Dom. 10 ene** | **A:** Soda El Guanacaste *(Villarreal)*<br>**B:** Soda Las Palmas *(Villarreal)*<br>**C:** La Cuchara del Sabor *(Villarreal)* | **A:** Playa Avellanas<br>**B:** Playa Langosta<br>**C:** Playa Grande | 25–45 min |
+| **Lun. 11 ene** | **A:** Soda Victoria *(Marbella)*<br>**B:** Soda Casa de Doña Marta *(Ostional)*<br>**C:** Soda Yosis *(Ostional)* | **A:** Playa San Juanillo<br>**B:** Playa Marbella<br>**C:** Playa Pitahaya | 25–45 min |
+| **Mar. 12 ene** | **A:** Soda Brasilito *(Brasilito)*<br>**B:** Soda El Coco *(Brasilito)*<br>**C:** Soda La Marimba *(Brasilito)* | **A:** Playa Conchal<br>**B:** Playa Flamingo<br>**C:** Playa Penca *(o Junquillal si prefieren cerca)* | 50–60 min *(o 10 min)* |
+| **Mié. 13 ene** | **A:** Santa Cruz *(Soda La Salvadita / Mercado)*<br>**B:** Soda en ruta *(Limonal / Esparza)*<br>**C:** Sodas y fruterías en Orotina | Regreso al GAM | ~4 h 30 min |
 
 ---
 
@@ -71,26 +71,30 @@
 - **12:30 PM (Almuerzo + Supermercado en Santa Cruz):**
   - **Restaurante — Opción A:** **Fogón Típico Santacruceño (Soda La Salvadita)** *(25 m sureste de Plaza Los Mangos, Santa Cruz)* — cocina de leña guanacasteca, casados, olla de carne, gallina achiotada, chorreadas y frescos naturales a precios muy accesibles.
   - **Restaurante — Opción B:** **Sodas del Mercado Municipal de Santa Cruz** *(centro de Santa Cruz)* — comida tica auténtica recién hecha (casados, picadillos, gallo pinto) a precios muy económicos.
+  - **Restaurante — Opción C:** **Marisquería y Taberna La Flaca** *(Paraíso, 350 m sur de la plaza de deportes, a ~2 min de Casa Paraíso)* — ~4.8★, mariscos frescos, ambiente de pueblo y precios accesibles; ideal si prefieren hacer solo el súper en Santa Cruz y almorzar ya llegando a Paraíso.
   - **Compras:** Hacer el súper grande en Santa Cruz (Auto Mercado, Maxi Palí o similar) para llevar todos los ingredientes de desayunos y cenas.
 - **2:00 PM (Check-in):** Llegada a Casa Paraíso, instalarse y estrenar la piscina infinita de agua salada.
 - **4:30 PM – 5:45 PM (Playa del día):**
   - **Playa — Opción A:** **Playa Blanca** *(~3 km / 6–8 min en carro hacia el oeste por la calle de Playa Blanca)* — arena clara y ambiente súper tranquilo para el primer atardecer.
   - **Playa — Opción B:** **Playa Junquillal** *(~4–5 km / 8–10 min en carro)* — extensa, muy natural, casi sin gente y con atardeceres espectaculares.
+  - **Playa — Opción C:** **Playa Callejones** *(~4–5 km / 8–12 min en carro por Carret. Callejones)* — bonita, calmada y muy cerca de la casa.
 - **Noche:** Cena en casa preparada por ti.
 
 ---
 
 ### Día 2 — Sábado 9 de enero (Zona cercana: Playa Negra / 27 de Abril)
-> *Día cercano (10–15 min en carro) para descansar del manejo largo del día anterior.*
+> *Día cercano (10–20 min en carro) para descansar del manejo largo del día anterior.*
 
 - **6:00 AM – 12:30 PM:** Tu mañana tranquila, desayuno preparado por tu esposa y piscina en casa.
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Restaurante Latino** *(Playa Negra / Los Pargos, ~10–15 min)* — ambiente estilo soda con las "3 B" para zona de playa; destacan el arroz con camarones, pescado a la plancha y pargo entero.
   - **Restaurante — Opción B:** **Grill Alvarito Q Tuanis** *(27 de Abril, ~15 min)* — bar-restaurante típico guanacasteco muy bien valorado por su sabor casero y precios justos.
+  - **Restaurante — Opción C:** **Soda Las Delicias / Soda Mil Delicias** *(Las Delicias, 27 de Abril, ~15 min)* — soda 100% tradicional con casados abundantes, sazón casera y precios muy económicos.
 - **2:30 PM – 5:45 PM (Playa del día):**
-  - **Playa — Opción A:** **Playa Callejones** *(~10–15 min)* — amplia, calmada y muy bonita para bañarse y caminar.
+  - **Playa — Opción A:** **Playa Callejones** *(~10–12 min)* — amplia, calmada y muy bonita para bañarse y caminar.
   - **Playa — Opción B:** **Playa Negra** *(~12–15 min)* — famosa por sus formaciones rocosas, pozas en marea baja y ambiente de surf para ver el atardecer.
-- **6:00 PM:** Regreso corto a Casa Paraíso (~15 min) y cena preparada por ti.
+  - **Playa — Opción C:** **Playa Lagartillo** *(~18–20 min, entre Playa Negra y Avellanas)* — tesoro escondido muy poco concurrido con pozas de marea y sensación de playa privada *(recomendable vehículo alto/SUV)*.
+- **6:00 PM:** Regreso corto a Casa Paraíso (~15–20 min) y cena preparada por ti.
 
 ---
 
@@ -100,11 +104,13 @@
 - **6:00 AM – 12:30 PM:** Mañana relajada, desayuno en casa y piscina.
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Soda El Guanacaste** *(Villarreal, ~30 min)* — clásica soda de carretera con mesas de madera, porciones generosas y precios excelentes (casados, pescado al ajillo, arroz con camarones y empanadas).
-  - **Restaurante — Opción B:** **Soda Las Palmas** *(o La Cuchara del Sabor, Villarreal, ~30 min)* — ambiente familiar, buen parqueo, servicio rápido y casados tradicionales con frescos naturales.
+  - **Restaurante — Opción B:** **Soda Las Palmas** *(Villarreal, ~30 min)* — ambiente familiar, buen parqueo, servicio rápido y comida típica abundante.
+  - **Restaurante — Opción C:** **La Cuchara del Sabor** *(Villarreal, ~30 min)* — soda familiar muy limpia y frecuentada por locales, ideal para casados del día con frescos naturales.
 - **2:30 PM – 5:45 PM (Playa del día):**
   - **Playa — Opción A:** **Playa Avellanas** *(~15 min desde Villarreal / ~25 min de vuelta por Los Pargos)* — extensa, arena clara, sendero de manglar y excelente atardecer.
   - **Playa — Opción B:** **Playa Langosta** *(~15 min desde Villarreal, al sur de Tamarindo)* — más tranquila que Tamarindo, con estero, buena sombra y vista abierta al atardecer.
-- **6:00 PM:** Regreso a Casa Paraíso (~25–35 min) y cena preparada por ti.
+  - **Playa — Opción C:** **Playa Grande** *(~25 min desde Villarreal, al norte de Tamarindo)* — playa enorme y muy natural dentro del parque marino, ideal para caminar y ver un atardecer amplio sin el bullicio del centro de Tamarindo.
+- **6:00 PM:** Regreso a Casa Paraíso (~25–45 min según la playa) y cena preparada por ti.
 
 ---
 
@@ -115,10 +121,12 @@
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Soda Victoria** *(calle principal de Marbella, ~25–30 min al sur)* — parada clásica de locales y surfistas con casados, picadillos y comida típica tica a precio justo.
   - **Restaurante — Opción B:** **Soda Casa de Doña Marta** *(Ostional, ~15 min al sur de San Juanillo)* — cocina casera muy elogiada por sus casados, fajitas, frescos naturales y salsa picante casera.
+  - **Restaurante — Opción C:** **Soda Yosis** *(Ostional)* — opción local sencilla y muy económica para almuerzo típico *(o **Marisquería y Taberna La Flaca** en Paraíso antes de salir hacia el sur si no la probaron el Día 1)*.
 - **2:15 PM – 5:30 PM (Playa del día):**
   - **Playa — Opción A:** **Playa San Juanillo** *(~40 min de la casa)* — dos bahías de arena blanca divididas por una península rocosa, aguas turquesa muy tranquilas ideales para nadar o hacer snorkel y vista increíble al atardecer.
   - **Playa — Opción B:** **Playa Marbella** *(~25–30 min de la casa)* — más cercana, amplia, virgen y con muy poca gente si prefieren manejar menos.
-- **5:30 PM:** Regreso a Casa Paraíso (~30–45 min; recomendable salir al caer el sol para evitar manejar tramos de lastre de noche) y cena preparada por ti.
+  - **Playa — Opción C:** **Playa Pitahaya** *(~25 min al sur de Paraíso)* — playa amplia y virgen enmarcada por acantilados y vegetación, prácticamente solitaria para desconexión total.
+- **5:30 PM:** Regreso a Casa Paraíso (~25–45 min; recomendable salir al caer el sol para evitar manejar tramos de lastre de noche) y cena preparada por ti.
 
 ---
 
@@ -128,11 +136,13 @@
 - **6:00 AM – 12:00 PM:** Última mañana larga de piscina y desayuno en casa.
 - **1:00 PM (Almuerzo):**
   - **Restaurante — Opción A:** **Soda Brasilito** *(frente a la plaza de fútbol de Brasilito, ~50–55 min)* — la soda más famosa y mejor reseñada del pueblo; porciones grandes de casados, arroz con pollo y arroz con mariscos a precios locales.
-  - **Restaurante — Opción B:** **Soda El Coco** *(a pasos de la arena en Brasilito)* — negocio familiar muy acogedor con excelente ceviche y casados económicos *(o **Soda Las Delicias** en 27 de Abril si optan por quedarse cerca de la casa)*.
+  - **Restaurante — Opción B:** **Soda El Coco** *(a pasos de la arena en Brasilito)* — negocio familiar muy acogedor con excelente ceviche y casados económicos.
+  - **Restaurante — Opción C:** **Soda La Marimba** *(centro/frente de playa de Brasilito)* — parada clásica local sin pretensiones para carnes con patacones, sopas o casados a buen precio *(o **Soda Las Delicias** en 27 de Abril si eligen quedarse cerca de la casa)*.
 - **2:15 PM – 5:30 PM (Playa del día):**
   - **Playa — Opción A:** **Playa Conchal** *(10–15 min caminando por la arena desde el extremo sur de Brasilito)* — arena de conchitas trituradas y agua turquesa cristalina; perfecta para nadar y despedir el viaje.
-  - **Playa — Opción B:** **Playa Flamingo** *(~10 min al norte de Brasilito, arena blanca muy fina y agua calmada)* — o bien **Playa Junquillal** *(~10 min de Casa Paraíso)* si ese día prefieren no manejar lejos.
-- **5:45 PM:** Regreso a Casa Paraíso (~50–55 min) y cena de despedida preparada por ti.
+  - **Playa — Opción B:** **Playa Flamingo** *(~10 min al norte de Brasilito)* — arena blanca muy fina, bahía amplia y agua calmada.
+  - **Playa — Opción C:** **Playa Penca** *(~15 min al norte de Brasilito, por Potrero)* — cala escondida de arena blanca y aguas muy tranquilas *(o **Playa Junquillal** a 10 min de Casa Paraíso si ese día prefieren manejar poco)*.
+- **5:45 PM:** Regreso a Casa Paraíso (~50–60 min) y cena de despedida preparada por ti.
 
 ---
 
@@ -141,7 +151,8 @@
 - **Antes de las 10:00 AM:** Check-out.
 - **12:00 PM – 1:00 PM (Almuerzo en ruta de regreso):**
   - **Opción A:** **Santa Cruz** *(Fogón Típico Santacruceño / Soda La Salvadita o Mercado Municipal, si no pasaron el primer día)*.
-  - **Opción B:** **Parada en Limonal, Esparza u Orotina** *(sodas tradicionales sobre la ruta para partir el viaje a mitad de camino)*.
+  - **Opción B:** **Limonal o Esparza** *(sodas tradicionales de carretera a mitad de trayecto)*.
+  - **Opción C:** **Orotina** *(sodas típicas y puestos de frutas antes de tomar el tramo final de Ruta 27 hacia el GAM)*.
 - **Tarde:** Llegada a Santo Tomás de Santo Domingo, Heredia (~4 h 15 min – 4 h 45 min de manejo neto).
 
 ---
@@ -151,14 +162,14 @@
 - **Clima de enero:** Es plena época seca (muy soleado, sin lluvias y caminos de lastre en su mejor estado). Llevar buen bloqueador, sombrero y bastante agua.
 - **Temporada alta (principios de enero):** Al ser la segunda semana de enero, salir a almorzar entre **12:30 PM y 1:15 PM** ayuda a agarrar mesa fácil en las sodas y encontrar todos los platos del día recién hechos.
 - **Efectivo y SINPE Móvil:** En sodas tradicionales conviene llevar colones en efectivo o SINPE Móvil.
-- **Consultarle a Roger y Cristina:** Vale la pena pedirles el dato de alguna soda recién abierta en Paraíso/27 de Abril y confirmar el estado del camino hacia San Juanillo/Marbella.
-- **Mareas y equipo de playa:** Llevar paños, sillas o pareo, hielera pequeña para agua/frutas y visor de snorkel (especialmente para **San Juanillo** y **Conchal**).
+- **Consultarle a Roger y Cristina:** Vale la pena pedirles el dato de alguna soda recién abierta en Paraíso/27 de Abril y confirmar el estado del camino hacia San Juanillo/Marbella y Lagartillo.
+- **Mareas y equipo de playa:** Llevar paños, sillas o pareo, hielera pequeña para agua/frutas y visor de snorkel (especialmente para **San Juanillo**, **Conchal** y **Penca**).
 
 ## Notas y pendientes
 
 - [x] Confirmar nombre de la casa (*Paraíso*)
 - [x] Confirmar el mes exacto de 2027 (*enero de 2027*)
 - [x] Definir horario de check-in (vie. 8 ene, desde las 14:00) y check-out (mié. 13 ene, antes de las 10:00)
-- [x] Definir plan de comidas y actividades por día (con Plan A y Plan B en cada restaurante y playa)
+- [x] Definir plan de comidas y actividades por día (con Opciones A, B y C en cada restaurante y playa)
 - [ ] Confirmar con Roger y Cristina el pin exacto de la casa (para verificar si está en Paraíso a ~6–8 min en carro de Playa Blanca o más cerca de la costa)
 - [ ] Hacer lista de compras para desayunos (esposa) y cenas (tú) antes de pasar al súper en Santa Cruz
