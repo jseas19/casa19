@@ -3,7 +3,10 @@
   <header class="lobby-hero">
     <div class="hero-top">
       <a routerLink="/" class="proj-link">← Casa 19</a>
-      <span class="hero-kicker">🌴 Diario de Viajes</span>
+      <span class="hero-kicker" style="display:inline-flex;align-items:center;gap:5px;">
+        <app-icon name="paseos" [size]="15" [onDark]="true"></app-icon>
+        <span>Diario de Viajes</span>
+      </span>
     </div>
     <h1 class="hero-title">Nuestros Paseos</h1>
     <p class="hero-sub">Ilse &amp; Jeffry • Historial de playas, sodas y escapadas</p>

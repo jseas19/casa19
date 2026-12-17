@@ -2,7 +2,10 @@
   <!-- Mobile Hero Header -->
   <header class="home-hero">
     <div class="hero-top">
-      <span class="hero-kicker">🏡 Hogar • Docs</span>
+      <span class="hero-kicker">
+        <app-icon name="inicio" [size]="16" [onDark]="true"></app-icon>
+        <span>Hogar • Docs</span>
+      </span>
       <span class="date-chip">{{ todayLabel() }}</span>
     </div>
     <h1 class="hero-title">Casa 19</h1>
@@ -38,13 +41,19 @@
       @for (sec of filteredSections(); track sec.id) {
         <article class="doc-card" (click)="openSection(sec.route)">
           <div class="card-icon-wrap" [style.background]="sec.gradient">
-            <span class="card-icon">{{ sec.icon }}</span>
+            <app-icon [name]="sec.icon" [size]="32" [onDark]="true"></app-icon>
           </div>
 
           <div class="card-content">
             <div class="card-top-row">
               <h2 class="card-title">{{ sec.title }}</h2>
-              <span class="card-badge">{{ sec.badge }}</span>
+              <span
+                class="card-badge"
+                [style.background]="sec.badgeBg"
+                [style.color]="sec.badgeColor"
+              >
+                {{ sec.badge }}
+              </span>
             </div>
             <p class="card-sub">{{ sec.subtitle }}</p>
             <div class="card-tags">

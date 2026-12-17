@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { AppIconComponent } from '../../shared/app-icon/app-icon.component';
 
 type IlseTab = 'horario' | 'citas' | 'estetica' | 'labiales';
 
@@ -31,7 +32,7 @@ interface LipstickItem {
 @Component({
   selector: 'app-ilse-page',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, AppIconComponent],
   templateUrl: './ilse-page.component.html',
   styleUrls: ['./ilse-page.component.scss']
 })

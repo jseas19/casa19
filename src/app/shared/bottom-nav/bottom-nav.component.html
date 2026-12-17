@@ -6,9 +6,14 @@
           class="nav-item"
           [routerLink]="tab.route"
           routerLinkActive="active"
+          #rla="routerLinkActive"
           [routerLinkActiveOptions]="{ exact: tab.exact }"
+          [style.color]="rla.isActive ? '#ffffff' : tab.accent"
+          [style.background]="rla.isActive ? tab.activeBg : 'transparent'"
         >
-          <span class="nav-icon">{{ tab.icon }}</span>
+          <span class="nav-icon">
+            <app-icon [name]="tab.icon" [size]="21" [onDark]="rla.isActive"></app-icon>
+          </span>
           <span class="nav-label">{{ tab.label }}</span>
         </a>
       }

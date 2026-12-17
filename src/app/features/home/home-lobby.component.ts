@@ -3,15 +3,18 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PaseoService } from '../../core/services/paseo.service';
+import { AppIconComponent, AppIconName } from '../../shared/app-icon/app-icon.component';
 
 export interface HomeSectionCard {
   id: string;
   title: string;
   subtitle: string;
   route: string;
-  icon: string;
+  icon: AppIconName;
   gradient: string;
   badge: string;
+  badgeBg: string;
+  badgeColor: string;
   tags: string[];
   keywords: string;
 }
@@ -19,7 +22,7 @@ export interface HomeSectionCard {
 @Component({
   selector: 'app-home-lobby',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AppIconComponent],
   templateUrl: './home-lobby.component.html',
   styleUrls: ['./home-lobby.component.scss']
 })
@@ -47,9 +50,11 @@ export class HomeLobbyComponent {
         title: 'Ilse',
         subtitle: 'Calendario semanal, citas médicas, estética y labiales',
         route: '/ilse',
-        icon: '🌸',
-        gradient: 'linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)',
+        icon: 'ilse',
+        gradient: 'linear-gradient(135deg, #ff5e8e 0%, #ff94b2 100%)',
         badge: 'Agenda y cuidado',
+        badgeBg: '#ffe4ec',
+        badgeColor: '#e11d48',
         tags: ['Horario', 'Citas', 'Labiales'],
         keywords: 'ilse horario gimnasio pilates yiyis citas medicas dermatologa fotona labiales renoderm'
       },
@@ -58,9 +63,11 @@ export class HomeLobbyComponent {
         title: 'Paseos',
         subtitle: 'Diario de viajes, playas, restaurantes y escapadas',
         route: '/paseos',
-        icon: '🌴',
-        gradient: 'linear-gradient(135deg, #06b6d4 0%, #f97316 100%)',
+        icon: 'paseos',
+        gradient: 'linear-gradient(135deg, #14b8a6 0%, #fbbf24 100%)',
         badge: `${paseosCount} ${paseosCount === 1 ? 'paseo' : 'paseos'}`,
+        badgeBg: '#e0f7f4',
+        badgeColor: '#0d9488',
         tags: ['Playas', 'Sodas', 'Itinerarios'],
         keywords: 'paseos viajes playas casas perro loco restaurantes guias vacaciones'
       },
@@ -69,9 +76,11 @@ export class HomeLobbyComponent {
         title: 'Seguridad',
         subtitle: 'Cámaras 24/7 con grabador, alarmas y empresas en CR',
         route: '/seguridad',
-        icon: '🛡️',
-        gradient: 'linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%)',
+        icon: 'seguridad',
+        gradient: 'linear-gradient(135deg, #3b82f6 0%, #38bdf8 100%)',
         badge: '7 opciones CR',
+        badgeBg: '#e0f2fe',
+        badgeColor: '#2563eb',
         tags: ['Cámaras 24/7', 'Alarma', 'Checklist'],
         keywords: 'seguridad camaras nvr dvr alarma emapro k9 alfa adt sts securitas monitoreo costa rica'
       },
@@ -80,9 +89,11 @@ export class HomeLobbyComponent {
         title: 'Walking Closet',
         subtitle: 'Propuestas de remodelación del balcón, mirador y acabados',
         route: '/walking-closet',
-        icon: '🪞',
-        gradient: 'linear-gradient(135deg, #7c3aed 0%, #c026d3 100%)',
+        icon: 'closet',
+        gradient: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
         badge: '11 fotos',
+        badgeBg: '#f3e8ff',
+        badgeColor: '#9333ea',
         tags: ['Propuestas', 'Mirador', 'Vidrio'],
         keywords: 'walking closet balcon mirador vidrio gypsum alfombra muebles remodelacion croquis'
       }
