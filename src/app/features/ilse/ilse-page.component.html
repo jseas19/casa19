@@ -1,0 +1,191 @@
+<div class="page-shell">
+  <!-- Hero -->
+  <header class="page-hero">
+    <div class="hero-top">
+      <a routerLink="/" class="back-btn">← Casa 19</a>
+      <span class="hero-kicker">🌸 Docs / Ilse</span>
+    </div>
+    <h1 class="hero-title">Ilse</h1>
+    <p class="hero-sub">Horario semanal, citas médicas, cuidado personal y labiales</p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs-bar">
+    <button class="tab-pill" [class.active]="activeTab() === 'horario'" (click)="activeTab.set('horario')">
+      📅 Horario
+    </button>
+    <button class="tab-pill" [class.active]="activeTab() === 'citas'" (click)="activeTab.set('citas')">
+      🩺 Salud
+    </button>
+    <button class="tab-pill" [class.active]="activeTab() === 'estetica'" (click)="activeTab.set('estetica')">
+      ✨ Estética
+    </button>
+    <button class="tab-pill" [class.active]="activeTab() === 'labiales'" (click)="activeTab.set('labiales')">
+      💄 Labiales
+    </button>
+  </nav>
+
+  <main class="content-area">
+    <!-- TAB 1: HORARIO -->
+    @if (activeTab() === 'horario') {
+      <div class="alert-banner">
+        ⚠️ <strong>Nota:</strong> Avisar cada vez que salga del colegio por alguna actividad.
+      </div>
+
+      <div class="info-strip">
+        🍽️ <strong>Almuerzo:</strong> 12:10–12:50 PM o 12:50–1:30 PM
+      </div>
+
+      @for (item of schedule; track item.day) {
+        <article class="day-card" [class.is-today]="item.dayIndex === todayDayIndex">
+          <div class="day-head">
+            <div class="day-name">
+              {{ item.day }}
+              @if (item.dayIndex === todayDayIndex) {
+                <span class="today-badge">Hoy</span>
+              }
+            </div>
+            <div class="day-times">
+              @if (item.salida !== '—') {
+                <span>🏫 {{ item.salida }}</span>
+              }
+              <span class="return-pill">🏡 {{ item.retorno }}</span>
+            </div>
+          </div>
+          <ul class="activity-list">
+            @for (act of item.activities; track act) {
+              <li>{{ act }}</li>
+            }
+          </ul>
+        </article>
+      }
+    }
+
+    <!-- TAB 2: SALUD Y CITAS -->
+    @if (activeTab() === 'citas') {
+      <h2 class="block-title">🩺 Citas Médicas</h2>
+      @for (appt of appointments; track appt.month) {
+        <article class="card" [class.pending-card]="appt.pending">
+          <div class="card-head">
+            <strong>{{ appt.month }}</strong>
+            @if (appt.pending) {
+              <span class="warn-chip">Pendiente</span>
+            }
+          </div>
+          <ul class="simple-list">
+            @for (line of appt.items; track line) {
+              <li>{{ line }}</li>
+            }
+          </ul>
+        </article>
+      }
+
+      <h2 class="block-title">🩸 Salud y Antecedentes</h2>
+      <article class="card">
+        <p class="para">
+          <strong>Talasemia:</strong> Condición hereditaria de la sangre con menor producción de hemoglobina y glóbulos rojos saludables.
+        </p>
+        <p class="para">
+          <strong>Ictericia (Antecedente):</strong> Solo se presentó de bebé (ictericia neonatal); actualmente no la padece.
+        </p>
+        <ul class="simple-list">
+          <li>Control médico y seguimiento regular de hemograma.</li>
+          <li>Evitar suplementos de hierro u otros tratamientos sin indicación médica.</li>
+          <li>Mantener adecuada hidratación y descanso.</li>
+        </ul>
+      </article>
+    }
+
+    <!-- TAB 3: ESTÉTICA Y CUIDADO PERSONAL -->
+    @if (activeTab() === 'estetica') {
+      <h2 class="block-title">💆 Tratamientos Estéticos</h2>
+
+      <article class="card">
+        <div class="card-head">
+          <strong>💆 Limpiezas Faciales</strong>
+          <span class="soft-chip">Cada 15 días</span>
+        </div>
+        <p class="para">A partir del Sábado 22 en <strong>📍 Paseo de las Flores</strong>.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <strong>✨ Fotona Skin Resurfacing</strong>
+          <span class="soft-chip">Valoración previa</span>
+        </div>
+        <p class="para">
+          Tratamiento láser para renovar y mejorar la calidad de la piel, textura, poros, líneas finas y producción natural de colágeno.
+        </p>
+        <div class="price-row">
+          <div class="price-box highlight">
+            <span class="price-lbl">Valor especial</span>
+            <strong class="price-val">$150 / sesión</strong>
+          </div>
+          <div class="price-box">
+            <span class="price-lbl">Regular</span>
+            <strong class="price-val">$200 / sesión</strong>
+          </div>
+        </div>
+      </article>
+
+      <h2 class="block-title">💇 Cuidado Personal</h2>
+      <article class="card">
+        <ul class="simple-list">
+          <li><strong>Lavado de cabello:</strong> 2 veces por semana (usualmente domingo y jueves).</li>
+          <li><strong>Vitamina D:</strong> Suplemento que consume.</li>
+          <li><strong>Renoderm:</strong> Para la piel.</li>
+        </ul>
+        <button class="photo-preview-btn" (click)="openImage('ilse/renoderm.jpg')">
+          <img src="ilse/renoderm.jpg" alt="Renoderm" />
+          <span>Ver foto de Renoderm →</span>
+        </button>
+      </article>
+    }
+
+    <!-- TAB 4: LABIALES -->
+    @if (activeTab() === 'labiales') {
+      <h2 class="block-title">💄 Labiales y Puntos de Venta</h2>
+      @for (lip of lipsticks; track lip.id) {
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="lip-brand">{{ lip.brand }}</div>
+              <div class="lip-product">{{ lip.product }}</div>
+            </div>
+            <span class="shade-chip">{{ lip.shade }}</span>
+          </div>
+
+          <div class="stores-list">
+            @for (store of lip.stores; track store.label) {
+              @if (store.url) {
+                <a [href]="store.url" target="_blank" rel="noopener" class="store-link">
+                  🛒 {{ store.label }} ↗
+                </a>
+              } @else {
+                <span class="store-tag">🏬 {{ store.label }}</span>
+              }
+            }
+          </div>
+
+          @if (lip.note) {
+            <p class="lip-note">ℹ️ {{ lip.note }}</p>
+          }
+
+          @if (lip.image) {
+            <button class="photo-preview-btn" (click)="openImage(lip.image)">
+              <img [src]="lip.image" [alt]="lip.product" />
+              <span>Ver foto del producto →</span>
+            </button>
+          }
+        </article>
+      }
+    }
+  </main>
+
+  @if (lightboxImage()) {
+    <div class="lightbox" (click)="closeImage()">
+      <button class="lightbox-close" (click)="closeImage()">✕</button>
+      <img [src]="lightboxImage()" alt="Vista ampliada" (click)="$event.stopPropagation()" />
+    </div>
+  }
+</div>

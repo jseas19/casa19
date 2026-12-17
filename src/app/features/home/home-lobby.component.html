@@ -1,0 +1,66 @@
+<div class="home-shell">
+  <!-- Mobile Hero Header -->
+  <header class="home-hero">
+    <div class="hero-top">
+      <span class="hero-kicker">🏡 Hogar • Docs</span>
+      <span class="date-chip">{{ todayLabel() }}</span>
+    </div>
+    <h1 class="hero-title">Casa 19</h1>
+    <p class="hero-sub">Todo lo de la casa, paseos y proyectos en un solo lugar</p>
+
+    <div class="search-wrap">
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Buscar en Casa 19 (ej. cámaras, horario, playa...)"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+    </div>
+  </header>
+
+  <!-- Main Sections Grid -->
+  <main class="sections-area">
+    <div class="section-heading">
+      <span class="heading-title">Secciones</span>
+      <span class="heading-count">{{ filteredSections().length }} disponibles</span>
+    </div>
+
+    @if (filteredSections().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🔎</div>
+        <p>No encontramos nada con "{{ searchQuery() }}"</p>
+        <button class="btn-reset" (click)="searchQuery.set('')">Ver todas las secciones</button>
+      </div>
+    }
+
+    <div class="cards-list">
+      @for (sec of filteredSections(); track sec.id) {
+        <article class="doc-card" (click)="openSection(sec.route)">
+          <div class="card-icon-wrap" [style.background]="sec.gradient">
+            <span class="card-icon">{{ sec.icon }}</span>
+          </div>
+
+          <div class="card-content">
+            <div class="card-top-row">
+              <h2 class="card-title">{{ sec.title }}</h2>
+              <span class="card-badge">{{ sec.badge }}</span>
+            </div>
+            <p class="card-sub">{{ sec.subtitle }}</p>
+            <div class="card-tags">
+              @for (tag of sec.tags; track tag) {
+                <span class="tag-pill">{{ tag }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="card-chevron">›</div>
+        </article>
+      }
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <span>Casa 19 • Ilse &amp; Jeffry</span>
+  </footer>
+</div>

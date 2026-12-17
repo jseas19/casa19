@@ -1,0 +1,68 @@
+<div class="page-shell">
+  <header class="page-hero">
+    <div class="hero-top">
+      <a routerLink="/" class="back-btn">← Casa 19</a>
+      <span class="hero-kicker">🪞 Docs / Walking Closet</span>
+    </div>
+    <h1 class="hero-title">Walking Closet &amp; Mirador</h1>
+    <p class="hero-sub">Transformación del balcón actual en espacio interno con vista</p>
+  </header>
+
+  <section class="brief-area">
+    <div class="brief-card">
+      <div class="brief-title">📐 Ideas clave del proyecto</div>
+      <ul class="brief-list">
+        <li>Eliminar barandas actuales y puerta corrediza de metal.</li>
+        <li>Cerrar con <strong>paneles de vidrio</strong> de suelo a cielo para mantener la vista.</li>
+        <li>Reemplazar tablilla por <strong>cielo de gypsum</strong> conservando el spot central.</li>
+        <li>Dos muebles de clóset ubicados en los extremos (variantes compacto, doble tubo y zapatera).</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="tabs-bar">
+    <button class="tab-pill" [class.active]="selectedCategory() === 'all'" (click)="selectedCategory.set('all')">
+      Todas ({{ photos.length }})
+    </button>
+    <button class="tab-pill" [class.active]="selectedCategory() === 'propuesta'" (click)="selectedCategory.set('propuesta')">
+      Propuestas
+    </button>
+    <button class="tab-pill" [class.active]="selectedCategory() === 'mirador'" (click)="selectedCategory.set('mirador')">
+      Mirador
+    </button>
+    <button class="tab-pill" [class.active]="selectedCategory() === 'acabados'" (click)="selectedCategory.set('acabados')">
+      Piso &amp; Acabados
+    </button>
+    <button class="tab-pill" [class.active]="selectedCategory() === 'actual'" (click)="selectedCategory.set('actual')">
+      Actual / Croquis
+    </button>
+  </nav>
+
+  <main class="gallery-list">
+    @for (photo of filteredPhotos(); track photo.id) {
+      <article class="photo-card" (click)="openPhoto(photo)">
+        <div class="photo-wrap">
+          <img [src]="photo.src" [alt]="photo.title" loading="lazy" />
+          <span class="cat-badge">{{ photo.categoryLabel }}</span>
+        </div>
+        <div class="photo-body">
+          <h2 class="photo-title">{{ photo.title }}</h2>
+          <p class="photo-sub">{{ photo.subtitle }}</p>
+        </div>
+      </article>
+    }
+  </main>
+
+  @if (activePhoto(); as current) {
+    <div class="lightbox" (click)="closePhoto()">
+      <button class="lightbox-close" (click)="closePhoto()">✕</button>
+      <div class="lightbox-inner" (click)="$event.stopPropagation()">
+        <img [src]="current.src" [alt]="current.title" />
+        <div class="lightbox-caption">
+          <strong>{{ current.title }}</strong>
+          <span>{{ current.subtitle }}</span>
+        </div>
+      </div>
+    </div>
+  }
+</div>

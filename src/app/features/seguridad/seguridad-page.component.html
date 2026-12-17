@@ -1,0 +1,139 @@
+<div class="page-shell">
+  <header class="page-hero">
+    <div class="hero-top">
+      <a routerLink="/" class="back-btn">← Casa 19</a>
+      <span class="hero-kicker">🛡️ Docs / Seguridad</span>
+    </div>
+    <h1 class="hero-title">Seguridad</h1>
+    <p class="hero-sub">3–4 cámaras exteriores 24/7 con grabador + alarma de emergencia</p>
+  </header>
+
+  <nav class="tabs-bar">
+    <button class="tab-pill" [class.active]="activeTab() === 'empresas'" (click)="activeTab.set('empresas')">
+      🏢 Empresas CR
+    </button>
+    <button class="tab-pill" [class.active]="activeTab() === 'hibrido'" (click)="activeTab.set('hibrido')">
+      💡 Opción Híbrida
+    </button>
+    <button class="tab-pill" [class.active]="activeTab() === 'checklist'" (click)="activeTab.set('checklist')">
+      ✅ Checklist ({{ completedCount() }}/{{ checklist.length }})
+    </button>
+  </nav>
+
+  <main class="content-area">
+    <!-- TAB 1: EMPRESAS -->
+    @if (activeTab() === 'empresas') {
+      <div class="req-banner">
+        <strong>Objetivo:</strong> 3–4 cámaras exteriores IP66/67 + grabador NVR/DVR 24/7 + alarma de emergencia.
+      </div>
+
+      @for (p of providers; track p.id) {
+        <article class="provider-card" [class.warn-border]="p.badgeType === 'warning'">
+          <div class="provider-head">
+            <h2 class="provider-name">{{ p.name }}</h2>
+            <span class="status-chip" [class]="p.badgeType">{{ p.badge }}</span>
+          </div>
+
+          <p class="provider-summary">{{ p.summary }}</p>
+
+          <div class="meta-row">
+            <span class="meta-pill">{{ p.nvr247 }}</span>
+            <span class="meta-pill">💵 {{ p.priceHint }}</span>
+          </div>
+
+          <div class="pros-cons">
+            <div class="pc-col">
+              <div class="pc-title ok">Lo positivo</div>
+              <ul>
+                @for (pro of p.pros; track pro) {
+                  <li>{{ pro }}</li>
+                }
+              </ul>
+            </div>
+            <div class="pc-col">
+              <div class="pc-title warn">A considerar</div>
+              <ul>
+                @for (con of p.cons; track con) {
+                  <li>{{ con }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="provider-actions">
+            <a [href]="p.website" target="_blank" rel="noopener" class="action-link">🌐 Sitio web ↗</a>
+            @if (p.phone) {
+              <a [href]="'tel:' + p.phone.replace(' ', '')" class="action-link phone">📞 {{ p.phone }}</a>
+            }
+          </div>
+        </article>
+      }
+    }
+
+    <!-- TAB 2: OPCION HIBRIDA -->
+    @if (activeTab() === 'hibrido') {
+      <div class="highlight-box">
+        <strong>💡 Por qué conviene el esquema híbrido:</strong><br />
+        Muchos planes "todo en uno" (como EMAPRO o ADT) usan cámaras Wi-Fi que solo graban clips cortos en la nube y dejan de grabar si cae el internet.
+      </div>
+
+      <article class="card">
+        <h2 class="card-h">1. CCTV Propio 24/7 (Sin mensualidad)</h2>
+        <ul class="bullet-list">
+          <li><strong>4 cámaras exteriores cableadas</strong> (IP PoE o analógicas HD) con certificación <strong>IP66/IP67</strong> y visión nocturna a color (ej. <em>Hikvision ColorVu, Dahua, Uniview</em>).</li>
+          <li><strong>Grabador NVR/DVR + disco WD Purple</strong> (1 TB o 2 TB = ~15 a 30 días continuos 24/7).</li>
+          <li><strong>UPS (batería de respaldo)</strong> para grabar incluso sin electricidad.</li>
+          <li><strong>App gratuita</strong> en el teléfono sin cuotas mensuales.</li>
+        </ul>
+
+        <div class="cost-grid">
+          <div class="cost-item">
+            <span class="cost-lbl">Kit 4 cámaras + NVR + Disco</span>
+            <strong>₡160,000 – ₡280,000</strong>
+          </div>
+          <div class="cost-item">
+            <span class="cost-lbl">Instalación profesional</span>
+            <strong>₡40,000 – ₡80,000</strong>
+          </div>
+        </div>
+
+        <div class="installers-row">
+          <span class="inst-chip">EVI Security (evi.cr)</span>
+          <span class="inst-chip">Alarmas en CR</span>
+          <span class="inst-chip">Safehome CR</span>
+          <span class="inst-chip">Dataland CR</span>
+          <span class="inst-chip">Ara Store CR</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card-h">2. Alarma de Emergencia Aparte</h2>
+        <ul class="bullet-list">
+          <li><strong>Con monitoreo 24/7 y respuesta:</strong> Contratar solo el plan de alarma con <em>K-9, Grupo Alfa, INSEYCO o Selca</em> (~<strong>₡20,000 – ₡30,000/mes</strong>), con botón de pánico y respaldo celular 4G.</li>
+          <li><strong>Sin mensualidad:</strong> Panel propio (ej. <em>Ajax</em> o híbrido 4G) + sirena exterior potente con alertas directas al celular.</li>
+        </ul>
+      </article>
+    }
+
+    <!-- TAB 3: CHECKLIST -->
+    @if (activeTab() === 'checklist') {
+      <div class="req-banner">
+        Marcá cada punto conforme cotizás con las empresas. Se guarda automáticamente en tu teléfono.
+      </div>
+
+      @for (item of checklist; track item.id) {
+        <article
+          class="check-card"
+          [class.checked]="checkedMap()[item.id]"
+          (click)="toggleCheck(item.id)"
+        >
+          <div class="check-box">{{ checkedMap()[item.id] ? '✓' : '' }}</div>
+          <div class="check-body">
+            <div class="check-title">{{ item.title }}</div>
+            <div class="check-q">{{ item.question }}</div>
+          </div>
+        </article>
+      }
+    }
+  </main>
+</div>
