@@ -1,6 +1,6 @@
 {
-  "name": "Casa 19 — Nuestros Paseos",
-  "short_name": "Paseos",
+  "name": "Casa19",
+  "short_name": "Casa19",
   "description": "Guía interactiva e historial de paseos de Ilse & Jeffry",
   "start_url": "/paseos",
   "scope": "/",
