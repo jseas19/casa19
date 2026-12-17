@@ -1,42 +1,10 @@
 @if (paseo(); as p) {
   <div class="app-shell">
-    <!-- Sticky Top Navigation Bar -->
-    <nav class="top-nav-wrap">
-      <div class="top-nav">
-        <a routerLink="/paseos" class="nav-btn nav-back" title="Volver al Lobby">←</a>
-        <button
-          class="nav-btn"
-          [class.active]="activeTab() === 'home'"
-          [style.background]="activeTab() === 'home' ? '#06B6D4' : null"
-          (click)="switchTab('home')"
-          title="Inicio del paseo"
-        >
-          🏠
-        </button>
-
-        @for (d of p.days; track d.id) {
-          <button
-            class="nav-btn"
-            [class.active]="activeTab() === d.id"
-            [style.background]="activeTab() === d.id ? d.accent : null"
-            (click)="switchTab(d.id)"
-            [title]="d.label"
-          >
-            {{ d.short }}
-          </button>
-        }
-
-        <button
-          class="nav-btn"
-          [class.active]="activeTab() === 'tips'"
-          [style.background]="activeTab() === 'tips' ? '#D97706' : null"
-          (click)="switchTab('tips')"
-          title="Tips y Checklist"
-        >
-          💡
-        </button>
-      </div>
-    </nav>
+    <!-- Top Back Bar (cleanly below Android status bar) -->
+    <div class="top-back-bar">
+      <a routerLink="/paseos" class="back-lobby-pill">← Volver al Lobby</a>
+      <span class="top-trip-name">{{ p.title }}</span>
+    </div>
 
     <!-- HOME VIEW -->
     @if (activeTab() === 'home') {
@@ -368,6 +336,43 @@
         </div>
       </section>
     }
+
+    <!-- Fixed Bottom Navigation Footer -->
+    <nav class="bottom-nav-wrap">
+      <div class="bottom-nav">
+        <button
+          class="nav-btn"
+          [class.active]="activeTab() === 'home'"
+          [style.background]="activeTab() === 'home' ? '#06B6D4' : null"
+          (click)="switchTab('home')"
+          title="Inicio del paseo"
+        >
+          🏠
+        </button>
+
+        @for (d of p.days; track d.id) {
+          <button
+            class="nav-btn"
+            [class.active]="activeTab() === d.id"
+            [style.background]="activeTab() === d.id ? d.accent : null"
+            (click)="switchTab(d.id)"
+            [title]="d.label"
+          >
+            {{ d.short }}
+          </button>
+        }
+
+        <button
+          class="nav-btn"
+          [class.active]="activeTab() === 'tips'"
+          [style.background]="activeTab() === 'tips' ? '#D97706' : null"
+          (click)="switchTab('tips')"
+          title="Tips y Checklist"
+        >
+          💡
+        </button>
+      </div>
+    </nav>
   </div>
 } @else {
   <div class="not-found">

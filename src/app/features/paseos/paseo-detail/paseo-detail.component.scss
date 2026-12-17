@@ -12,52 +12,76 @@
   margin: 0 auto;
   background: #fffdf8;
   box-shadow: 0 0 32px rgba(15, 23, 42, 0.08);
-  padding-bottom: 48px;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 24px));
 }
 
-.top-nav-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 253, 248, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #efe7db;
-  padding: 8px;
-}
-
-.top-nav {
+.top-back-bar {
   display: flex;
-  gap: 4px;
-  overflow-x: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(42px, calc(env(safe-area-inset-top, 0px) + 14px)) 14px 8px 14px;
+}
+
+.back-lobby-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #f3efe6;
+  color: #1f2937;
+  border: 1px solid #e5ddd0;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.top-trip-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #6b7280;
+}
+
+.bottom-nav-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  z-index: 60;
+  background: rgba(255, 253, 248, 0.98);
+  backdrop-filter: blur(10px);
+  border-top: 1.5px solid #e8dfd3;
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.09);
+  padding: 8px 8px max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px)) 8px;
+}
+
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
 }
 
 .nav-btn {
-  flex: 1;
-  min-width: 34px;
+  min-height: 46px;
   border: 1.5px solid #e8dfd3;
   background: #ffffff;
   color: #4b5563;
-  border-radius: 10px;
-  padding: 7px 4px;
-  font-size: 12px;
+  border-radius: 12px;
+  padding: 8px 2px;
+  font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
-  text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.nav-back {
-  background: #f3efe6;
-  color: #111827;
-  font-size: 15px;
-}
-
 .nav-btn.active {
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
 }
 
 .view {
