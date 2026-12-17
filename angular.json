@@ -28,6 +28,26 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*.{jpg,jpeg,png,webp,gif,svg}",
+                "input": "src/app/features/ilse/assets/images",
+                "output": "ilse"
+              },
+              {
+                "glob": "**/*.{jpg,jpeg,png,webp,gif,svg}",
+                "input": "src/app/features/paseos/assets",
+                "output": "paseos"
+              },
+              {
+                "glob": "**/*.{jpg,jpeg,png,webp,gif,svg}",
+                "input": "src/app/features/seguridad/assets",
+                "output": "seguridad"
+              },
+              {
+                "glob": "**/*.{jpg,jpeg,png,webp,gif,svg}",
+                "input": "src/app/features/walking-closet/assets",
+                "output": "walking-closet"
               }
             ],
             "styles": ["src/styles.scss"]
