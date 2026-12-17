@@ -1,0 +1,25 @@
+{
+  "name": "Casa 19 — Nuestros Paseos",
+  "short_name": "Paseos",
+  "description": "Guía interactiva e historial de paseos de Ilse & Jeffry",
+  "start_url": "/paseos",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFDF8",
+  "theme_color": "#06B6D4",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

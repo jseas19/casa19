@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import {
   CdkDragDrop,
   DragDropModule,
@@ -14,7 +15,7 @@ import { Column, Project, ProjectStatus } from '../../core/models/project.model'
 @Component({
   selector: 'app-lobby',
   standalone: true,
-  imports: [CommonModule, FormsModule, DragDropModule],
+  imports: [CommonModule, FormsModule, DragDropModule, RouterLink],
   templateUrl: './lobby.component.html',
   styleUrls: ['./lobby.component.scss']
 })

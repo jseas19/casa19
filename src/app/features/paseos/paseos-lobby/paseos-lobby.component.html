@@ -1,0 +1,179 @@
+<div class="paseos-shell">
+  <!-- Top Hero -->
+  <header class="lobby-hero">
+    <div class="hero-top">
+      <span class="hero-kicker">🌴 Diario de Viajes</span>
+      <a routerLink="/proyectos" class="proj-link">Proyectos</a>
+    </div>
+    <h1 class="hero-title">Nuestros Paseos</h1>
+    <p class="hero-sub">Ilse &amp; Jeffry • Historial de playas, sodas y escapadas</p>
+
+    <div class="search-wrap">
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Buscar paseo, playa o restaurante..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <section class="filters-area">
+    <div class="filter-row">
+      <button
+        class="pill"
+        [class.active]="selectedYear() === 'all'"
+        (click)="selectedYear.set('all')"
+      >
+        Todos los años
+      </button>
+      @for (yr of paseoService.availableYears(); track yr) {
+        <button
+          class="pill"
+          [class.active]="selectedYear() === yr"
+          (click)="selectedYear.set(yr)"
+        >
+          {{ yr }}
+        </button>
+      }
+    </div>
+
+    <div class="status-row">
+      <div class="status-pills">
+        <button
+          class="mini-pill"
+          [class.active]="selectedStatus() === 'all'"
+          (click)="selectedStatus.set('all')"
+        >
+          Todos
+        </button>
+        <button
+          class="mini-pill"
+          [class.active]="selectedStatus() === 'upcoming'"
+          (click)="selectedStatus.set('upcoming')"
+        >
+          Próximos
+        </button>
+        <button
+          class="mini-pill"
+          [class.active]="selectedStatus() === 'completed'"
+          (click)="selectedStatus.set('completed')"
+        >
+          Ya fuimos
+        </button>
+      </div>
+
+      <button class="btn-add" (click)="openNewModal()">+ Nuevo Paseo</button>
+    </div>
+  </section>
+
+  <!-- Trips Grouped by Year -->
+  <main class="groups-wrap">
+    @if (filteredGroups().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🏝️</div>
+        <p>No encontramos paseos con ese filtro.</p>
+        <button class="btn-reset" (click)="searchQuery.set(''); selectedYear.set('all'); selectedStatus.set('all')">
+          Ver todos
+        </button>
+      </div>
+    }
+
+    @for (group of filteredGroups(); track group.year) {
+      <div class="year-section">
+        <div class="year-header">
+          <span class="year-badge">{{ group.year }}</span>
+          <span class="year-count">
+            {{ group.paseos.length }} {{ group.paseos.length === 1 ? 'paseo' : 'paseos' }}
+          </span>
+        </div>
+
+        @for (paseo of group.paseos; track paseo.id) {
+          <article class="trip-card" (click)="openPaseo(paseo.id)">
+            <div class="trip-cover">
+              <img [src]="paseo.heroImage" [alt]="paseo.title" />
+              <span class="status-tag" [class.done]="paseo.status === 'completed'">
+                {{ paseo.status === 'completed' ? '✓ Ya fuimos' : '☀️ Próximo' }}
+              </span>
+            </div>
+
+            <div class="trip-body">
+              <div class="trip-top">
+                <h2 class="trip-title">{{ paseo.title }}</h2>
+                <span class="nights-chip">{{ paseo.nightsLabel }}</span>
+              </div>
+              <div class="trip-loc">📍 {{ paseo.location }}</div>
+              <div class="trip-dates">📅 {{ paseo.datesLabel }}</div>
+
+              <div class="trip-footer">
+                <div class="trip-stats">
+                  <span>{{ paseo.days.length }} días</span>
+                  @if (paseoService.getPickedCount(paseo.id) > 0) {
+                    <span class="picked-stat">
+                      ✓ {{ paseoService.getPickedCount(paseo.id) }} elegidos
+                    </span>
+                  }
+                </div>
+                <span class="open-cta" [style.color]="paseo.accentColor">Abrir guía →</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </main>
+
+  <!-- Create New Trip Modal -->
+  @if (showNewModal()) {
+    <div class="modal-backdrop" (click)="closeNewModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <h2>Nuevo Paseo</h2>
+          <button class="close-btn" (click)="closeNewModal()">✕</button>
+        </div>
+
+        <div class="form-group">
+          <label>Nombre del paseo / casa *</label>
+          <input type="text" [(ngModel)]="newTitle" placeholder="Ej. Cabina en Manuel Antonio" />
+        </div>
+
+        <div class="form-group">
+          <label>Ubicación *</label>
+          <input type="text" [(ngModel)]="newLocation" placeholder="Ej. Quepos, Puntarenas" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Año</label>
+            <input type="number" [(ngModel)]="newYear" min="2020" max="2035" />
+          </div>
+          <div class="form-group">
+            <label>Estado</label>
+            <select [(ngModel)]="newStatus">
+              <option value="upcoming">Próximo</option>
+              <option value="completed">Ya fuimos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fechas</label>
+            <input type="text" [(ngModel)]="newDates" placeholder="Ej. 15 al 18 de julio" />
+          </div>
+          <div class="form-group">
+            <label>Duración</label>
+            <input type="text" [(ngModel)]="newNights" placeholder="Ej. 3 noches" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="closeNewModal()">Cancelar</button>
+          <button class="btn-save" (click)="createPaseo()">Crear Paseo</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,377 @@
+@if (paseo(); as p) {
+  <div class="app-shell">
+    <!-- Sticky Top Navigation Bar -->
+    <nav class="top-nav-wrap">
+      <div class="top-nav">
+        <a routerLink="/paseos" class="nav-btn nav-back" title="Volver al Lobby">←</a>
+        <button
+          class="nav-btn"
+          [class.active]="activeTab() === 'home'"
+          [style.background]="activeTab() === 'home' ? '#06B6D4' : null"
+          (click)="switchTab('home')"
+          title="Inicio del paseo"
+        >
+          🏠
+        </button>
+
+        @for (d of p.days; track d.id) {
+          <button
+            class="nav-btn"
+            [class.active]="activeTab() === d.id"
+            [style.background]="activeTab() === d.id ? d.accent : null"
+            (click)="switchTab(d.id)"
+            [title]="d.label"
+          >
+            {{ d.short }}
+          </button>
+        }
+
+        <button
+          class="nav-btn"
+          [class.active]="activeTab() === 'tips'"
+          [style.background]="activeTab() === 'tips' ? '#D97706' : null"
+          (click)="switchTab('tips')"
+          title="Tips y Checklist"
+        >
+          💡
+        </button>
+      </div>
+    </nav>
+
+    <!-- HOME VIEW -->
+    @if (activeTab() === 'home') {
+      <section class="view">
+        <div class="cover-hero">
+          <img [src]="p.heroImage" [alt]="p.title" />
+          <div class="cover-overlay" [style.background]="p.gradient">
+            <div class="cover-top">
+              <span class="cover-kicker">Guía de Paseo • {{ p.year }}</span>
+              <button
+                class="status-toggle"
+                [class.done]="p.status === 'completed'"
+                (click)="paseoService.togglePaseoStatus(p.id)"
+              >
+                {{ p.status === 'completed' ? '✓ Ya fuimos' : '☀️ Próximo' }}
+              </button>
+            </div>
+            <h1 class="cover-title">{{ p.title }}</h1>
+            <div class="cover-sub">{{ p.datesLabel }} • {{ p.travelers }} ({{ p.nightsLabel }})</div>
+          </div>
+        </div>
+
+        @if (p.days.length > 0) {
+          <div class="sec-heading">Toca cualquier día para abrir</div>
+          <div class="day-grid">
+            @for (d of p.days; track d.id) {
+              <button
+                class="day-tile"
+                [style.borderLeft]="'5px solid ' + d.accent"
+                (click)="switchTab(d.id)"
+              >
+                <div class="tile-day" [style.color]="d.accent">{{ d.label }}</div>
+                <div class="tile-place">{{ d.shortPlace }}</div>
+                @if (getDayPickedSummary(p, d); as picked) {
+                  <div class="tile-picked">✓ {{ picked }}</div>
+                }
+              </button>
+            }
+          </div>
+        }
+
+        <div class="card">
+          <div class="card-title">🏡 {{ p.houseName }} ({{ p.platform }})</div>
+          <div class="info-line"><strong>Anfitriones:</strong> {{ p.hosts }}</div>
+          <div class="info-line"><strong>Check-in:</strong> {{ p.checkIn }}</div>
+          <div class="info-line"><strong>Check-out:</strong> {{ p.checkOut }}</div>
+          <div class="info-line"><strong>Salida:</strong> {{ p.departureFrom }}</div>
+          <div class="info-line"><strong>Dirección:</strong> {{ p.address }}</div>
+          <div class="btn-row" style="margin-top: 10px">
+            <a class="btn-maps" [style.background]="p.accentColor" [href]="p.mapsUrl" target="_blank" rel="noopener">
+              📍 Google Maps
+            </a>
+            <a class="btn-waze" [href]="p.wazeUrl" target="_blank" rel="noopener">
+              🚗 Waze
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">☀️ Rutina diaria</div>
+          <ul>
+            @for (r of p.routine; track r) {
+              <li>{{ r }}</li>
+            }
+          </ul>
+        </div>
+
+        @if (p.importantNote) {
+          <div class="warn-box">
+            <strong>Nota importante:</strong> {{ p.importantNote }}
+          </div>
+        }
+      </section>
+    }
+
+    <!-- DAY VIEW -->
+    @if (currentDay(); as d) {
+      <section class="view">
+        <div class="day-hero" [style.background]="d.grad">
+          <div class="day-pill">{{ d.badge }}</div>
+          <div class="day-title">{{ d.title }}</div>
+          <div class="day-sub">{{ d.subtitle }}</div>
+        </div>
+
+        @if (d.beaches.length > 0) {
+          <div class="filter-row">
+            <button class="filter-btn" [class.active]="dayFilter() === 'all'" (click)="dayFilter.set('all')">
+              Todo
+            </button>
+            <button class="filter-btn" [class.active]="dayFilter() === 'food'" (click)="dayFilter.set('food')">
+              🍽️ Comida
+            </button>
+            <button class="filter-btn" [class.active]="dayFilter() === 'beach'" (click)="dayFilter.set('beach')">
+              🏖️ Playas
+            </button>
+          </div>
+        }
+
+        @if (dayFilter() === 'all') {
+          <div class="moment" [class.info]="d.morningIcon === 'car'">
+            <div class="moment-head">
+              {{ d.morningIcon === 'car' ? '🚗' : '☀️' }} {{ d.morningTitle }}
+            </div>
+            <div class="moment-body">{{ d.morningText }}</div>
+          </div>
+
+          @if (d.extra; as ex) {
+            <div class="moment">
+              <div class="moment-head">🛒 {{ ex.title }}</div>
+              <div class="moment-body" style="margin-bottom: 8px">{{ ex.text }}</div>
+              <div class="btn-row">
+                <a class="btn-maps" [style.background]="d.accent" [href]="ex.mapsUrl" target="_blank" rel="noopener">
+                  📍 {{ ex.mapsLabel }}
+                </a>
+                <a class="btn-waze" [href]="ex.wazeUrl" target="_blank" rel="noopener">🚗 Waze</a>
+              </div>
+            </div>
+          }
+
+          @if (d.tip) {
+            <div class="tip-box">🌿 {{ d.tip }}</div>
+          }
+        }
+
+        @if (dayFilter() === 'all' || dayFilter() === 'food') {
+          <div class="sec-bar">🍽️ Almuerzo ({{ d.foodTime }})</div>
+          @for (item of d.foods; track item.id) {
+            @let mem = paseoService.getMemory(p.id, item.id);
+            <div class="opt-card" [class.picked]="mem.picked">
+              <div class="opt-top">
+                <div class="opt-top-left">
+                  <span class="badge" [ngClass]="'b-' + item.letter.toLowerCase()">{{ item.letter }}</span>
+                  <span class="opt-title">{{ item.title }}</span>
+                </div>
+                <button class="pick-btn" (click)="paseoService.togglePick(p.id, item.id)">
+                  {{ mem.picked ? '✓ Fuimos' : 'Elegir' }}
+                </button>
+              </div>
+
+              <div class="chips-row">
+                @for (c of item.chips; track c.label) {
+                  <span class="chip" [ngClass]="c.tone || ''">{{ c.label }}</span>
+                }
+              </div>
+
+              <div class="opt-desc">{{ item.desc }}</div>
+
+              <div class="btn-row">
+                <a class="btn-maps" [style.background]="d.accent" [href]="item.mapsUrl" target="_blank" rel="noopener">
+                  📍 Google Maps
+                </a>
+                <a class="btn-waze" [href]="item.wazeUrl" target="_blank" rel="noopener">
+                  🚗 Waze
+                </a>
+              </div>
+
+              <!-- Rating & Memory Note -->
+              <div class="memory-bar">
+                <div class="stars-row">
+                  @for (s of stars; track s) {
+                    <button
+                      class="star-btn"
+                      [class.lit]="s <= mem.rating"
+                      (click)="paseoService.setRating(p.id, item.id, s)"
+                      [title]="s + ' estrellas'"
+                    >
+                      ★
+                    </button>
+                  }
+                </div>
+                <button class="note-toggle" (click)="toggleNote(item.id)">
+                  {{ mem.note ? '📝 Ver nota' : '+ Nota' }}
+                </button>
+              </div>
+
+              @if (expandedNoteId() === item.id || mem.note) {
+                <textarea
+                  class="note-input"
+                  rows="2"
+                  placeholder="Anota qué pidieron o si volverían..."
+                  [ngModel]="mem.note"
+                  (ngModelChange)="paseoService.setNote(p.id, item.id, $event)"
+                ></textarea>
+              }
+            </div>
+          }
+        }
+
+        @if (d.checkinNote && dayFilter() === 'all') {
+          <div class="moment info">
+            <div class="moment-head">🌴 Check-in</div>
+            <div class="moment-body">{{ d.checkinNote }}</div>
+          </div>
+        }
+
+        @if ((dayFilter() === 'all' || dayFilter() === 'beach') && d.beaches.length > 0) {
+          <div class="sec-bar beach">🏖️ Playa y atardecer ({{ d.beachTime }})</div>
+          @for (item of d.beaches; track item.id) {
+            @let mem = paseoService.getMemory(p.id, item.id);
+            <div class="opt-card" [class.picked]="mem.picked">
+              <div class="opt-top">
+                <div class="opt-top-left">
+                  <span class="badge" [ngClass]="'b-' + item.letter.toLowerCase()">{{ item.letter }}</span>
+                  <span class="opt-title">{{ item.title }}</span>
+                </div>
+                <button class="pick-btn" (click)="paseoService.togglePick(p.id, item.id)">
+                  {{ mem.picked ? '✓ Fuimos' : 'Elegir' }}
+                </button>
+              </div>
+
+              <div class="chips-row">
+                @for (c of item.chips; track c.label) {
+                  <span class="chip" [ngClass]="c.tone || ''">{{ c.label }}</span>
+                }
+              </div>
+
+              <div class="opt-desc">{{ item.desc }}</div>
+
+              <div class="btn-row">
+                <a class="btn-maps" [style.background]="d.accent" [href]="item.mapsUrl" target="_blank" rel="noopener">
+                  📍 Google Maps
+                </a>
+                <a class="btn-waze" [href]="item.wazeUrl" target="_blank" rel="noopener">
+                  🚗 Waze
+                </a>
+              </div>
+
+              <div class="memory-bar">
+                <div class="stars-row">
+                  @for (s of stars; track s) {
+                    <button
+                      class="star-btn"
+                      [class.lit]="s <= mem.rating"
+                      (click)="paseoService.setRating(p.id, item.id, s)"
+                    >
+                      ★
+                    </button>
+                  }
+                </div>
+                <button class="note-toggle" (click)="toggleNote(item.id)">
+                  {{ mem.note ? '📝 Ver nota' : '+ Nota' }}
+                </button>
+              </div>
+
+              @if (expandedNoteId() === item.id || mem.note) {
+                <textarea
+                  class="note-input"
+                  rows="2"
+                  placeholder="¿Cómo estuvo la playa, marea o atardecer?"
+                  [ngModel]="mem.note"
+                  (ngModelChange)="paseoService.setNote(p.id, item.id, $event)"
+                ></textarea>
+              }
+            </div>
+          }
+        }
+
+        @if (dayFilter() === 'all') {
+          <div class="moment night">
+            <div class="moment-head">🌙 Noche</div>
+            <div class="moment-body">{{ d.night }}</div>
+          </div>
+        }
+
+        <!-- Prev / Next Day Pager -->
+        <div class="pager">
+          <button
+            class="pager-btn"
+            (click)="switchTab(currentDayIndex() === 0 ? 'home' : p.days[currentDayIndex() - 1].id)"
+          >
+            {{ currentDayIndex() === 0 ? '← Inicio' : '← ' + p.days[currentDayIndex() - 1].label }}
+          </button>
+          <button
+            class="pager-btn"
+            (click)="switchTab(currentDayIndex() === p.days.length - 1 ? 'tips' : p.days[currentDayIndex() + 1].id)"
+          >
+            {{ currentDayIndex() === p.days.length - 1 ? 'Tips y Lista →' : p.days[currentDayIndex() + 1].label + ' →' }}
+          </button>
+        </div>
+      </section>
+    }
+
+    <!-- TIPS & CHECKLIST VIEW -->
+    @if (activeTab() === 'tips') {
+      <section class="view">
+        <div class="day-hero" style="background: linear-gradient(135deg, #14B8A6 0%, #F59E0B 100%)">
+          <div class="day-pill">Info &amp; Checklist</div>
+          <div class="day-title">Consejos, Lista y Reserva</div>
+          <div class="day-sub">Marca tus pendientes — se guardan en tu dispositivo</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✅ Checklist interactivo</div>
+          @for (item of p.checklist; track item.id) {
+            <label class="check-item" [class.done]="paseoService.isChecked(p.id, item.id)">
+              <input
+                type="checkbox"
+                [checked]="paseoService.isChecked(p.id, item.id)"
+                (change)="paseoService.toggleChecklist(p.id, item.id)"
+              />
+              <span>{{ item.text }}</span>
+            </label>
+          }
+        </div>
+
+        <div class="card">
+          <div class="card-title">💡 Consejos rápidos</div>
+          <ul>
+            @for (t of p.generalTips; track t) {
+              <li>{{ t }}</li>
+            }
+          </ul>
+        </div>
+
+        @for (img of p.gallery; track img.src) {
+          <div class="img-card">
+            <img [src]="img.src" [alt]="img.caption" />
+            <div class="img-cap">{{ img.caption }}</div>
+          </div>
+        }
+
+        <div class="pager">
+          @if (p.days.length > 0) {
+            <button class="pager-btn" (click)="switchTab(p.days[p.days.length - 1].id)">
+              ← {{ p.days[p.days.length - 1].label }}
+            </button>
+          }
+          <button class="pager-btn" (click)="switchTab('home')">Inicio 🏠</button>
+        </div>
+      </section>
+    }
+  </div>
+} @else {
+  <div class="not-found">
+    <h2>Paseo no encontrado</h2>
+    <a routerLink="/paseos" class="btn-back-lobby">← Volver al Lobby de Paseos</a>
+  </div>
+}
