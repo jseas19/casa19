@@ -1,0 +1,17 @@
+@if (isVisible()) {
+  <nav class="footer-nav-wrap" aria-label="Navegación principal">
+    <div class="footer-nav">
+      @for (tab of tabs; track tab.route) {
+        <a
+          class="nav-item"
+          [routerLink]="tab.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: tab.exact }"
+        >
+          <span class="nav-icon">{{ tab.icon }}</span>
+          <span class="nav-label">{{ tab.label }}</span>
+        </a>
+      }
+    </div>
+  </nav>
+}
