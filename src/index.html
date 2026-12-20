@@ -12,6 +12,19 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('casa19-theme');
+          if (saved) {
+            document.documentElement.setAttribute('data-theme', saved);
+            if (saved === 'noche') {
+              document.documentElement.style.colorScheme = 'dark';
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

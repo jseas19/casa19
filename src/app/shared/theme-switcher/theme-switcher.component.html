@@ -1,0 +1,43 @@
+<div class="theme-switcher" [class.surface]="variant === 'surface'">
+  <button
+    type="button"
+    class="theme-trigger"
+    [attr.aria-expanded]="isOpen()"
+    aria-haspopup="menu"
+    aria-label="Cambiar tema de la aplicación"
+    (click)="toggle($event)"
+  >
+    <span class="trigger-swatch" [style.background]="themeService.activeTheme().swatch"></span>
+    <span class="trigger-label">Tema</span>
+    <svg class="trigger-caret" [class.open]="isOpen()" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  @if (isOpen()) {
+    <div class="theme-menu" role="menu" aria-label="Temas disponibles">
+      <div class="menu-header">Elegir tema</div>
+      <div class="menu-list">
+        @for (theme of themeService.themes; track theme.id) {
+          <button
+            type="button"
+            role="menuitemradio"
+            class="theme-option"
+            [class.active]="theme.id === themeService.themeId()"
+            [attr.aria-checked]="theme.id === themeService.themeId()"
+            (click)="selectTheme(theme.id, $event)"
+          >
+            <span class="option-swatch" [style.background]="theme.swatch"></span>
+            <span class="option-info">
+              <span class="option-name">{{ theme.name }}</span>
+              <span class="option-desc">{{ theme.description }}</span>
+            </span>
+            @if (theme.id === themeService.themeId()) {
+              <span class="option-check" aria-hidden="true">✓</span>
+            }
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

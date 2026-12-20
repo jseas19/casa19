@@ -1,21 +1,22 @@
 :host {
   display: block;
   min-height: 100vh;
-  background: #f4efe6;
-  color: #1f2937;
+  background: var(--bg-page-outer);
+  color: var(--text-base);
 }
 
 .page-shell {
   max-width: 520px;
   min-height: 100vh;
   margin: 0 auto;
-  background: #fffdf8;
-  box-shadow: 0 0 32px rgba(15, 23, 42, 0.08);
+  background: var(--bg-shell-alt);
+  box-shadow: var(--shadow-shell);
   padding-bottom: calc(92px + env(safe-area-inset-bottom, 20px));
+  transition: background-color 0.22s ease;
 }
 
 .page-hero {
-  background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+  background: var(--hero-seguridad-bg);
   color: #ffffff;
   padding: max(44px, calc(env(safe-area-inset-top, 0px) + 18px)) 16px 20px 16px;
   border-radius: 0 0 22px 22px;
@@ -25,7 +26,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 8px;
+}
+
+.hero-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .back-btn {
@@ -66,9 +74,9 @@
 }
 
 .tab-pill {
-  border: 1.5px solid #e7dfd5;
-  background: #ffffff;
-  color: #4b5563;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-secondary);
   border-radius: 20px;
   padding: 7px 14px;
   font-size: 13px;
@@ -88,9 +96,9 @@
 }
 
 .req-banner {
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1e3a8a;
+  background: var(--tint-blue-bg);
+  border: 1px solid var(--tint-blue-border);
+  color: var(--tint-blue-text);
   border-radius: 12px;
   padding: 10px 12px;
   font-size: 13px;
@@ -99,9 +107,9 @@
 }
 
 .highlight-box {
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background: var(--tint-green-bg);
+  border: 1px solid var(--tint-green-border);
+  color: var(--tint-green-text);
   border-radius: 12px;
   padding: 11px 13px;
   font-size: 13px;
@@ -111,16 +119,16 @@
 
 .provider-card,
 .card {
-  background: #ffffff;
-  border: 1.5px solid #efe7db;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
   border-radius: 16px;
   padding: 14px;
   margin-bottom: 12px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-card);
 }
 
 .provider-card.warn-border {
-  border-color: #fcd34d;
+  border-color: var(--tint-warn-border);
 }
 
 .provider-head {
@@ -135,7 +143,7 @@
   margin: 0;
   font-size: 16px;
   font-weight: 900;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .status-chip {
@@ -147,24 +155,24 @@
 }
 
 .status-chip.recommended {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--chip-green-bg);
+  color: var(--chip-green-text);
 }
 
 .status-chip.neutral {
-  background: #e0f2fe;
-  color: #075985;
+  background: var(--chip-sky-bg);
+  color: var(--chip-sky-text);
 }
 
 .status-chip.warning {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--tint-warn-bg);
+  color: var(--tint-warn-text);
 }
 
 .provider-summary {
   margin: 0 0 9px 0;
   font-size: 13px;
-  color: #4b5563;
+  color: var(--text-secondary);
   line-height: 1.45;
 }
 
@@ -178,9 +186,9 @@
 .meta-pill {
   font-size: 11.5px;
   font-weight: 700;
-  background: #f8f5ef;
-  border: 1px solid #ece4d8;
-  color: #334155;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-body);
   padding: 3px 8px;
   border-radius: 8px;
 }
@@ -193,7 +201,7 @@
 }
 
 .pc-col {
-  background: #f8fafc;
+  background: var(--bg-box);
   border-radius: 10px;
   padding: 8px 9px;
 }
@@ -206,18 +214,18 @@
 }
 
 .pc-title.ok {
-  color: #15803d;
+  color: var(--chip-green-text);
 }
 
 .pc-title.warn {
-  color: #b45309;
+  color: var(--tint-warn-text);
 }
 
 .pc-col ul {
   margin: 0;
   padding-left: 14px;
   font-size: 12px;
-  color: #374151;
+  color: var(--text-body);
   line-height: 1.4;
 }
 
@@ -226,36 +234,36 @@
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid #f3efe6;
+  border-top: 1px solid var(--border-divider);
 }
 
 .action-link {
   font-size: 12.5px;
   font-weight: 800;
-  color: #1d4ed8;
-  background: #eff6ff;
+  color: var(--tint-blue-text);
+  background: var(--tint-blue-bg);
   padding: 6px 11px;
   border-radius: 10px;
   text-decoration: none;
 }
 
 .action-link.phone {
-  color: #0f766e;
-  background: #f0fdfa;
+  color: var(--tint-teal-text);
+  background: var(--tint-teal-bg);
 }
 
 .card-h {
   margin: 0 0 8px 0;
   font-size: 16px;
   font-weight: 900;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .bullet-list {
   margin: 0;
   padding-left: 18px;
   font-size: 13.5px;
-  color: #374151;
+  color: var(--text-body);
   line-height: 1.5;
 }
 
@@ -271,20 +279,21 @@
 }
 
 .cost-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-box);
+  border: 1px solid var(--border-box);
   border-radius: 10px;
   padding: 9px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   font-size: 13px;
+  color: var(--text-primary);
 }
 
 .cost-lbl {
   font-size: 11px;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .installers-row {
@@ -297,8 +306,8 @@
 .inst-chip {
   font-size: 11.5px;
   font-weight: 700;
-  background: #f3efe6;
-  color: #334155;
+  background: var(--bg-pill);
+  color: var(--text-body);
   padding: 4px 9px;
   border-radius: 8px;
 }
@@ -307,8 +316,8 @@
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  background: #ffffff;
-  border: 1.5px solid #efe7db;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
   border-radius: 14px;
   padding: 12px;
   margin-bottom: 9px;
@@ -316,15 +325,15 @@
 }
 
 .check-card.checked {
-  background: #f0fdf4;
-  border-color: #86efac;
+  background: var(--tint-green-card-bg);
+  border-color: var(--tint-green-card-border);
 }
 
 .check-box {
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  border: 2px solid #cbd5e1;
+  border: 2px solid var(--border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -343,17 +352,17 @@
 .check-title {
   font-size: 14px;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-primary);
   margin-bottom: 3px;
 }
 
 .check-card.checked .check-title {
   text-decoration: line-through;
-  color: #166534;
+  color: var(--chip-green-text);
 }
 
 .check-q {
   font-size: 12.5px;
-  color: #4b5563;
+  color: var(--text-secondary);
   line-height: 1.4;
 }

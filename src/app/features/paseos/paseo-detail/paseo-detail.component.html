@@ -3,7 +3,10 @@
     <!-- Top Back Bar (cleanly below Android status bar) -->
     <div class="top-back-bar">
       <a routerLink="/paseos" class="back-lobby-pill">← Volver al Lobby</a>
-      <span class="top-trip-name">{{ p.title }}</span>
+      <div class="top-bar-right">
+        <span class="top-trip-name">{{ p.title }}</span>
+        <app-theme-switcher variant="surface"></app-theme-switcher>
+      </div>
     </div>
 
     <!-- HOME VIEW -->

@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AppIconComponent } from '../../shared/app-icon/app-icon.component';
+import { ThemeSwitcherComponent } from '../../shared/theme-switcher/theme-switcher.component';
 
 type ClosetCategory = 'all' | 'propuesta' | 'mirador' | 'acabados' | 'actual';
 
@@ -17,7 +18,7 @@ interface ClosetPhoto {
 @Component({
   selector: 'app-walking-closet-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, AppIconComponent],
+  imports: [CommonModule, RouterLink, AppIconComponent, ThemeSwitcherComponent],
   templateUrl: './walking-closet-page.component.html',
   styleUrls: ['./walking-closet-page.component.scss']
 })

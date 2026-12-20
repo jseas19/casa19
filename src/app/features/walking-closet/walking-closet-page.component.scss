@@ -1,21 +1,22 @@
 :host {
   display: block;
   min-height: 100vh;
-  background: #f4efe6;
-  color: #1f2937;
+  background: var(--bg-page-outer);
+  color: var(--text-base);
 }
 
 .page-shell {
   max-width: 520px;
   min-height: 100vh;
   margin: 0 auto;
-  background: #fffdf8;
-  box-shadow: 0 0 32px rgba(15, 23, 42, 0.08);
+  background: var(--bg-shell-alt);
+  box-shadow: var(--shadow-shell);
   padding-bottom: calc(92px + env(safe-area-inset-bottom, 20px));
+  transition: background-color 0.22s ease;
 }
 
 .page-hero {
-  background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+  background: var(--hero-closet-bg);
   color: #ffffff;
   padding: max(44px, calc(env(safe-area-inset-top, 0px) + 18px)) 16px 20px 16px;
   border-radius: 0 0 22px 22px;
@@ -25,7 +26,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 8px;
+}
+
+.hero-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .back-btn {
@@ -63,8 +71,8 @@
 }
 
 .brief-card {
-  background: #faf5ff;
-  border: 1px solid #e9d5ff;
+  background: var(--tint-purple-bg);
+  border: 1px solid var(--tint-purple-border);
   border-radius: 14px;
   padding: 12px 13px;
 }
@@ -72,7 +80,7 @@
 .brief-title {
   font-size: 13.5px;
   font-weight: 900;
-  color: #6b21a8;
+  color: var(--tint-purple-text);
   margin-bottom: 6px;
 }
 
@@ -80,7 +88,7 @@
   margin: 0;
   padding-left: 18px;
   font-size: 12.5px;
-  color: #3b0764;
+  color: var(--tint-purple-body);
   line-height: 1.48;
 }
 
@@ -92,9 +100,9 @@
 }
 
 .tab-pill {
-  border: 1.5px solid #e7dfd5;
-  background: #ffffff;
-  color: #4b5563;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-secondary);
   border-radius: 20px;
   padding: 6px 13px;
   font-size: 12.5px;
@@ -117,18 +125,18 @@
 }
 
 .photo-card {
-  background: #ffffff;
-  border: 1.5px solid #efe7db;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--shadow-card);
 }
 
 .photo-wrap {
   position: relative;
   height: 210px;
-  background: #f1f5f9;
+  background: var(--bg-box);
 }
 
 .photo-wrap img {
@@ -158,13 +166,13 @@
   margin: 0 0 3px 0;
   font-size: 15.5px;
   font-weight: 900;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .photo-sub {
   margin: 0;
   font-size: 12.5px;
-  color: #4b5563;
+  color: var(--text-secondary);
   line-height: 1.35;
 }
 

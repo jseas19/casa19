@@ -6,7 +6,10 @@
         <app-icon name="inicio" [size]="16" [onDark]="true"></app-icon>
         <span>Hogar • Docs</span>
       </span>
-      <span class="date-chip">{{ todayLabel() }}</span>
+      <div class="hero-top-actions">
+        <span class="date-chip">{{ todayLabel() }}</span>
+        <app-theme-switcher></app-theme-switcher>
+      </div>
     </div>
     <h1 class="hero-title">Casa 19</h1>
     <p class="hero-sub">Todo lo de la casa, paseos y proyectos en un solo lugar</p>

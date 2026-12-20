@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PaseoService } from '../../../core/services/paseo.service';
 import { Paseo, PaseoDay } from '../../../core/models/paseo.model';
+import { ThemeSwitcherComponent } from '../../../shared/theme-switcher/theme-switcher.component';
 
 @Component({
   selector: 'app-paseo-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, ThemeSwitcherComponent],
   templateUrl: './paseo-detail.component.html',
   styleUrls: ['./paseo-detail.component.scss']
 })

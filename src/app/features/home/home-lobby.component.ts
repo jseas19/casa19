@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PaseoService } from '../../core/services/paseo.service';
 import { AppIconComponent, AppIconName } from '../../shared/app-icon/app-icon.component';
+import { ThemeSwitcherComponent } from '../../shared/theme-switcher/theme-switcher.component';
 
 export interface HomeSectionCard {
   id: string;
@@ -22,7 +23,7 @@ export interface HomeSectionCard {
 @Component({
   selector: 'app-home-lobby',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppIconComponent],
+  imports: [CommonModule, FormsModule, AppIconComponent, ThemeSwitcherComponent],
   templateUrl: './home-lobby.component.html',
   styleUrls: ['./home-lobby.component.scss']
 })

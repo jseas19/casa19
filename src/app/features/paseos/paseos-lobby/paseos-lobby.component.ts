@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { PaseoService } from '../../../core/services/paseo.service';
 import { Paseo, PaseoStatus } from '../../../core/models/paseo.model';
 import { AppIconComponent } from '../../../shared/app-icon/app-icon.component';
+import { ThemeSwitcherComponent } from '../../../shared/theme-switcher/theme-switcher.component';
 
 interface YearGroup {
   year: number;
@@ -14,7 +15,7 @@ interface YearGroup {
 @Component({
   selector: 'app-paseos-lobby',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, AppIconComponent],
+  imports: [CommonModule, FormsModule, RouterLink, AppIconComponent, ThemeSwitcherComponent],
   templateUrl: './paseos-lobby.component.html',
   styleUrls: ['./paseos-lobby.component.scss']
 })

@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AppIconComponent } from '../../shared/app-icon/app-icon.component';
+import { ThemeSwitcherComponent } from '../../shared/theme-switcher/theme-switcher.component';
 
 type SeguridadTab = 'empresas' | 'hibrido' | 'checklist';
 
@@ -30,7 +31,7 @@ const CHECKLIST_STORAGE_KEY = 'casa19_seguridad_checklist_v1';
 @Component({
   selector: 'app-seguridad-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, AppIconComponent],
+  imports: [CommonModule, RouterLink, AppIconComponent, ThemeSwitcherComponent],
   templateUrl: './seguridad-page.component.html',
   styleUrls: ['./seguridad-page.component.scss']
 })
