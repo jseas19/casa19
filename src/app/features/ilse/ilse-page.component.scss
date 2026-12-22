@@ -280,6 +280,69 @@
   color: var(--chip-pink-text);
 }
 
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+  border: 1px solid var(--border-box);
+  border-radius: 10px;
+}
+
+.proj-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  color: var(--text-body);
+  white-space: nowrap;
+}
+
+.proj-table th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-box);
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-box);
+}
+
+.proj-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-box);
+}
+
+.proj-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.proj-table tr.is-current {
+  background: var(--bg-subtle);
+}
+
+.proj-table tr.is-goal {
+  background: var(--tint-pink-bg);
+  color: var(--tint-pink-text);
+}
+
+.stage-name {
+  font-weight: 800;
+  color: var(--text-strong);
+}
+
+.proj-table tr.is-goal .stage-name {
+  color: var(--tint-pink-text);
+}
+
+.stage-date {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.milestone-list {
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
 .metric-detail {
   font-size: 11px;
   color: var(--text-muted);

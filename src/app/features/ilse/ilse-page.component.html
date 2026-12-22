@@ -137,6 +137,55 @@
         </button>
       </article>
 
+      <h2 class="block-title">📈 Proyección Anual (19 dic 2026 → 19 dic 2027)</h2>
+      <article class="card">
+        <div class="card-head">
+          <strong>Evolución estimada por trimestre</strong>
+          <span class="soft-chip">12 meses</span>
+        </div>
+        <p class="para">
+          Con 3 días de pesas, Pilates y caminatas constantes: ritmo saludable de <strong>−0.4 kg de grasa/mes</strong> y ganancia progresiva de <strong>+1.0 a +1.2 kg de músculo</strong> (principalmente en piernas).
+        </p>
+
+        <div class="table-wrap">
+          <table class="proj-table">
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>Peso</th>
+                <th>MME</th>
+                <th>Grasa</th>
+                <th>% Grasa</th>
+                <th>Visc.</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of yearlyProjection; track row.stage) {
+                <tr [class.is-current]="row.isCurrent" [class.is-goal]="row.isGoal">
+                  <td>
+                    <div class="stage-name">{{ row.stage }}</div>
+                    <div class="stage-date">{{ row.date }}</div>
+                  </td>
+                  <td>{{ row.weight }}</td>
+                  <td>{{ row.muscle }}</td>
+                  <td>{{ row.fat }}</td>
+                  <td>{{ row.fatPct }}</td>
+                  <td>{{ row.visceral }}</td>
+                  <td><strong>{{ row.score }}</strong></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="simple-list milestone-list">
+          @for (row of yearlyProjection; track row.stage) {
+            <li><strong>{{ row.stage }} ({{ row.date }}):</strong> {{ row.focus }}</li>
+          }
+        </ul>
+      </article>
+
       <h2 class="block-title">🏋️ Rutina de Pesas (3 días / semana)</h2>
       @for (routine of workoutRoutines; track routine.id) {
         <article class="card">

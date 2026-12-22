@@ -27,6 +27,20 @@ interface InBodyMetric {
   highlight?: boolean;
 }
 
+interface YearlyMilestone {
+  stage: string;
+  date: string;
+  weight: string;
+  muscle: string;
+  fat: string;
+  fatPct: string;
+  visceral: string;
+  score: string;
+  focus: string;
+  isCurrent?: boolean;
+  isGoal?: boolean;
+}
+
 interface WorkoutExercise {
   name: string;
   sets: string;
@@ -141,6 +155,66 @@ export class IlsePageComponent {
     { label: 'IMC', value: '24.9', detail: 'Límite normal (18.5–25)' },
     { label: 'Grasa visceral', value: 'Nivel 7', detail: 'Rango normal (1–9)' },
     { label: 'Metab. basal', value: '1286 kcal', detail: 'Ref: 1287–1491 kcal' }
+  ];
+
+  public yearlyProjection: YearlyMilestone[] = [
+    {
+      stage: 'Inicio',
+      date: 'Dic 2026',
+      weight: '61.3 kg',
+      muscle: '23.4 kg',
+      fat: '18.9 kg',
+      fatPct: '30.8%',
+      visceral: '7',
+      score: '76',
+      focus: 'Línea base: piernas 96.2% / 92.7%, grasa troncal 9.7 kg.',
+      isCurrent: true
+    },
+    {
+      stage: 'T1',
+      date: 'Mar 2027',
+      weight: '60.0–60.5',
+      muscle: '23.6–23.7',
+      fat: '17.4–17.8',
+      fatPct: '~29.0%',
+      visceral: '6–7',
+      score: '78',
+      focus: 'Hábito de caminatas consolidado, técnica firme y dead hang 30–40 s.'
+    },
+    {
+      stage: 'T2',
+      date: 'Jun 2027',
+      weight: '58.8–59.5',
+      muscle: '23.9–24.1',
+      fat: '15.8–16.5',
+      fatPct: '~27.0%',
+      visceral: '5–6',
+      score: '80',
+      focus: 'Subida de cargas en sentadilla y clean & press; menor asimetría en piernas.'
+    },
+    {
+      stage: 'T3',
+      date: 'Sep 2027',
+      weight: '57.5–58.5',
+      muscle: '24.1–24.4',
+      fat: '14.5–15.3',
+      fatPct: '~25.5%',
+      visceral: '5',
+      score: '82',
+      focus: 'Menor asistencia en dominadas, piernas cerca del 100% y menos grasa troncal.'
+    },
+    {
+      stage: 'Meta 1 año',
+      date: 'Dic 2027',
+      weight: '56.5–57.5',
+      muscle: '24.4–24.6',
+      fat: '13.5–14.3',
+      fatPct: '23.5–25%',
+      visceral: '4–5',
+      score: '83–85',
+      focus: 'Recomposición consolidada: −4.5 a −5.5 kg grasa y +1.0 a +1.2 kg músculo.',
+      isGoal: true
+    }
   ];
 
   public workoutRoutines: WorkoutRoutine[] = [
