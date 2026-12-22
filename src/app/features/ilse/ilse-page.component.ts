@@ -147,55 +147,56 @@ export class IlsePageComponent {
     {
       id: 'dia-1',
       dayLabel: 'Día 1 · Lunes',
-      title: 'Rutina A — Pierna + Deltoides',
+      title: 'Rutina A — Pierna + Core en Barra',
       tag: 'Énfasis piernas',
       exercises: [
-        { name: 'Sentadillas (goblet o barra)', sets: '4 × 8–12' },
+        { name: 'Sentadillas', sets: '4 × 8–12' },
+        { name: 'Pantorrillas (elevación de talones)', sets: '3–4 × 12–15' },
         {
           name: 'Desplantes',
           sets: '3 × 10 c/pierna',
           note: 'Empezar siempre con la pierna derecha (92.7% vs 96.2% izq.)'
         },
         {
-          name: 'Peso muerto rumano o puente de glúteo',
-          sets: '3 × 10–12',
-          note: 'Complemento para isquiotibiales y glúteo'
+          name: 'Core en barra de dominadas (elevación de piernas)',
+          sets: '3 × 8–12'
         },
-        { name: 'Deltoides: press militar + elevaciones laterales', sets: '3 × 10–15' }
+        {
+          name: 'Colgarse en barra de dominadas (dead hang)',
+          sets: '3 × 20–40 s',
+          note: 'Fortalece agarre, hombros y descompresión de espalda'
+        }
       ]
     },
     {
       id: 'dia-2',
       dayLabel: 'Día 2 · Jueves',
-      title: 'Rutina B — Tren Superior + Pesas Rusas',
+      title: 'Rutina B — Tren Superior + Pesa Rusa + Core',
       tag: 'Fuerza + kettlebell',
       exercises: [
-        { name: 'Lagartijas (piso o inclinadas)', sets: '3–4 × 8–12' },
-        { name: 'Dominadas asistidas', sets: '3–4 × 6–10' },
+        { name: 'Lagartijas', sets: '3–4 × 8–12' },
+        { name: 'Dominadas (asistidas)', sets: '3–4 × 6–10' },
+        { name: 'Clean & Press con pesa rusa', sets: '3–4 × 8–10 c/lado' },
+        { name: 'Elevaciones horizontales', sets: '3 × 12–15' },
         {
-          name: 'Levantamientos con pesa rusa (peso muerto / swings)',
-          sets: '4 × 12–15',
-          note: 'Alto gasto calórico y cadena posterior'
-        },
-        {
-          name: 'Remo con mancuerna o pesa rusa',
-          sets: '3 × 10–12',
-          note: 'Equilibra empuje/tracción y postura'
+          name: 'Core en barra de dominadas (elevación de piernas)',
+          sets: '3 × 8–12'
         }
       ]
     },
     {
       id: 'dia-3',
       dayLabel: 'Día 3 · Sábado',
-      title: 'Refuerzo Tren Inferior (Rutina A o C)',
+      title: 'Repetición de Rutina A (o alternar A / B)',
       tag: '2.º estímulo pierna',
       exercises: [
-        { name: 'Sentadilla goblet con pesa rusa', sets: '4 × 10–12' },
-        { name: 'Desplante búlgaro o step-up unilateral', sets: '3 × 10 c/pierna' },
-        { name: 'Press de hombro con mancuernas', sets: '3 × 10–12' },
-        { name: 'Plancha / trabajo de core', sets: '3 × 30–45 s' }
+        { name: 'Sentadillas', sets: '4 × 8–12' },
+        { name: 'Pantorrillas (elevación de talones)', sets: '3–4 × 12–15' },
+        { name: 'Desplantes', sets: '3 × 10 c/pierna' },
+        { name: 'Core en barra de dominadas (elevación de piernas)', sets: '3 × 8–12' },
+        { name: 'Colgarse en barra de dominadas (dead hang)', sets: '3 × 20–40 s' }
       ],
-      tip: 'Se puede repetir la Rutina A completa o usar esta variante híbrida para dar 2 estímulos semanales a piernas.'
+      tip: 'Repetir Rutina A los sábados da 2 estímulos semanales al tren inferior (zona prioritaria del InBody). También puede alternarse semana a semana (A-B-A / B-A-B).'
     }
   ];
 
