@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { AppIconComponent } from '../../shared/app-icon/app-icon.component';
 import { ThemeSwitcherComponent } from '../../shared/theme-switcher/theme-switcher.component';
 
-type IlseTab = 'horario' | 'citas' | 'estetica' | 'labiales';
+type IlseTab = 'horario' | 'entrenamiento' | 'citas' | 'estetica' | 'labiales';
 
 interface DaySchedule {
   day: string;
@@ -18,6 +18,28 @@ interface MedicalAppointment {
   month: string;
   items: string[];
   pending?: boolean;
+}
+
+interface InBodyMetric {
+  label: string;
+  value: string;
+  detail: string;
+  highlight?: boolean;
+}
+
+interface WorkoutExercise {
+  name: string;
+  sets: string;
+  note?: string;
+}
+
+interface WorkoutRoutine {
+  id: string;
+  dayLabel: string;
+  title: string;
+  tag: string;
+  exercises: WorkoutExercise[];
+  tip?: string;
 }
 
 interface LipstickItem {
@@ -109,6 +131,71 @@ export class IlsePageComponent {
       month: 'Por definir',
       items: ['🩺 Endocrinólogo (Pendiente)'],
       pending: true
+    }
+  ];
+
+  public inBodyMetrics: InBodyMetric[] = [
+    { label: 'Peso actual', value: '61.3 kg', detail: 'Meta: 55.1 kg (−6.2 kg)' },
+    { label: 'Músculo (MME)', value: '23.4 kg', detail: 'Normal alto · 19.5–23.9', highlight: true },
+    { label: 'Masa grasa', value: '18.9 kg', detail: '30.8% · Meta: −6.2 kg' },
+    { label: 'IMC', value: '24.9', detail: 'Límite normal (18.5–25)' },
+    { label: 'Grasa visceral', value: 'Nivel 7', detail: 'Rango normal (1–9)' },
+    { label: 'Metab. basal', value: '1286 kcal', detail: 'Ref: 1287–1491 kcal' }
+  ];
+
+  public workoutRoutines: WorkoutRoutine[] = [
+    {
+      id: 'dia-1',
+      dayLabel: 'Día 1 · Lunes',
+      title: 'Rutina A — Pierna + Deltoides',
+      tag: 'Énfasis piernas',
+      exercises: [
+        { name: 'Sentadillas (goblet o barra)', sets: '4 × 8–12' },
+        {
+          name: 'Desplantes',
+          sets: '3 × 10 c/pierna',
+          note: 'Empezar siempre con la pierna derecha (92.7% vs 96.2% izq.)'
+        },
+        {
+          name: 'Peso muerto rumano o puente de glúteo',
+          sets: '3 × 10–12',
+          note: 'Complemento para isquiotibiales y glúteo'
+        },
+        { name: 'Deltoides: press militar + elevaciones laterales', sets: '3 × 10–15' }
+      ]
+    },
+    {
+      id: 'dia-2',
+      dayLabel: 'Día 2 · Jueves',
+      title: 'Rutina B — Tren Superior + Pesas Rusas',
+      tag: 'Fuerza + kettlebell',
+      exercises: [
+        { name: 'Lagartijas (piso o inclinadas)', sets: '3–4 × 8–12' },
+        { name: 'Dominadas asistidas', sets: '3–4 × 6–10' },
+        {
+          name: 'Levantamientos con pesa rusa (peso muerto / swings)',
+          sets: '4 × 12–15',
+          note: 'Alto gasto calórico y cadena posterior'
+        },
+        {
+          name: 'Remo con mancuerna o pesa rusa',
+          sets: '3 × 10–12',
+          note: 'Equilibra empuje/tracción y postura'
+        }
+      ]
+    },
+    {
+      id: 'dia-3',
+      dayLabel: 'Día 3 · Sábado',
+      title: 'Refuerzo Tren Inferior (Rutina A o C)',
+      tag: '2.º estímulo pierna',
+      exercises: [
+        { name: 'Sentadilla goblet con pesa rusa', sets: '4 × 10–12' },
+        { name: 'Desplante búlgaro o step-up unilateral', sets: '3 × 10 c/pierna' },
+        { name: 'Press de hombro con mancuernas', sets: '3 × 10–12' },
+        { name: 'Plancha / trabajo de core', sets: '3 × 30–45 s' }
+      ],
+      tip: 'Se puede repetir la Rutina A completa o usar esta variante híbrida para dar 2 estímulos semanales a piernas.'
     }
   ];
 

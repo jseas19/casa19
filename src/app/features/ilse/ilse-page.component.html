@@ -12,13 +12,16 @@
       </div>
     </div>
     <h1 class="hero-title">Ilse</h1>
-    <p class="hero-sub">Horario semanal, citas médicas, cuidado personal y labiales</p>
+    <p class="hero-sub">Horario semanal, entrenamiento, salud, estética y labiales</p>
   </header>
 
   <!-- Tabs -->
   <nav class="tabs-bar">
     <button class="tab-pill" [class.active]="activeTab() === 'horario'" (click)="activeTab.set('horario')">
       📅 Horario
+    </button>
+    <button class="tab-pill" [class.active]="activeTab() === 'entrenamiento'" (click)="activeTab.set('entrenamiento')">
+      🏋️ Entrenamiento
     </button>
     <button class="tab-pill" [class.active]="activeTab() === 'citas'" (click)="activeTab.set('citas')">
       🩺 Salud
@@ -67,7 +70,134 @@
       }
     }
 
-    <!-- TAB 2: SALUD Y CITAS -->
+    <!-- TAB 2: ENTRENAMIENTO -->
+    @if (activeTab() === 'entrenamiento') {
+      <div class="info-strip">
+        🎯 <strong>Meta:</strong> Recomposición corporal — ganar masa muscular (énfasis en piernas) y reducir 6.2 kg de grasa con 3 días de pesas + caminatas.
+      </div>
+
+      <h2 class="block-title">📋 Diagnóstico Actual</h2>
+      <article class="card">
+        <div class="card-head">
+          <strong>Estado físico general</strong>
+          <span class="soft-chip">Muy buena base</span>
+        </div>
+        <p class="para">
+          Ilse parte de una base sólida (<strong>76/100</strong>): tiene buena masa muscular, hidratación y minerales, y ya mantiene el hábito de gimnasio y Pilates. Su objetivo principal es <strong>recomposición corporal</strong>: reducir grasa troncal mientras fortalece el tren inferior.
+        </p>
+
+        <div class="diag-group">
+          <div class="diag-label ok">✅ Fortalezas</div>
+          <ul class="simple-list">
+            <li><strong>Buena base muscular:</strong> 23.4 kg de MME (parte alta de lo normal; control muscular 0.0 kg).</li>
+            <li><strong>Tren superior fuerte:</strong> brazos en nivel alto (123.9% izq. · 125.8% der.).</li>
+            <li><strong>Salud metabólica estable:</strong> grasa visceral en nivel 7 (normal) e hidratación/minerales en rango.</li>
+          </ul>
+        </div>
+
+        <div class="diag-group">
+          <div class="diag-label focus">🎯 Áreas de enfoque</div>
+          <ul class="simple-list">
+            <li><strong>Grasa corporal moderadamente alta:</strong> 18.9 kg (30.8%), concentrada sobre todo en el tronco (9.7 kg / 199%).</li>
+            <li><strong>Desbalance en piernas:</strong> por debajo del 100% (96.2% izq. · 92.7% der.) con ligera asimetría a favor de la izquierda.</li>
+            <li><strong>Metabolismo basal en el límite inferior:</strong> 1286 kcal/día; ganar músculo en piernas ayudará a elevarlo.</li>
+          </ul>
+        </div>
+      </article>
+
+      <h2 class="block-title">📊 Último InBody (21 dic 2026)</h2>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="lip-brand">Endocrinología · Dra. Paula Wang Zúñiga</div>
+            <div class="lip-product">Composición Corporal</div>
+          </div>
+          <span class="shade-chip">76 / 100 pts</span>
+        </div>
+
+        <div class="metric-grid">
+          @for (m of inBodyMetrics; track m.label) {
+            <div class="price-box" [class.highlight]="m.highlight">
+              <span class="price-lbl">{{ m.label }}</span>
+              <strong class="price-val">{{ m.value }}</strong>
+              <span class="metric-detail">{{ m.detail }}</span>
+            </div>
+          }
+        </div>
+
+        <ul class="simple-list segment-list">
+          <li><strong>Brazos:</strong> Nivel alto (izq. 123.9% · der. 125.8%).</li>
+          <li><strong>Tronco:</strong> Músculo normal (100.2%) · Grasa alta (9.7 kg / 199%).</li>
+          <li><strong>Piernas:</strong> Normal bajo (izq. 96.2% · der. 92.7%) — prioridad de mejora y trabajo unilateral.</li>
+        </ul>
+
+        <button class="photo-preview-btn" (click)="openImage('ilse/inbody-2026-12-21.jpg')">
+          <img src="ilse/inbody-2026-12-21.jpg" alt="Resultado InBody 21 dic 2026" />
+          <span>Ver hoja completa de InBody →</span>
+        </button>
+      </article>
+
+      <h2 class="block-title">🏋️ Rutina de Pesas (3 días / semana)</h2>
+      @for (routine of workoutRoutines; track routine.id) {
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="lip-brand">{{ routine.dayLabel }}</div>
+              <div class="routine-title">{{ routine.title }}</div>
+            </div>
+            <span class="soft-chip">{{ routine.tag }}</span>
+          </div>
+
+          <ul class="exercise-list">
+            @for (ex of routine.exercises; track ex.name) {
+              <li class="exercise-item">
+                <div class="exercise-row">
+                  <span class="exercise-name">{{ ex.name }}</span>
+                  <span class="sets-pill">{{ ex.sets }}</span>
+                </div>
+                @if (ex.note) {
+                  <div class="exercise-note">{{ ex.note }}</div>
+                }
+              </li>
+            }
+          </ul>
+
+          @if (routine.tip) {
+            <p class="lip-note">ℹ️ {{ routine.tip }}</p>
+          }
+        </article>
+      }
+
+      <article class="card">
+        <div class="card-head">
+          <strong>🧘 Martes — Pilates</strong>
+          <span class="soft-chip">Complemento</span>
+        </div>
+        <p class="para">
+          Se mantiene como trabajo de core, postura, movilidad y recuperación activa entre los días de pesas.
+        </p>
+      </article>
+
+      <h2 class="block-title">🚶 Plan de Caminatas</h2>
+      <article class="card">
+        <ul class="simple-list">
+          <li><strong>Después de comer (4–5 días/sem):</strong> 15–20 min tras el almuerzo o la cena para favorecer el control glucémico y la pérdida de grasa troncal.</li>
+          <li><strong>Días sin pesas (Mié, Vie o Dom):</strong> 1–2 caminatas de 35–45 min a paso vivo (zona 2).</li>
+          <li><strong>Meta diaria:</strong> 7,500–9,000 pasos promedio.</li>
+        </ul>
+      </article>
+
+      <h2 class="block-title">💡 Pautas y Seguimiento</h2>
+      <article class="card">
+        <ul class="simple-list">
+          <li><strong>Intensidad:</strong> Peso exigente dejando ~2 repeticiones en reserva; descansos de 60–90 s entre series.</li>
+          <li><strong>Cuidado (talasemia):</strong> Hidratación constante y evitar entrenar al agotamiento extremo.</li>
+          <li><strong>Control:</strong> Repetir InBody cada 8–12 semanas para evaluar recomposición corporal.</li>
+        </ul>
+      </article>
+    }
+
+    <!-- TAB 3: SALUD Y CITAS -->
     @if (activeTab() === 'citas') {
       <h2 class="block-title">🩺 Citas Médicas</h2>
       @for (appt of appointments; track appt.month) {
