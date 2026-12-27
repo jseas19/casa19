@@ -49,6 +49,20 @@
           </div>
         }
 
+        @if (p.hikes && p.hikes.length > 0) {
+          <button class="hike-banner-tile" (click)="switchTab('hikes')">
+            <div class="hike-banner-left">
+              <div class="hike-banner-kicker">🌳 Opcional • Poco sol y muchos árboles</div>
+              <div class="hike-banner-title">Senderismo bajo sombra</div>
+              <div class="hike-banner-sub">{{ p.hikes.length }} lugares cerca de {{ p.houseName }}</div>
+              @if (getHikesPickedSummary(p); as pickedHike) {
+                <div class="tile-picked">✓ {{ pickedHike }}</div>
+              }
+            </div>
+            <span class="hike-banner-arrow">Ver →</span>
+          </button>
+        }
+
         <div class="card">
           <div class="card-title">🏡 {{ p.houseName }} ({{ p.platform }})</div>
           <div class="info-line"><strong>Anfitriones:</strong> {{ p.hosts }}</div>
@@ -282,10 +296,97 @@
           </button>
           <button
             class="pager-btn"
-            (click)="switchTab(currentDayIndex() === p.days.length - 1 ? 'tips' : p.days[currentDayIndex() + 1].id)"
+            (click)="switchTab(currentDayIndex() === p.days.length - 1 ? (p.hikes?.length ? 'hikes' : 'tips') : p.days[currentDayIndex() + 1].id)"
           >
-            {{ currentDayIndex() === p.days.length - 1 ? 'Tips y Lista →' : p.days[currentDayIndex() + 1].label + ' →' }}
+            {{ currentDayIndex() === p.days.length - 1 ? (p.hikes?.length ? '🥾 Senderismo →' : 'Tips y Lista →') : p.days[currentDayIndex() + 1].label + ' →' }}
           </button>
+        </div>
+      </section>
+    }
+
+    <!-- HIKES / SENDERISMO VIEW -->
+    @if (activeTab() === 'hikes' && p.hikes && p.hikes.length > 0) {
+      <section class="view">
+        <div class="day-hero" style="background: linear-gradient(135deg, #15803D 0%, #0D9488 100%)">
+          <div class="day-pill">🌳 Senderismo bajo sombra</div>
+          <div class="day-title">Rutas con muchos árboles</div>
+          <div class="day-sub">3 opciones cercanas a {{ p.houseName }} donde casi no pega el sol</div>
+        </div>
+
+        @if (p.hikingTip) {
+          <div class="tip-box">🌿 {{ p.hikingTip }}</div>
+        }
+
+        <div class="sec-bar hike">🥾 3 lugares recomendados (A, B, C)</div>
+        @for (item of p.hikes; track item.id) {
+          @let mem = paseoService.getMemory(p.id, item.id);
+          <div class="opt-card" [class.picked]="mem.picked">
+            <div class="opt-top">
+              <div class="opt-top-left">
+                <span class="badge" [ngClass]="'b-' + item.letter.toLowerCase()">{{ item.letter }}</span>
+                <span class="opt-title">{{ item.title }}</span>
+              </div>
+              <button class="pick-btn" (click)="paseoService.togglePick(p.id, item.id)">
+                {{ mem.picked ? '✓ Fuimos' : 'Elegir' }}
+              </button>
+            </div>
+
+            <div class="chips-row">
+              @for (c of item.chips; track c.label) {
+                <span class="chip" [ngClass]="c.tone || ''">{{ c.label }}</span>
+              }
+            </div>
+
+            <div class="opt-desc">{{ item.desc }}</div>
+
+            <div class="btn-row">
+              <a class="btn-maps" style="background: #15803d" [href]="item.mapsUrl" target="_blank" rel="noopener">
+                📍 Google Maps
+              </a>
+              <a class="btn-waze" [href]="item.wazeUrl" target="_blank" rel="noopener">
+                🚗 Waze
+              </a>
+            </div>
+
+            <div class="memory-bar">
+              <div class="stars-row">
+                @for (s of stars; track s) {
+                  <button
+                    class="star-btn"
+                    [class.lit]="s <= mem.rating"
+                    (click)="paseoService.setRating(p.id, item.id, s)"
+                    [title]="s + ' estrellas'"
+                  >
+                    ★
+                  </button>
+                }
+              </div>
+              <button class="note-toggle" (click)="toggleNote(item.id)">
+                {{ mem.note ? '📝 Ver nota' : '+ Nota' }}
+              </button>
+            </div>
+
+            @if (expandedNoteId() === item.id || mem.note) {
+              <textarea
+                class="note-input"
+                rows="2"
+                placeholder="¿Qué tal la sombra, el sendero o los animales que vieron?"
+                [ngModel]="mem.note"
+                (ngModelChange)="paseoService.setNote(p.id, item.id, $event)"
+              ></textarea>
+            }
+          </div>
+        }
+
+        <div class="pager">
+          @if (p.days.length > 0) {
+            <button class="pager-btn" (click)="switchTab(p.days[p.days.length - 1].id)">
+              ← {{ p.days[p.days.length - 1].label }}
+            </button>
+          } @else {
+            <button class="pager-btn" (click)="switchTab('home')">← Inicio</button>
+          }
+          <button class="pager-btn" (click)="switchTab('tips')">Tips y Lista →</button>
         </div>
       </section>
     }
@@ -330,7 +431,11 @@
         }
 
         <div class="pager">
-          @if (p.days.length > 0) {
+          @if (p.hikes && p.hikes.length > 0) {
+            <button class="pager-btn" (click)="switchTab('hikes')">
+              ← 🥾 Senderismo
+            </button>
+          } @else if (p.days.length > 0) {
             <button class="pager-btn" (click)="switchTab(p.days[p.days.length - 1].id)">
               ← {{ p.days[p.days.length - 1].label }}
             </button>
@@ -362,6 +467,18 @@
             [title]="d.label"
           >
             {{ d.short }}
+          </button>
+        }
+
+        @if (p.hikes && p.hikes.length > 0) {
+          <button
+            class="nav-btn"
+            [class.active]="activeTab() === 'hikes'"
+            [style.background]="activeTab() === 'hikes' ? '#15803D' : null"
+            (click)="switchTab('hikes')"
+            title="Senderismo bajo sombra"
+          >
+            🥾
           </button>
         }
 

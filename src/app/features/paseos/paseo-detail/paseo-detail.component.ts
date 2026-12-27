@@ -57,4 +57,11 @@ export class PaseoDetailComponent {
     const b = day.beaches.find(x => this.paseoService.getMemory(paseo.id, x.id).picked);
     return [f ? `🍽️ ${f.letter}` : '', b ? `🏖️ ${b.letter}` : ''].filter(Boolean).join(' · ');
   }
+
+  public getHikesPickedSummary(paseo: Paseo): string {
+    const picked = (paseo.hikes ?? [])
+      .filter(h => this.paseoService.getMemory(paseo.id, h.id).picked)
+      .map(h => h.letter);
+    return picked.length > 0 ? `🥾 ${picked.join(', ')}` : '';
+  }
 }

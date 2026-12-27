@@ -69,8 +69,8 @@ export class HomeLobbyComponent {
         badge: `${paseosCount} ${paseosCount === 1 ? 'paseo' : 'paseos'}`,
         badgeBg: '#e0f7f4',
         badgeColor: '#0d9488',
-        tags: ['Playas', 'Sodas', 'Itinerarios'],
-        keywords: 'paseos viajes playas casas perro loco restaurantes guias vacaciones'
+        tags: ['Playas', 'Senderismo', 'Sodas'],
+        keywords: 'paseos viajes playas senderismo bosque sombra arboles diria nosara catalinas casas perro loco restaurantes guias vacaciones'
       },
       {
         id: 'seguridad',

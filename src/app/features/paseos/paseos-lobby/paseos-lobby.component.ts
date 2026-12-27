@@ -53,6 +53,14 @@ export class PaseosLobbyComponent {
 
       if (inBasic) return true;
 
+      const inHikes = (p.hikes ?? []).some(
+        h =>
+          h.title.toLowerCase().includes(q) ||
+          h.desc.toLowerCase().includes(q) ||
+          'senderismo arboles sombra bosque'.includes(q)
+      );
+      if (inHikes) return true;
+
       return p.days.some(
         d =>
           d.title.toLowerCase().includes(q) ||

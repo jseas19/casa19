@@ -81,6 +81,8 @@ export interface Paseo {
   importantNote?: string;
   routine: string[];
   days: PaseoDay[];
+  hikingTip?: string;
+  hikes?: PaseoOption[];
   checklist: PaseoChecklistItem[];
   gallery: PaseoGalleryImage[];
   generalTips: string[];

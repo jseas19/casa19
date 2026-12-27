@@ -598,6 +598,53 @@ export const INITIAL_PASEOS: Paseo[] = [
         night: 'Llegada por la tarde a Santo Tomás de Santo Domingo, Heredia.'
       }
     ],
+    hikingTip:
+      'En enero Guanacaste está en época seca y muchos árboles de bosque seco botan hojas. Estos 3 lugares destacan por tener bosque de galería, manglar o valles húmedos con buena sombra natural. Ideal iniciar temprano (7:00 – 9:30 AM) con agua, calzado cerrado y repelente.',
+    hikes: [
+      {
+        id: 'hike-A',
+        letter: 'A',
+        title: 'Parque Nacional Diriá (Sector La Casona, Arado)',
+        chips: [
+          { label: '₡1,000 nac.', tone: 'price-low' },
+          { label: 'Bosque denso y río', tone: 'neutral' },
+          { label: '1 h – 1 h 15 min', tone: 'time' },
+          { label: '4x4 último tramo', tone: 'neutral' }
+        ],
+        desc: 'La opción más fresca y sombreada de Santa Cruz: bosque de transición a húmedo y bosque de galería junto al río Brasil con árboles gigantes (pochotes, cedros y tempisques). Sendero El Venado (1.6 km) y ruta hacia la catarata y pozas (~3.5 km), con monos congos y aves. Horario SINAC: 8:00 AM – 3:00/4:00 PM.',
+        mapsUrl: mapsQuery('Parque Nacional Diria Santa Cruz Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('Parque Nacional Diria Santa Cruz Guanacaste Costa Rica')
+      },
+      {
+        id: 'hike-B',
+        letter: 'B',
+        title: 'Reserva Biológica Nosara (Lagarta Lodge)',
+        chips: [
+          { label: '⭐ Recomendada para Ilse', tone: 'price-low' },
+          { label: '$10–$15 pase', tone: 'price-mid' },
+          { label: 'Manglar y árboles gigantes', tone: 'neutral' },
+          { label: '55 min – 1 h 05 min', tone: 'time' },
+          { label: 'Plano y sin polvo', tone: 'neutral' }
+        ],
+        desc: 'Ideal para proteger los ojos y la piel sensible: sombra constante bajo manglares centenarios y árboles enormes de Guanacaste y Panamá, terreno plano (menos sudor) y acceso temprano desde las 7:00 AM directo en recepción. Senderos Los Árboles y Los Congos (~1.5–2 h, dificultad baja); combina perfecto con el Día 4 (Ruta Sur). Horario: 7:00 AM – 5:00 PM.',
+        mapsUrl: mapsQuery('Nosara Biological Reserve Lagarta Lodge Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('Nosara Biological Reserve Lagarta Lodge Guanacaste Costa Rica')
+      },
+      {
+        id: 'hike-C',
+        letter: 'C',
+        title: 'Senderos de Las Catalinas (Valles Zapotal y Guachipelín)',
+        chips: [
+          { label: 'Gratis', tone: 'price-low' },
+          { label: 'Túneles de bosque', tone: 'neutral' },
+          { label: '1 h 10 min (asfalto)', tone: 'time' },
+          { label: 'Bien señalizado', tone: 'neutral' }
+        ],
+        desc: 'Red gratuita de senderos muy bien cuidados al norte de Potrero. Para evitar el sol de las crestas altas, elegir los circuitos internos de valle (Zapotal, El Cielo y Punta Guachipelín), que avanzan bajo túneles de bosque tropical con abundante sombra y permiten cerrar con baño en Playa Danta o Dantita. Combina muy bien con el Día 5 (Norte).',
+        mapsUrl: mapsQuery('Las Catalinas Trailhead Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('Las Catalinas Trailhead Guanacaste Costa Rica')
+      }
+    ],
     checklist: [
       { id: 'c1', text: 'Confirmar con Roger y Cristina el pin exacto de Casa Paraíso' },
       { id: 'c2', text: 'Descargar mapa offline de Guanacaste en Google Maps' },
