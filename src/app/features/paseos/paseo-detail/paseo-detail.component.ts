@@ -20,6 +20,7 @@ export class PaseoDetailComponent {
   private paseoId = signal<string>(this.route.snapshot.paramMap.get('id') || '');
   public activeTab = signal<string>('home');
   public dayFilter = signal<'all' | 'food' | 'beach'>('all');
+  public hikeFilter = signal<'all' | 'forest' | 'waterfall'>('all');
   public expandedNoteId = signal<string | null>(null);
 
   public paseo = computed<Paseo | undefined>(() =>
@@ -44,6 +45,7 @@ export class PaseoDetailComponent {
   public switchTab(tabId: string): void {
     this.activeTab.set(tabId);
     this.dayFilter.set('all');
+    this.hikeFilter.set('all');
     this.expandedNoteId.set(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -59,9 +61,17 @@ export class PaseoDetailComponent {
   }
 
   public getHikesPickedSummary(paseo: Paseo): string {
-    const picked = (paseo.hikes ?? [])
+    const forestPicked = (paseo.hikes ?? [])
       .filter(h => this.paseoService.getMemory(paseo.id, h.id).picked)
       .map(h => h.letter);
-    return picked.length > 0 ? `🥾 ${picked.join(', ')}` : '';
+    const waterfallPicked = (paseo.waterfallHikes ?? [])
+      .filter(h => this.paseoService.getMemory(paseo.id, h.id).picked)
+      .map(h => h.letter);
+    return [
+      forestPicked.length > 0 ? `🌳 ${forestPicked.join(', ')}` : '',
+      waterfallPicked.length > 0 ? `💧 ${waterfallPicked.join(', ')}` : ''
+    ]
+      .filter(Boolean)
+      .join(' · ');
   }
 }

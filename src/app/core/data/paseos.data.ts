@@ -599,36 +599,35 @@ export const INITIAL_PASEOS: Paseo[] = [
       }
     ],
     hikingTip:
-      'En enero Guanacaste está en época seca y muchos árboles de bosque seco botan hojas. Estos 3 lugares destacan por tener bosque de galería, manglar o valles húmedos con buena sombra natural. Ideal iniciar temprano (7:00 – 9:30 AM) con agua, calzado cerrado y repelente.',
+      'En enero Guanacaste está en época seca y muchos árboles de bosque seco botan hojas. Estas opciones destacan por tener bosque de galería, manglar, valles húmedos o cataratas con agua en enero. Ideal iniciar temprano (7:00 – 9:30 AM) con agua, calzado adecuado, lentes UV400 y repelente.',
     hikes: [
       {
-        id: 'hike-A',
-        letter: 'A',
-        title: 'Parque Nacional Diriá (Sector La Casona, Arado)',
-        chips: [
-          { label: '₡1,000 nac.', tone: 'price-low' },
-          { label: 'Bosque denso y río', tone: 'neutral' },
-          { label: '1 h – 1 h 15 min', tone: 'time' },
-          { label: '4x4 último tramo', tone: 'neutral' }
-        ],
-        desc: 'La opción más fresca y sombreada de Santa Cruz: bosque de transición a húmedo y bosque de galería junto al río Brasil con árboles gigantes (pochotes, cedros y tempisques). Sendero El Venado (1.6 km) y ruta hacia la catarata y pozas (~3.5 km), con monos congos y aves. Horario SINAC: 8:00 AM – 3:00/4:00 PM.',
-        mapsUrl: mapsQuery('Parque Nacional Diria Santa Cruz Guanacaste Costa Rica'),
-        wazeUrl: wazeQuery('Parque Nacional Diria Santa Cruz Guanacaste Costa Rica')
-      },
-      {
         id: 'hike-B',
-        letter: 'B',
+        letter: 'A',
         title: 'Reserva Biológica Nosara (Lagarta Lodge)',
         chips: [
-          { label: '⭐ Recomendada para Ilse', tone: 'price-low' },
+          { label: '⭐ Más cercana · Recomendada para Ilse', tone: 'price-low' },
           { label: '$10–$15 pase', tone: 'price-mid' },
-          { label: 'Manglar y árboles gigantes', tone: 'neutral' },
           { label: '55 min – 1 h 05 min', tone: 'time' },
           { label: 'Plano y sin polvo', tone: 'neutral' }
         ],
-        desc: 'Ideal para proteger los ojos y la piel sensible: sombra constante bajo manglares centenarios y árboles enormes de Guanacaste y Panamá, terreno plano (menos sudor) y acceso temprano desde las 7:00 AM directo en recepción. Senderos Los Árboles y Los Congos (~1.5–2 h, dificultad baja); combina perfecto con el Día 4 (Ruta Sur). Horario: 7:00 AM – 5:00 PM.',
+        desc: 'La opción más cercana y más recomendable para proteger los ojos y la piel sensible: sombra constante bajo manglares centenarios y árboles enormes de Guanacaste y Panamá, terreno plano (menos sudor) y acceso temprano desde las 7:00 AM directo en recepción. Senderos Los Árboles y Los Congos (~1.5–2 h, dificultad baja); combina perfecto con el Día 4 (Ruta Sur). Horario: 7:00 AM – 5:00 PM.',
         mapsUrl: mapsQuery('Nosara Biological Reserve Lagarta Lodge Guanacaste Costa Rica'),
         wazeUrl: wazeQuery('Nosara Biological Reserve Lagarta Lodge Guanacaste Costa Rica')
+      },
+      {
+        id: 'hike-A',
+        letter: 'B',
+        title: 'Parque Nacional Diriá (Catarata Quebrada Brasil)',
+        chips: [
+          { label: '💧 Catarata más cercana', tone: 'price-low' },
+          { label: '₡1,000 nac.', tone: 'price-low' },
+          { label: '1 h – 1 h 15 min', tone: 'time' },
+          { label: '4x4 último tramo', tone: 'neutral' }
+        ],
+        desc: 'La opción más fresca y sombreada de Santa Cruz y la catarata más cercana: bosque de transición a húmedo y bosque de galería junto al río Brasil con árboles gigantes (pochotes, cedros y tempisques). Sendero El Venado (1.6 km) y ruta hacia la catarata (~15 m) y pozas cristalinas (~3.5 km), con monos congos y aves. En enero baja un poco el caudal pero sigue corriendo. Horario SINAC: 8:00 AM – 3:00/4:00 PM.',
+        mapsUrl: mapsQuery('Parque Nacional Diria Santa Cruz Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('Parque Nacional Diria Santa Cruz Guanacaste Costa Rica')
       },
       {
         id: 'hike-C',
@@ -643,6 +642,64 @@ export const INITIAL_PASEOS: Paseo[] = [
         desc: 'Red gratuita de senderos muy bien cuidados al norte de Potrero. Para evitar el sol de las crestas altas, elegir los circuitos internos de valle (Zapotal, El Cielo y Punta Guachipelín), que avanzan bajo túneles de bosque tropical con abundante sombra y permiten cerrar con baño en Playa Danta o Dantita. Combina muy bien con el Día 5 (Norte).',
         mapsUrl: mapsQuery('Las Catalinas Trailhead Guanacaste Costa Rica'),
         wazeUrl: wazeQuery('Las Catalinas Trailhead Guanacaste Costa Rica')
+      }
+    ],
+    waterfallHikes: [
+      {
+        id: 'hike-D',
+        letter: 'A',
+        title: 'Catarata Belén (Belén de Nosarita, Nicoya/Sámara)',
+        chips: [
+          { label: '⭐ Más cercana · Más recomendada', tone: 'price-low' },
+          { label: '~₡1,000 entrada', tone: 'price-low' },
+          { label: '1 h 15 min – 1 h 25 min', tone: 'time' },
+          { label: 'Caminata corta', tone: 'neutral' }
+        ],
+        desc: 'La catarata más cercana después de Diriá: pozas naturales escalonadas rodeadas de vegetación y buena sombra. Caminata corta y sencilla, ideal para refrescarse sin tanto esfuerzo físico; en enero todavía mantiene agua agradable. Camino rural de lastre en el tramo final.',
+        mapsUrl: mapsQuery('Catarata Belen Samara Nicoya Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('Catarata Belen Samara Nicoya Guanacaste Costa Rica')
+      },
+      {
+        id: 'hike-E',
+        letter: 'B',
+        title: 'Catarata Llanos de Cortés (Bagaces)',
+        chips: [
+          { label: 'Más lejos', tone: 'price-mid' },
+          { label: '1 h 45 min', tone: 'time' },
+          { label: 'Agua abundante en enero', tone: 'price-low' },
+          { label: '5–10 min a pie', tone: 'neutral' }
+        ],
+        desc: 'Catarata grande con excelente caudal todo enero. El acceso es un descenso corto (5–10 min por gradas y sendero) con árboles que dan sombra alrededor de la poza. Buena opción si Ilse prefiere poco esfuerzo y menos sudor, aunque implica un trayecto más largo en carro.',
+        mapsUrl: mapsQuery('Catarata Llanos de Cortes Bagaces Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('Catarata Llanos de Cortes Bagaces Guanacaste Costa Rica')
+      },
+      {
+        id: 'hike-F',
+        letter: 'C',
+        title: 'Catarata Oropéndola (Rincón de la Vieja)',
+        chips: [
+          { label: 'Más lejos', tone: 'price-mid' },
+          { label: '~2 h', tone: 'time' },
+          { label: 'Bosque denso y sombra', tone: 'price-low' },
+          { label: 'Caída de 25 m', tone: 'neutral' }
+        ],
+        desc: 'La mejor combinación de catarata turquesa grande y sendero muy sombreado (~20–30 min dentro de bosque espeso con puente colgante hasta una caída de 25 m). Vale la pena si dedican toda una mañana saliendo temprano (~7:00 AM).',
+        mapsUrl: mapsQuery('Catarata Oropendola Rincon de la Vieja Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('Catarata Oropendola Rincon de la Vieja Guanacaste Costa Rica')
+      },
+      {
+        id: 'hike-G',
+        letter: 'D',
+        title: 'Catarata La Leona (Curubandé, Liberia)',
+        chips: [
+          { label: 'Más lejos', tone: 'price-mid' },
+          { label: '1 h 45 min – 2 h', tone: 'time' },
+          { label: 'Guía obligatorio', tone: 'neutral' },
+          { label: 'Aventura en cañón', tone: 'neutral' }
+        ],
+        desc: 'Caminata de ~2 km (ida) hacia un cañón de roca volcánica y agua turquesa, con guía local y chaleco salvavidas. Nota para Ilse: implica cruzar el río, nadar en el último tramo y tiene partes abiertas al sol, por lo que es menos cómoda si necesita protegerse los ojos.',
+        mapsUrl: mapsQuery('La Leona Waterfall Curubande Liberia Guanacaste Costa Rica'),
+        wazeUrl: wazeQuery('La Leona Waterfall Curubande Liberia Guanacaste Costa Rica')
       }
     ],
     checklist: [

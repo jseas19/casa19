@@ -52,9 +52,11 @@
         @if (p.hikes && p.hikes.length > 0) {
           <button class="hike-banner-tile" (click)="switchTab('hikes')">
             <div class="hike-banner-left">
-              <div class="hike-banner-kicker">🌳 Opcional • Poco sol y muchos árboles</div>
-              <div class="hike-banner-title">Senderismo bajo sombra</div>
-              <div class="hike-banner-sub">{{ p.hikes.length }} lugares cerca de {{ p.houseName }}</div>
+              <div class="hike-banner-kicker">🌳 Opcional • Bosques con sombra y cataratas</div>
+              <div class="hike-banner-title">Senderismo y Cataratas</div>
+              <div class="hike-banner-sub">
+                {{ p.hikes.length + (p.waterfallHikes?.length ?? 0) }} lugares (cercanos y escapadas)
+              </div>
               @if (getHikesPickedSummary(p); as pickedHike) {
                 <div class="tile-picked">✓ {{ pickedHike }}</div>
               }
@@ -308,74 +310,153 @@
     @if (activeTab() === 'hikes' && p.hikes && p.hikes.length > 0) {
       <section class="view">
         <div class="day-hero" style="background: linear-gradient(135deg, #15803D 0%, #0D9488 100%)">
-          <div class="day-pill">🌳 Senderismo bajo sombra</div>
-          <div class="day-title">Rutas con muchos árboles</div>
-          <div class="day-sub">3 opciones cercanas a {{ p.houseName }} donde casi no pega el sol</div>
+          <div class="day-pill">🌳 Senderismo y Cataratas</div>
+          <div class="day-title">Rutas con sombra y agua</div>
+          <div class="day-sub">Bosques cercanos a {{ p.houseName }} + opciones con catarata</div>
         </div>
 
-        @if (p.hikingTip) {
+        @if (p.waterfallHikes && p.waterfallHikes.length > 0) {
+          <div class="filter-row">
+            <button class="filter-btn" [class.active]="hikeFilter() === 'all'" (click)="hikeFilter.set('all')">
+              Todo
+            </button>
+            <button class="filter-btn" [class.active]="hikeFilter() === 'forest'" (click)="hikeFilter.set('forest')">
+              🌳 Bosques ({{ p.hikes.length }})
+            </button>
+            <button class="filter-btn" [class.active]="hikeFilter() === 'waterfall'" (click)="hikeFilter.set('waterfall')">
+              💧 Cataratas ({{ p.waterfallHikes.length }})
+            </button>
+          </div>
+        }
+
+        @if (p.hikingTip && hikeFilter() === 'all') {
           <div class="tip-box">🌿 {{ p.hikingTip }}</div>
         }
 
-        <div class="sec-bar hike">🥾 3 lugares recomendados (A, B, C)</div>
-        @for (item of p.hikes; track item.id) {
-          @let mem = paseoService.getMemory(p.id, item.id);
-          <div class="opt-card" [class.picked]="mem.picked">
-            <div class="opt-top">
-              <div class="opt-top-left">
-                <span class="badge" [ngClass]="'b-' + item.letter.toLowerCase()">{{ item.letter }}</span>
-                <span class="opt-title">{{ item.title }}</span>
+        @if (hikeFilter() === 'all' || hikeFilter() === 'forest') {
+          <div class="sec-bar hike">🌳 Bosques con sombra (cercanos)</div>
+          @for (item of p.hikes; track item.id) {
+            @let mem = paseoService.getMemory(p.id, item.id);
+            <div class="opt-card" [class.picked]="mem.picked">
+              <div class="opt-top">
+                <div class="opt-top-left">
+                  <span class="badge" [ngClass]="'b-' + item.letter.toLowerCase()">{{ item.letter }}</span>
+                  <span class="opt-title">{{ item.title }}</span>
+                </div>
+                <button class="pick-btn" (click)="paseoService.togglePick(p.id, item.id)">
+                  {{ mem.picked ? '✓ Fuimos' : 'Elegir' }}
+                </button>
               </div>
-              <button class="pick-btn" (click)="paseoService.togglePick(p.id, item.id)">
-                {{ mem.picked ? '✓ Fuimos' : 'Elegir' }}
-              </button>
-            </div>
 
-            <div class="chips-row">
-              @for (c of item.chips; track c.label) {
-                <span class="chip" [ngClass]="c.tone || ''">{{ c.label }}</span>
-              }
-            </div>
-
-            <div class="opt-desc">{{ item.desc }}</div>
-
-            <div class="btn-row">
-              <a class="btn-maps" style="background: #15803d" [href]="item.mapsUrl" target="_blank" rel="noopener">
-                📍 Google Maps
-              </a>
-              <a class="btn-waze" [href]="item.wazeUrl" target="_blank" rel="noopener">
-                🚗 Waze
-              </a>
-            </div>
-
-            <div class="memory-bar">
-              <div class="stars-row">
-                @for (s of stars; track s) {
-                  <button
-                    class="star-btn"
-                    [class.lit]="s <= mem.rating"
-                    (click)="paseoService.setRating(p.id, item.id, s)"
-                    [title]="s + ' estrellas'"
-                  >
-                    ★
-                  </button>
+              <div class="chips-row">
+                @for (c of item.chips; track c.label) {
+                  <span class="chip" [ngClass]="c.tone || ''">{{ c.label }}</span>
                 }
               </div>
-              <button class="note-toggle" (click)="toggleNote(item.id)">
-                {{ mem.note ? '📝 Ver nota' : '+ Nota' }}
-              </button>
-            </div>
 
-            @if (expandedNoteId() === item.id || mem.note) {
-              <textarea
-                class="note-input"
-                rows="2"
-                placeholder="¿Qué tal la sombra, el sendero o los animales que vieron?"
-                [ngModel]="mem.note"
-                (ngModelChange)="paseoService.setNote(p.id, item.id, $event)"
-              ></textarea>
-            }
-          </div>
+              <div class="opt-desc">{{ item.desc }}</div>
+
+              <div class="btn-row">
+                <a class="btn-maps" style="background: #15803d" [href]="item.mapsUrl" target="_blank" rel="noopener">
+                  📍 Google Maps
+                </a>
+                <a class="btn-waze" [href]="item.wazeUrl" target="_blank" rel="noopener">
+                  🚗 Waze
+                </a>
+              </div>
+
+              <div class="memory-bar">
+                <div class="stars-row">
+                  @for (s of stars; track s) {
+                    <button
+                      class="star-btn"
+                      [class.lit]="s <= mem.rating"
+                      (click)="paseoService.setRating(p.id, item.id, s)"
+                      [title]="s + ' estrellas'"
+                    >
+                      ★
+                    </button>
+                  }
+                </div>
+                <button class="note-toggle" (click)="toggleNote(item.id)">
+                  {{ mem.note ? '📝 Ver nota' : '+ Nota' }}
+                </button>
+              </div>
+
+              @if (expandedNoteId() === item.id || mem.note) {
+                <textarea
+                  class="note-input"
+                  rows="2"
+                  placeholder="¿Qué tal la sombra, el sendero o los animales que vieron?"
+                  [ngModel]="mem.note"
+                  (ngModelChange)="paseoService.setNote(p.id, item.id, $event)"
+                ></textarea>
+              }
+            </div>
+          }
+        }
+
+        @if ((hikeFilter() === 'all' || hikeFilter() === 'waterfall') && p.waterfallHikes && p.waterfallHikes.length > 0) {
+          <div class="sec-bar beach">💧 Senderismo con cataratas (cerca y más lejos)</div>
+          @for (item of p.waterfallHikes; track item.id) {
+            @let mem = paseoService.getMemory(p.id, item.id);
+            <div class="opt-card" [class.picked]="mem.picked">
+              <div class="opt-top">
+                <div class="opt-top-left">
+                  <span class="badge" [ngClass]="'b-' + item.letter.toLowerCase()">{{ item.letter }}</span>
+                  <span class="opt-title">{{ item.title }}</span>
+                </div>
+                <button class="pick-btn" (click)="paseoService.togglePick(p.id, item.id)">
+                  {{ mem.picked ? '✓ Fuimos' : 'Elegir' }}
+                </button>
+              </div>
+
+              <div class="chips-row">
+                @for (c of item.chips; track c.label) {
+                  <span class="chip" [ngClass]="c.tone || ''">{{ c.label }}</span>
+                }
+              </div>
+
+              <div class="opt-desc">{{ item.desc }}</div>
+
+              <div class="btn-row">
+                <a class="btn-maps" style="background: #0284c7" [href]="item.mapsUrl" target="_blank" rel="noopener">
+                  📍 Google Maps
+                </a>
+                <a class="btn-waze" [href]="item.wazeUrl" target="_blank" rel="noopener">
+                  🚗 Waze
+                </a>
+              </div>
+
+              <div class="memory-bar">
+                <div class="stars-row">
+                  @for (s of stars; track s) {
+                    <button
+                      class="star-btn"
+                      [class.lit]="s <= mem.rating"
+                      (click)="paseoService.setRating(p.id, item.id, s)"
+                      [title]="s + ' estrellas'"
+                    >
+                      ★
+                    </button>
+                  }
+                </div>
+                <button class="note-toggle" (click)="toggleNote(item.id)">
+                  {{ mem.note ? '📝 Ver nota' : '+ Nota' }}
+                </button>
+              </div>
+
+              @if (expandedNoteId() === item.id || mem.note) {
+                <textarea
+                  class="note-input"
+                  rows="2"
+                  placeholder="¿Cómo estuvo el caudal, el acceso y la sombra?"
+                  [ngModel]="mem.note"
+                  (ngModelChange)="paseoService.setNote(p.id, item.id, $event)"
+                ></textarea>
+              }
+            </div>
+          }
         }
 
         <div class="pager">

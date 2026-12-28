@@ -7,7 +7,7 @@ export interface PaseoChip {
 
 export interface PaseoOption {
   id: string;
-  letter: 'A' | 'B' | 'C';
+  letter: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
   title: string;
   chips: PaseoChip[];
   desc: string;
@@ -83,6 +83,7 @@ export interface Paseo {
   days: PaseoDay[];
   hikingTip?: string;
   hikes?: PaseoOption[];
+  waterfallHikes?: PaseoOption[];
   checklist: PaseoChecklistItem[];
   gallery: PaseoGalleryImage[];
   generalTips: string[];
