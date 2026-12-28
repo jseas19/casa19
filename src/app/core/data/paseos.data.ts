@@ -709,7 +709,8 @@ export const INITIAL_PASEOS: Paseo[] = [
       { id: 'c4', text: 'Lista de compras de cenas (Jeffry) para el súper en Santa Cruz' },
       { id: 'c5', text: 'Bloqueador solar, sombreros, lentes y paños de playa' },
       { id: 'c6', text: 'Sillas o pareo, hielera pequeña y visor de snorkel' },
-      { id: 'c7', text: 'Colones en efectivo / SINPE Móvil listo para sodas locales' }
+      { id: 'c7', text: 'Colones en efectivo / SINPE Móvil listo para sodas locales' },
+      { id: 'c8', text: 'Repelente de zancudos (para atardeceres, terraza y senderismo)' }
     ],
     gallery: [
       {
@@ -727,6 +728,7 @@ export const INITIAL_PASEOS: Paseo[] = [
     ],
     generalTips: [
       'Clima de enero: Plena época seca, muy soleado. Llevar bloqueador, sombrero y agua.',
+      'Repelente de zancudos: Llevar buen repelente para el atardecer en la playa, la terraza/piscina y las caminatas en bosque.',
       'Almuerzos: Llegar entre 12:30 y 1:15 PM para agarrar mesa fácil en temporada alta.',
       'Pagos: Tarjeta en restaurantes; colones en efectivo o SINPE Móvil en sodas.',
       'Equipo: Paños, sillas/pareo, hielera y visor de snorkel (San Juanillo, Conchal, Penca).',
