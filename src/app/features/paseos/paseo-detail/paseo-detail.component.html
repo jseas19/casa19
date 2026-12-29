@@ -148,8 +148,8 @@
           }
         }
 
-        @if (dayFilter() === 'all' || dayFilter() === 'food') {
-          <div class="sec-bar">🍽️ Almuerzo ({{ d.foodTime }})</div>
+        @if ((dayFilter() === 'all' || dayFilter() === 'food') && d.foods.length > 0) {
+          <div class="sec-bar">{{ d.foodLabel || '🍽️ Almuerzo' }} ({{ d.foodTime }})</div>
           @for (item of d.foods; track item.id) {
             @let mem = paseoService.getMemory(p.id, item.id);
             <div class="opt-card" [class.picked]="mem.picked">

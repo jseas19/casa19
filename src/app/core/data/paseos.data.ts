@@ -1,4 +1,4 @@
-import { Paseo } from '../models/paseo.model';
+import { Paseo, PaseoOption } from '../models/paseo.model';
 
 const mapsCoords = (lat: number, lng: number) =>
   `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}`;
@@ -12,13 +12,270 @@ const mapsQuery = (q: string) =>
 const wazeQuery = (q: string) =>
   `https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes`;
 
+const buildParaisoDinnerOptions = (
+  dayPrefix: string,
+  dayOfWeek: 'sat' | 'sun' | 'mon' | 'tue'
+): PaseoOption[] => [
+  {
+    id: `${dayPrefix}-fA`,
+    letter: 'A',
+    title: 'La Fogata Bar & Grill (Playa Junquillal)',
+    chips: [
+      { label: '$$ Moderado', tone: 'price-mid' },
+      { label: 'Fusión / Parrilla', tone: 'neutral' },
+      { label: '8 min', tone: 'time' },
+      dayOfWeek === 'mon'
+        ? { label: '⚠️ Cerrado lunes', tone: 'price-mid' }
+        : { label: dayOfWeek === 'sat' ? 'Hasta 11:00 PM' : 'Hasta 10:00 PM', tone: 'price-low' }
+    ],
+    desc:
+      dayOfWeek === 'mon'
+        ? 'Restaurante familiar muy bien reseñado (cocina tica con toques colombianos y peruanos). Nota: habitualmente cierra los lunes; confirmar antes de salir o elegir Café Playa Negra.'
+        : 'Restaurante familiar muy bien reseñado a pocos minutos de la casa: cocina tica con toques colombianos y peruanos, parrilla y mariscos en ambiente cálido y relajado.',
+    mapsUrl: mapsQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica'),
+    wazeUrl: wazeQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica')
+  },
+  {
+    id: `${dayPrefix}-fB`,
+    letter: 'B',
+    title: 'Café Playa Negra / Leche de Tigre (Playa Negra)',
+    chips: [
+      ...(dayOfWeek === 'mon' ? [{ label: '⭐ Ideal para lunes', tone: 'price-low' as const }] : []),
+      { label: '$$ Moderado', tone: 'price-mid' },
+      { label: 'Fusión peruana / Mariscos', tone: 'neutral' },
+      { label: '12 min', tone: 'time' },
+      { label: 'Todos los días • 9:00 PM', tone: 'price-low' }
+    ],
+    desc: 'Muy popular para cenar en Los Pargos / Playa Negra: fusión peruana, ceviches, mariscos frescos y platos internacionales con excelente ambiente nocturno.',
+    mapsUrl: mapsQuery('Cafe Playa Negra Leche de Tigre Playa Negra Guanacaste Costa Rica'),
+    wazeUrl: wazeQuery('Cafe Playa Negra Leche de Tigre Playa Negra Guanacaste Costa Rica')
+  },
+  {
+    id: `${dayPrefix}-fC`,
+    letter: 'C',
+    title: 'Villa Deevena (Playa Negra)',
+    chips: [
+      { label: '$$–$$$ Especial', tone: 'price-mid' },
+      { label: 'Cocina francesa / Autor', tone: 'neutral' },
+      { label: '12–15 min', tone: 'time' },
+      dayOfWeek === 'mon' || dayOfWeek === 'sun'
+        ? { label: '⚠️ Mar–Sáb • 5–9 PM', tone: 'price-mid' }
+        : { label: 'Reservar • 5–9 PM', tone: 'price-low' }
+    ],
+    desc:
+      dayOfWeek === 'mon' || dayOfWeek === 'sun'
+        ? 'Uno de los mejores restaurantes de la zona (chef francés, pescado fresco y salsas de autor). Nota: suele operar de martes a sábado (5:00 – 9:00 PM); reservar al +506 2653 2328.'
+        : 'Experiencia gastronómica íntima y especial en pareja: chef francés, pesca local fresca y cocina de autor. Se recomienda reservar con anticipación (+506 2653 2328).',
+    mapsUrl: mapsQuery('Villa Deevena Playa Negra Guanacaste Costa Rica'),
+    wazeUrl: wazeQuery('Villa Deevena Playa Negra Guanacaste Costa Rica')
+  }
+];
+
 export const INITIAL_PASEOS: Paseo[] = [
+  {
+    id: 'casa-paraiso-ene-2027',
+    year: 2027,
+    title: 'Casa Paraíso • Enero (Descanso)',
+    location: 'Paraíso, Santa Cruz, Guanacaste',
+    datesLabel: 'Vie. 8 al Mié. 13 de enero de 2027',
+    nightsLabel: '5 noches / 6 días',
+    travelers: 'Ilse & Jeffry',
+    status: 'upcoming',
+    heroImage: 'paseos/2027/casa-perro-loco/casa-exterior.jpeg',
+    accentColor: '#6366F1',
+    gradient: 'linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%)',
+    houseName: 'Paraíso',
+    platform: 'Airbnb',
+    hosts: 'Roger y Cristina',
+    checkIn: 'Vie. 8 ene • llegada nocturna (~8:30 – 9:30 PM)',
+    checkOut: 'Mié. 13 ene • salida 4:00 AM',
+    departureFrom: 'Santo Tomás de Santo Domingo, Heredia (cerca del Hotel Bougainvillea)',
+    address: 'Calle Perro Loco, 500 m SO plaza de deportes Paraíso, Guanacaste',
+    mapsUrl: mapsCoords(10.1817507, -85.79993743299997),
+    wazeUrl: wazeCoords(10.1817507, -85.79993743299997),
+    importantNote:
+      'Itinerario adaptado por cuidados post-láser CO₂ en los ojos de Ilse: cero exposición al sol (permanecer dentro de la casa de día), viajes a la playa pospuestos para julio, piscina para Ilse únicamente después de las 5:00 PM y sin sumergirse (Jeffry puede usarla en cualquier momento). Salida el viernes 4:00–5:00 PM y regreso el miércoles a las 4:00 AM para evitar el sol en carretera. Coordinar llegada nocturna y salida de madrugada con Roger y Cristina.',
+    routine: [
+      'Cuidado solar (Ilse): Permanecer únicamente dentro de la casa durante el día, sin exponerse al sol. Viajes a la playa pospuestos para julio.',
+      'Piscina (Jeffry): Acceso libre en cualquier momento del día.',
+      'Piscina (Ilse): Únicamente después de las 5:00 PM y sin sumergirse (evitar mojar rostro y ojos).',
+      'Desayunos y almuerzos: Preparados en Casa Paraíso por Ilse y Jeffry.',
+      'Noche (única salida): Salida opcional después del atardecer para cenar en restaurantes cercanos (8–15 min).'
+    ],
+    days: [
+      {
+        id: 'd1',
+        short: 'V8',
+        label: 'Vie. 8 ene',
+        badge: 'Día 1 • Viernes 8 de enero',
+        title: 'Viaje al atardecer y llegada',
+        shortPlace: 'Salida 4–5 PM',
+        subtitle: 'Salida 4:00 – 5:00 PM desde Santo Domingo para evitar el sol (~4 h 30 min)',
+        grad: 'linear-gradient(135deg, #4F46E5 0%, #0284C7 100%)',
+        accent: '#4F46E5',
+        morningIcon: 'car',
+        morningTitle: '4:00 – 5:00 PM • Salida hacia Guanacaste sin sol fuerte',
+        morningText:
+          'Salir al caer la tarde para proteger los ojos de Ilse del sol. Ruta: Circunvalación Norte → Ruta 27 → Ruta 23 → Ruta 1 → Puente La Amistad → Nicoya → Santa Cruz → 27 de Abril → Paraíso.',
+        extra: {
+          icon: 'cart',
+          title: 'Compras de desayunos y almuerzos (GAM o Santa Cruz)',
+          text: 'Ideal llevar lo principal desde Santo Domingo en hielera para llegar directo de noche. Si pasan por Maxi Palí Santa Cruz, recordar que suele cerrar a las 9:00 PM.',
+          mapsUrl: mapsQuery('Maxi Pali Santa Cruz Guanacaste Costa Rica'),
+          wazeUrl: wazeQuery('Maxi Pali Santa Cruz Guanacaste Costa Rica'),
+          mapsLabel: 'Maxi Palí'
+        },
+        checkinNote:
+          '8:30 – 9:30 PM • Check-in nocturno en Casa Paraíso: coordinar ingreso autónomo con Roger y Cristina, instalarse y descansar.',
+        foodLabel: '🌙 Cena',
+        foodTime: 'En ruta o en casa',
+        foods: [],
+        beaches: [],
+        night: 'Cena ligera en ruta o en Casa Paraíso al llegar, y a descansar del viaje.'
+      },
+      {
+        id: 'd2',
+        short: 'S9',
+        label: 'Sáb. 9 ene',
+        badge: 'Día 2 • Sábado 9 de enero',
+        title: 'Descanso en casa y cena nocturna',
+        shortPlace: 'Casa + Cena',
+        subtitle: 'Día 100% tranquilo en Casa Paraíso • Salida solo de noche',
+        grad: 'linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%)',
+        accent: '#0284C7',
+        morningIcon: 'sun',
+        morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
+        morningText:
+          'Mañana libre de piscina para Jeffry mientras Ilse descansa bajo techo sin sol. Desayuno y almuerzo preparados por Ilse y Jeffry. Después de las 5:00 PM, Ilse puede disfrutar la piscina sin sumergirse.',
+        foodLabel: '🌙 Opciones para cenar',
+        foodTime: '6:30 – 8:30 PM',
+        foods: buildParaisoDinnerOptions('e-d2', 'sat'),
+        beaches: [],
+        night: 'Regreso corto a Casa Paraíso (~8–15 min) y noche tranquila.'
+      },
+      {
+        id: 'd3',
+        short: 'D10',
+        label: 'Dom. 10 ene',
+        badge: 'Día 3 • Domingo 10 de enero',
+        title: 'Domingo relajado y cena fuera',
+        shortPlace: 'Casa + Cena',
+        subtitle: 'Piscina sin prisa, cocina en casa y salida nocturna',
+        grad: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',
+        accent: '#7C3AED',
+        morningIcon: 'sun',
+        morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
+        morningText:
+          'Jeffry disfruta la piscina a gusto; Ilse se mantiene dentro de la casa protegida del sol. Desayuno y almuerzo preparados entre ambos. A partir de las 5:00 PM, rato de piscina para Ilse sin sumergirse.',
+        tip: 'Villa Deevena habitualmente cierra los domingos; La Fogata (hasta 10:00 PM) y Café Playa Negra (hasta 9:00 PM) sí abren domingo.',
+        foodLabel: '🌙 Opciones para cenar',
+        foodTime: '6:30 – 8:30 PM',
+        foods: buildParaisoDinnerOptions('e-d3', 'sun'),
+        beaches: [],
+        night: 'Regreso corto a Casa Paraíso y descanso.'
+      },
+      {
+        id: 'd4',
+        short: 'L11',
+        label: 'Lun. 11 ene',
+        badge: 'Día 4 • Lunes 11 de enero',
+        title: 'Lunes de descanso y cena nocturna',
+        shortPlace: 'Casa + Cena',
+        subtitle: 'Ritmo lento bajo techo • Café Playa Negra abre lunes',
+        grad: 'linear-gradient(135deg, #14B8A6 0%, #0284C7 100%)',
+        accent: '#0D9488',
+        morningIcon: 'sun',
+        morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
+        morningText:
+          'Desayuno y almuerzo caseros preparados por Ilse y Jeffry. Piscina libre todo el día para Jeffry; Ilse dentro de la casa sin sol y piscina después de las 5:00 PM sin sumergirse.',
+        tip: 'Los lunes suelen cerrar La Fogata y Villa Deevena: Café Playa Negra / Leche de Tigre abre todos los días hasta las 9:00 PM.',
+        foodLabel: '🌙 Opciones para cenar',
+        foodTime: '6:30 – 8:30 PM',
+        foods: buildParaisoDinnerOptions('e-d4', 'mon'),
+        beaches: [],
+        night: 'Regreso a Casa Paraíso y descanso.'
+      },
+      {
+        id: 'd5',
+        short: 'M12',
+        label: 'Mar. 12 ene',
+        badge: 'Día 5 • Martes 12 de enero',
+        title: 'Último día completo y cena especial',
+        shortPlace: 'Casa + Cena',
+        subtitle: 'Disfrutar la casa, cena de despedida y dejar maletas listas',
+        grad: 'linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)',
+        accent: '#D97706',
+        morningIcon: 'sun',
+        morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
+        morningText:
+          'Último día completo en la casa: desayuno y almuerzo preparados por Ilse y Jeffry, piscina libre para Jeffry y último baño después de las 5:00 PM para Ilse sin sumergirse. Dejar todo empacado antes de dormir.',
+        tip: 'Excelente noche para una cena especial de despedida en Villa Deevena (abre martes, reservar antes) o repetir su favorito.',
+        foodLabel: '🌙 Cena de despedida',
+        foodTime: '6:30 – 8:30 PM',
+        foods: buildParaisoDinnerOptions('e-d5', 'tue'),
+        beaches: [],
+        night: 'Dejar maletas, hielera y café listos para salir temprano a las 4:00 AM.'
+      },
+      {
+        id: 'd6',
+        short: 'M13',
+        label: 'Mié. 13 ene',
+        badge: 'Día 6 • Miércoles 13 de enero',
+        title: 'Regreso de madrugada (4:00 AM)',
+        shortPlace: 'Salida 4:00 AM',
+        subtitle: 'Salida 4:00 AM para evitar el sol en carretera (~4 h 30 min)',
+        grad: 'linear-gradient(135deg, #334155 0%, #6366F1 100%)',
+        accent: '#475569',
+        morningIcon: 'car',
+        morningTitle: '4:00 AM • Check-out temprano y regreso al GAM',
+        morningText:
+          'Salir de Casa Paraíso alrededor de las 4:00 AM para avanzar casi todo el trayecto sin sol y llegar a Santo Domingo cerca de las 8:30 AM. Llevar café, agua y snacks listos desde la noche anterior.',
+        foodLabel: '☕ En ruta',
+        foodTime: 'Madrugada',
+        foods: [],
+        beaches: [],
+        night: 'Llegada en la mañana (~8:30 AM) a Santo Tomás de Santo Domingo, Heredia.'
+      }
+    ],
+    checklist: [
+      { id: 'c1', text: 'Coordinar con Roger y Cristina llegada nocturna (vie. ~8:30–9:30 PM) y salida 4:00 AM (mié.)' },
+      { id: 'c2', text: 'Confirmar el pin exacto de Casa Paraíso y descargar mapa offline de Guanacaste' },
+      { id: 'c3', text: 'Kit post-láser CO₂ de Ilse: gotas, cremas indicadas, lentes UV400 y sombrero para traslados' },
+      { id: 'c4', text: 'Compras de desayunos y almuerzos (Ilse y Jeffry) + hielera lista desde Santo Domingo' },
+      { id: 'c5', text: 'Reservar mesa con anticipación si van a Villa Deevena (+506 2653 2328)' },
+      { id: 'c6', text: 'Repelente de zancudos para la piscina después de las 5:00 PM y cenas nocturnas' },
+      { id: 'c7', text: 'Entretenimiento bajo techo (libros, tablet/series descargadas, juegos de mesa)' },
+      { id: 'c8', text: 'Colones en efectivo / SINPE Móvil y tarjeta para restaurantes' }
+    ],
+    gallery: [
+      {
+        src: 'paseos/2027/casa-perro-loco/check-in-check-out.jpeg',
+        caption: 'Reserva vie. 8 al mié. 13 ene • Llegada nocturna y salida 4:00 AM'
+      },
+      {
+        src: 'paseos/2027/casa-perro-loco/lugares-anfitriones.jpeg',
+        caption: 'Piscina infinita de agua salada • Anfitriones Roger y Cristina'
+      },
+      {
+        src: 'paseos/2027/casa-perro-loco/direccion.jpeg',
+        caption: 'Dirección registrada en Airbnb'
+      }
+    ],
+    generalTips: [
+      'Cuidado de Ilse (post-láser CO₂): Permanecer dentro de la casa durante el día sin exposición solar; piscina únicamente después de las 5:00 PM y sin sumergirse.',
+      'Traslados sin sol: Salida el viernes 4:00–5:00 PM y regreso el miércoles 4:00 AM para evitar el sol fuerte en carretera.',
+      'Compras en el GAM: Llevar los víveres principales de desayunos y almuerzos desde Santo Domingo en hielera para no depender del horario nocturno de supermercados.',
+      'Cenas nocturnas: Revisar días de cierre (La Fogata cierra lunes; Villa Deevena opera mar–sáb y requiere reserva). Café Playa Negra abre todos los días hasta las 9:00 PM.',
+      'Repelente: Indispensable a partir de las 5:00 PM en la terraza/piscina y al salir a cenar.',
+      'Mapa offline: Descargar Guanacaste sin conexión en Google Maps antes de salir, especialmente para manejar de noche y de madrugada.'
+    ]
+  },
   {
     id: 'casa-perro-loco-2027',
     year: 2027,
-    title: 'Casa Paraíso',
+    title: 'Casa Paraíso • Julio (Playas)',
     location: 'Paraíso, Santa Cruz, Guanacaste',
-    datesLabel: 'Vie. 8 al Mié. 13 de enero de 2027',
+    datesLabel: 'Julio de 2027 (fechas por definir)',
     nightsLabel: '5 noches / 6 días',
     travelers: 'Ilse & Jeffry',
     status: 'upcoming',
@@ -28,8 +285,8 @@ export const INITIAL_PASEOS: Paseo[] = [
     houseName: 'Paraíso',
     platform: 'Airbnb',
     hosts: 'Roger y Cristina',
-    checkIn: 'Vie. 8 ene • desde las 2:00 PM',
-    checkOut: 'Mié. 13 ene • antes de las 10:00 AM',
+    checkIn: 'Día 1 • desde las 2:00 PM (por definir)',
+    checkOut: 'Día 6 • antes de las 10:00 AM (por definir)',
     departureFrom: 'Santo Tomás de Santo Domingo, Heredia (cerca del Hotel Bougainvillea)',
     address: 'Calle Perro Loco, 500 m SO plaza de deportes Paraíso, Guanacaste',
     mapsUrl: mapsCoords(10.1817507, -85.79993743299997),
@@ -46,9 +303,9 @@ export const INITIAL_PASEOS: Paseo[] = [
     days: [
       {
         id: 'd1',
-        short: 'V8',
-        label: 'Vie. 8 ene',
-        badge: 'Día 1 • Viernes 8 de enero',
+        short: 'D1',
+        label: 'Día 1',
+        badge: 'Día 1 • Julio 2027',
         title: 'Llegada + Playa cercana',
         shortPlace: 'Llegada + P. Blanca',
         subtitle: 'Salida 7:30–8:00 AM desde Santo Domingo (~4 h 30 min)',
@@ -155,9 +412,9 @@ export const INITIAL_PASEOS: Paseo[] = [
       },
       {
         id: 'd2',
-        short: 'S9',
-        label: 'Sáb. 9 ene',
-        badge: 'Día 2 • Sábado 9 de enero',
+        short: 'D2',
+        label: 'Día 2',
+        badge: 'Día 2 • Julio 2027',
         title: 'Playa Negra y Callejones',
         shortPlace: 'Callejones y P. Negra',
         subtitle: 'Zona cercana (10–20 min) para descansar del viaje',
@@ -252,9 +509,9 @@ export const INITIAL_PASEOS: Paseo[] = [
       },
       {
         id: 'd3',
-        short: 'D10',
-        label: 'Dom. 10 ene',
-        badge: 'Día 3 • Domingo 10 de enero',
+        short: 'D3',
+        label: 'Día 3',
+        badge: 'Día 3 • Julio 2027',
         title: 'Avellanas y Villarreal',
         shortPlace: 'Avellanas y Norte',
         subtitle: 'Restaurantes variados sin precios inflados (~25–35 min)',
@@ -348,9 +605,9 @@ export const INITIAL_PASEOS: Paseo[] = [
       },
       {
         id: 'd4',
-        short: 'L11',
-        label: 'Lun. 11 ene',
-        badge: 'Día 4 • Lunes 11 de enero',
+        short: 'D4',
+        label: 'Día 4',
+        badge: 'Día 4 • Julio 2027',
         title: 'Ruta Sur: Marbella y S. Juanillo',
         shortPlace: 'Marbella y S. Juanillo',
         subtitle: 'Costa virgen, aguas turquesa y poco turismo (~25–45 min)',
@@ -359,7 +616,7 @@ export const INITIAL_PASEOS: Paseo[] = [
         morningIcon: 'sun',
         morningTitle: '6:00 AM – 12:00 PM • Mañana en casa',
         morningText: 'Desayuno de Ilse y piscina. Salir tipo 12:00–12:15 PM para aprovechar bien el sur.',
-        tip: 'En enero es época seca y los caminos al sur suelen estar muy bien (confirmar con Roger y Cristina antes de salir).',
+        tip: 'En julio suele darse el veranillo de San Juan, pero conviene confirmar con Roger y Cristina el estado de los caminos de lastre al sur antes de salir.',
         foodTime: '1:00 PM',
         foods: [
           {
@@ -446,9 +703,9 @@ export const INITIAL_PASEOS: Paseo[] = [
       },
       {
         id: 'd5',
-        short: 'M12',
-        label: 'Mar. 12 ene',
-        badge: 'Día 5 • Martes 12 de enero',
+        short: 'D5',
+        label: 'Día 5',
+        badge: 'Día 5 • Julio 2027',
         title: 'Norte: Brasilito y Conchal',
         shortPlace: 'Brasilito y Conchal',
         subtitle: 'Cierre con broche de oro (~50–55 min por asfalto)',
@@ -543,9 +800,9 @@ export const INITIAL_PASEOS: Paseo[] = [
       },
       {
         id: 'd6',
-        short: 'M13',
-        label: 'Mié. 13 ene',
-        badge: 'Día 6 • Miércoles 13 de enero',
+        short: 'D6',
+        label: 'Día 6',
+        badge: 'Día 6 • Julio 2027',
         title: 'Regreso a Santo Domingo',
         shortPlace: 'Regreso al GAM',
         subtitle: 'Check-out antes de las 10:00 AM (~4 h 30 min)',
@@ -599,7 +856,7 @@ export const INITIAL_PASEOS: Paseo[] = [
       }
     ],
     hikingTip:
-      'En enero Guanacaste está en época seca y muchos árboles de bosque seco botan hojas. Estas opciones destacan por tener bosque de galería, manglar, valles húmedos o cataratas con agua en enero. Ideal iniciar temprano (7:00 – 9:30 AM) con agua, calzado adecuado, lentes UV400 y repelente.',
+      'En julio el bosque de Guanacaste está verde y las cataratas llevan muy buen caudal. Ideal iniciar temprano (7:00 – 9:30 AM) para aprovechar la mañana fresca antes de posibles lluvias de tarde, llevando agua, calzado antideslizante, lentes UV400 y repelente.',
     hikes: [
       {
         id: 'hike-B',
@@ -715,7 +972,7 @@ export const INITIAL_PASEOS: Paseo[] = [
     gallery: [
       {
         src: 'paseos/2027/casa-perro-loco/check-in-check-out.jpeg',
-        caption: 'Check-in vie. 8 (14:00) • Check-out mié. 13 (10:00)'
+        caption: 'Referencia de horarios de Casa Paraíso (fechas de julio por confirmar)'
       },
       {
         src: 'paseos/2027/casa-perro-loco/lugares-anfitriones.jpeg',
@@ -727,7 +984,7 @@ export const INITIAL_PASEOS: Paseo[] = [
       }
     ],
     generalTips: [
-      'Clima de enero: Plena época seca, muy soleado. Llevar bloqueador, sombrero y agua.',
+      'Clima de julio: Temporada verde / veranillo en Guanacaste (mañanas soleadas y posibles aguaceros en la tarde). Llevar bloqueador, sombrero, agua y capas livianas.',
       'Repelente de zancudos: Llevar buen repelente para el atardecer en la playa, la terraza/piscina y las caminatas en bosque.',
       'Almuerzos: Llegar entre 12:30 y 1:15 PM para agarrar mesa fácil en temporada alta.',
       'Pagos: Tarjeta en restaurantes; colones en efectivo o SINPE Móvil en sodas.',

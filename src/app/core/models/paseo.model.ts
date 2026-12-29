@@ -40,6 +40,7 @@ export interface PaseoDay {
   extra?: PaseoExtraStop;
   tip?: string;
   checkinNote?: string;
+  foodLabel?: string;
   foodTime: string;
   foods: PaseoOption[];
   beachTime?: string;
