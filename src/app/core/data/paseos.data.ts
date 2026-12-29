@@ -1,4 +1,4 @@
-import { Paseo, PaseoOption } from '../models/paseo.model';
+import { Paseo } from '../models/paseo.model';
 
 const mapsCoords = (lat: number, lng: number) =>
   `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}`;
@@ -11,65 +11,6 @@ const mapsQuery = (q: string) =>
 
 const wazeQuery = (q: string) =>
   `https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes`;
-
-const buildParaisoDinnerOptions = (
-  dayPrefix: string,
-  dayOfWeek: 'sat' | 'sun' | 'mon' | 'tue'
-): PaseoOption[] => [
-  {
-    id: `${dayPrefix}-fA`,
-    letter: 'A',
-    title: 'La Fogata Bar & Grill (Playa Junquillal)',
-    chips: [
-      { label: '$$ Moderado', tone: 'price-mid' },
-      { label: 'Fusión / Parrilla', tone: 'neutral' },
-      { label: '8 min', tone: 'time' },
-      dayOfWeek === 'mon'
-        ? { label: '⚠️ Cerrado lunes', tone: 'price-mid' }
-        : { label: dayOfWeek === 'sat' ? 'Hasta 11:00 PM' : 'Hasta 10:00 PM', tone: 'price-low' }
-    ],
-    desc:
-      dayOfWeek === 'mon'
-        ? 'Restaurante familiar muy bien reseñado (cocina tica con toques colombianos y peruanos). Nota: habitualmente cierra los lunes; confirmar antes de salir o elegir Café Playa Negra.'
-        : 'Restaurante familiar muy bien reseñado a pocos minutos de la casa: cocina tica con toques colombianos y peruanos, parrilla y mariscos en ambiente cálido y relajado.',
-    mapsUrl: mapsQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica'),
-    wazeUrl: wazeQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica')
-  },
-  {
-    id: `${dayPrefix}-fB`,
-    letter: 'B',
-    title: 'Café Playa Negra / Leche de Tigre (Playa Negra)',
-    chips: [
-      ...(dayOfWeek === 'mon' ? [{ label: '⭐ Ideal para lunes', tone: 'price-low' as const }] : []),
-      { label: '$$ Moderado', tone: 'price-mid' },
-      { label: 'Fusión peruana / Mariscos', tone: 'neutral' },
-      { label: '12 min', tone: 'time' },
-      { label: 'Todos los días • 9:00 PM', tone: 'price-low' }
-    ],
-    desc: 'Muy popular para cenar en Los Pargos / Playa Negra: fusión peruana, ceviches, mariscos frescos y platos internacionales con excelente ambiente nocturno.',
-    mapsUrl: mapsQuery('Cafe Playa Negra Leche de Tigre Playa Negra Guanacaste Costa Rica'),
-    wazeUrl: wazeQuery('Cafe Playa Negra Leche de Tigre Playa Negra Guanacaste Costa Rica')
-  },
-  {
-    id: `${dayPrefix}-fC`,
-    letter: 'C',
-    title: 'Villa Deevena (Playa Negra)',
-    chips: [
-      { label: '$$–$$$ Especial', tone: 'price-mid' },
-      { label: 'Cocina francesa / Autor', tone: 'neutral' },
-      { label: '12–15 min', tone: 'time' },
-      dayOfWeek === 'mon' || dayOfWeek === 'sun'
-        ? { label: '⚠️ Mar–Sáb • 5–9 PM', tone: 'price-mid' }
-        : { label: 'Reservar • 5–9 PM', tone: 'price-low' }
-    ],
-    desc:
-      dayOfWeek === 'mon' || dayOfWeek === 'sun'
-        ? 'Uno de los mejores restaurantes de la zona (chef francés, pescado fresco y salsas de autor). Nota: suele operar de martes a sábado (5:00 – 9:00 PM); reservar al +506 2653 2328.'
-        : 'Experiencia gastronómica íntima y especial en pareja: chef francés, pesca local fresca y cocina de autor. Se recomienda reservar con anticipación (+506 2653 2328).',
-    mapsUrl: mapsQuery('Villa Deevena Playa Negra Guanacaste Costa Rica'),
-    wazeUrl: wazeQuery('Villa Deevena Playa Negra Guanacaste Costa Rica')
-  }
-];
 
 export const INITIAL_PASEOS: Paseo[] = [
   {
@@ -87,20 +28,20 @@ export const INITIAL_PASEOS: Paseo[] = [
     houseName: 'Paraíso',
     platform: 'Airbnb',
     hosts: 'Roger y Cristina',
-    checkIn: 'Vie. 8 ene • llegada nocturna (~8:30 – 9:30 PM)',
+    checkIn: 'Vie. 8 ene • llegada nocturna (~7:30 – 9:30 PM)',
     checkOut: 'Mié. 13 ene • salida 4:00 AM',
     departureFrom: 'Santo Tomás de Santo Domingo, Heredia (cerca del Hotel Bougainvillea)',
     address: 'Calle Perro Loco, 500 m SO plaza de deportes Paraíso, Guanacaste',
     mapsUrl: mapsCoords(10.1817507, -85.79993743299997),
     wazeUrl: wazeCoords(10.1817507, -85.79993743299997),
     importantNote:
-      'Itinerario adaptado por cuidados post-láser CO₂ en los ojos de Ilse: cero exposición al sol (permanecer dentro de la casa de día), viajes a la playa pospuestos para julio, piscina para Ilse únicamente después de las 5:00 PM y sin sumergirse (Jeffry puede usarla en cualquier momento). Salida el viernes 4:00–5:00 PM y regreso el miércoles a las 4:00 AM para evitar el sol en carretera. Coordinar llegada nocturna y salida de madrugada con Roger y Cristina.',
+      'Itinerario adaptado por cuidados post-láser CO₂ en los ojos de Ilse: cero exposición al sol (permanecer dentro de la casa de día), viajes a la playa pospuestos para julio, piscina para Ilse únicamente después de las 5:00 PM y sin sumergirse (Jeffry puede usarla en cualquier momento). Salida el viernes 3:00–5:00 PM y regreso el miércoles a las 4:00 AM para evitar el sol en carretera. Coordinar llegada nocturna y salida de madrugada con Roger y Cristina.',
     routine: [
       'Cuidado solar (Ilse): Permanecer únicamente dentro de la casa durante el día, sin exponerse al sol. Viajes a la playa pospuestos para julio.',
       'Piscina (Jeffry): Acceso libre en cualquier momento del día.',
       'Piscina (Ilse): Únicamente después de las 5:00 PM y sin sumergirse (evitar mojar rostro y ojos).',
       'Desayunos y almuerzos: Preparados en Casa Paraíso por Ilse y Jeffry.',
-      'Noche (única salida): Salida opcional después del atardecer para cenar en restaurantes cercanos (8–15 min).'
+      'Noche (única salida): Salida opcional después del atardecer para cenar en distintas zonas (8 min hasta 1 h máx).'
     ],
     days: [
       {
@@ -109,14 +50,14 @@ export const INITIAL_PASEOS: Paseo[] = [
         label: 'Vie. 8 ene',
         badge: 'Día 1 • Viernes 8 de enero',
         title: 'Viaje al atardecer y llegada',
-        shortPlace: 'Salida 4–5 PM',
-        subtitle: 'Salida 4:00 – 5:00 PM desde Santo Domingo para evitar el sol (~4 h 30 min)',
+        shortPlace: 'Salida 3–5 PM',
+        subtitle: 'Salida 3:00 – 5:00 PM desde Santo Domingo para evitar el sol fuerte (~4 h 30 min)',
         grad: 'linear-gradient(135deg, #4F46E5 0%, #0284C7 100%)',
         accent: '#4F46E5',
         morningIcon: 'car',
-        morningTitle: '4:00 – 5:00 PM • Salida hacia Guanacaste sin sol fuerte',
+        morningTitle: '3:00 – 5:00 PM • Salida hacia Guanacaste al caer la tarde',
         morningText:
-          'Salir al caer la tarde para proteger los ojos de Ilse del sol. Ruta: Circunvalación Norte → Ruta 27 → Ruta 23 → Ruta 1 → Puente La Amistad → Nicoya → Santa Cruz → 27 de Abril → Paraíso.',
+          'Salir entre las 3:00 y 5:00 PM para proteger los ojos de Ilse del sol. Ruta: Circunvalación Norte → Ruta 27 → Ruta 23 → Ruta 1 → Puente La Amistad → Nicoya → Santa Cruz → 27 de Abril → Paraíso.',
         extra: {
           icon: 'cart',
           title: 'Compras de desayunos y almuerzos (GAM o Santa Cruz)',
@@ -126,7 +67,7 @@ export const INITIAL_PASEOS: Paseo[] = [
           mapsLabel: 'Maxi Palí'
         },
         checkinNote:
-          '8:30 – 9:30 PM • Check-in nocturno en Casa Paraíso: coordinar ingreso autónomo con Roger y Cristina, instalarse y descansar.',
+          '7:30 – 9:30 PM • Check-in nocturno en Casa Paraíso: coordinar ingreso autónomo con Roger y Cristina, instalarse y descansar.',
         foodLabel: '🌙 Cena',
         foodTime: 'En ruta o en casa',
         foods: [],
@@ -138,9 +79,9 @@ export const INITIAL_PASEOS: Paseo[] = [
         short: 'S9',
         label: 'Sáb. 9 ene',
         badge: 'Día 2 • Sábado 9 de enero',
-        title: 'Descanso en casa y cena nocturna',
-        shortPlace: 'Casa + Cena',
-        subtitle: 'Día 100% tranquilo en Casa Paraíso • Salida solo de noche',
+        title: 'Descanso + Cena cercana (Junquillal / P. Negra)',
+        shortPlace: 'Cena: P. Negra',
+        subtitle: 'Día tranquilo en casa • Restaurantes muy cerca (8–15 min)',
         grad: 'linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%)',
         accent: '#0284C7',
         morningIcon: 'sun',
@@ -149,7 +90,50 @@ export const INITIAL_PASEOS: Paseo[] = [
           'Mañana libre de piscina para Jeffry mientras Ilse descansa bajo techo sin sol. Desayuno y almuerzo preparados por Ilse y Jeffry. Después de las 5:00 PM, Ilse puede disfrutar la piscina sin sumergirse.',
         foodLabel: '🌙 Opciones para cenar',
         foodTime: '6:30 – 8:30 PM',
-        foods: buildParaisoDinnerOptions('e-d2', 'sat'),
+        foods: [
+          {
+            id: 'e-d2-fA',
+            letter: 'A',
+            title: 'La Fogata Bar & Grill (Playa Junquillal)',
+            chips: [
+              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: 'Fusión / Parrilla', tone: 'neutral' },
+              { label: '8 min', tone: 'time' },
+              { label: 'Hasta 11:00 PM', tone: 'price-low' }
+            ],
+            desc: 'Restaurante familiar muy bien reseñado a pocos minutos de la casa: cocina tica con toques colombianos y peruanos, parrilla y mariscos en ambiente cálido y relajado.',
+            mapsUrl: mapsQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d2-fB',
+            letter: 'B',
+            title: 'Café Playa Negra / Leche de Tigre (Playa Negra)',
+            chips: [
+              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: 'Fusión peruana / Mariscos', tone: 'neutral' },
+              { label: '12 min', tone: 'time' },
+              { label: 'Todos los días • 9:00 PM', tone: 'price-low' }
+            ],
+            desc: 'Muy popular para cenar en Los Pargos / Playa Negra: fusión peruana, ceviches, mariscos frescos y platos internacionales con excelente ambiente nocturno.',
+            mapsUrl: mapsQuery('Cafe Playa Negra Leche de Tigre Playa Negra Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Cafe Playa Negra Leche de Tigre Playa Negra Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d2-fC',
+            letter: 'C',
+            title: 'Villa Deevena (Playa Negra)',
+            chips: [
+              { label: '$$–$$$ Especial', tone: 'price-mid' },
+              { label: 'Cocina francesa / Autor', tone: 'neutral' },
+              { label: '12–15 min', tone: 'time' },
+              { label: 'Reservar • 5–9 PM', tone: 'price-low' }
+            ],
+            desc: 'Experiencia gastronómica íntima y especial en pareja: chef francés, pesca local fresca y cocina de autor. Abre mar–sáb; reservar al +506 2653 2328.',
+            mapsUrl: mapsQuery('Villa Deevena Playa Negra Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Villa Deevena Playa Negra Guanacaste Costa Rica')
+          }
+        ],
         beaches: [],
         night: 'Regreso corto a Casa Paraíso (~8–15 min) y noche tranquila.'
       },
@@ -158,61 +142,189 @@ export const INITIAL_PASEOS: Paseo[] = [
         short: 'D10',
         label: 'Dom. 10 ene',
         badge: 'Día 3 • Domingo 10 de enero',
-        title: 'Domingo relajado y cena fuera',
-        shortPlace: 'Casa + Cena',
-        subtitle: 'Piscina sin prisa, cocina en casa y salida nocturna',
+        title: 'Domingo en casa + Cena en Avellanas',
+        shortPlace: 'Cena: Avellanas',
+        subtitle: 'Piscina sin prisa, cocina en casa y noche en Playa Avellanas (~25 min)',
         grad: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',
         accent: '#7C3AED',
         morningIcon: 'sun',
         morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
         morningText:
           'Jeffry disfruta la piscina a gusto; Ilse se mantiene dentro de la casa protegida del sol. Desayuno y almuerzo preparados entre ambos. A partir de las 5:00 PM, rato de piscina para Ilse sin sumergirse.',
-        tip: 'Villa Deevena habitualmente cierra los domingos; La Fogata (hasta 10:00 PM) y Café Playa Negra (hasta 9:00 PM) sí abren domingo.',
-        foodLabel: '🌙 Opciones para cenar',
+        foodLabel: '🌙 Opciones para cenar (Avellanas)',
         foodTime: '6:30 – 8:30 PM',
-        foods: buildParaisoDinnerOptions('e-d3', 'sun'),
+        foods: [
+          {
+            id: 'e-d3-fA',
+            letter: 'A',
+            title: 'Il Rustico (Playa Avellanas)',
+            chips: [
+              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: 'Italiano / Pizza', tone: 'neutral' },
+              { label: '25 min', tone: 'time' },
+              { label: '5:30 – 9:00 PM', tone: 'price-low' }
+            ],
+            desc: 'Auténtico restaurante italiano y pizzería artesanal sobre la calle principal de Avellanas; pastas caseras y pizzas recién salidas del horno en ambiente acogedor (cierra martes).',
+            mapsUrl: mapsQuery('Il Rustico Playa Avellanas Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Il Rustico Playa Avellanas Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d3-fB',
+            letter: 'B',
+            title: 'La Esquina de Avellanas / Fuego Vivo',
+            chips: [
+              { label: '$$ Razonable', tone: 'price-mid' },
+              { label: 'Asado / Patio gourmet', tone: 'neutral' },
+              { label: '25 min', tone: 'time' },
+              { label: 'Todos los días • 9:00 PM', tone: 'price-low' }
+            ],
+            desc: 'Patio al aire libre iluminado con luces cálidas y varios puestos: destaca Fuego Vivo (asado argentino a la leña y empanadas), además de pizza, poke y gelato artesanal.',
+            mapsUrl: mapsQuery('La Esquina de Avellanas Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('La Esquina de Avellanas Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d3-fC',
+            letter: 'C',
+            title: 'Barumis (Playa Avellanas)',
+            chips: [
+              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: 'Burgers / Cocteles', tone: 'neutral' },
+              { label: '25 min', tone: 'time' },
+              { label: 'Jue–Mar • 9:00 PM', tone: 'price-low' }
+            ],
+            desc: 'Terraza relajada con buena música y ambiente nocturno: famoso por sus hamburguesas gourmet, pescados, coctelería artesanal y postres hechos en casa.',
+            mapsUrl: mapsQuery('Barumis Playa Avellanas Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Barumis Playa Avellanas Guanacaste Costa Rica')
+          }
+        ],
         beaches: [],
-        night: 'Regreso corto a Casa Paraíso y descanso.'
+        night: 'Regreso a Casa Paraíso (~25 min) y descanso.'
       },
       {
         id: 'd4',
         short: 'L11',
         label: 'Lun. 11 ene',
         badge: 'Día 4 • Lunes 11 de enero',
-        title: 'Lunes de descanso y cena nocturna',
-        shortPlace: 'Casa + Cena',
-        subtitle: 'Ritmo lento bajo techo • Café Playa Negra abre lunes',
+        title: 'Lunes en casa + Cena en Tamarindo',
+        shortPlace: 'Cena: Tamarindo',
+        subtitle: 'Ritmo lento bajo techo • Gran oferta nocturna abierta lunes (~35–40 min)',
         grad: 'linear-gradient(135deg, #14B8A6 0%, #0284C7 100%)',
         accent: '#0D9488',
         morningIcon: 'sun',
         morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
         morningText:
           'Desayuno y almuerzo caseros preparados por Ilse y Jeffry. Piscina libre todo el día para Jeffry; Ilse dentro de la casa sin sol y piscina después de las 5:00 PM sin sumergirse.',
-        tip: 'Los lunes suelen cerrar La Fogata y Villa Deevena: Café Playa Negra / Leche de Tigre abre todos los días hasta las 9:00 PM.',
-        foodLabel: '🌙 Opciones para cenar',
+        tip: 'Los lunes muchos locales pequeños de pueblos cercanos cierran; Tamarindo es ideal ese día porque casi todos los restaurantes operan con normalidad en la noche.',
+        foodLabel: '🌙 Opciones para cenar (Tamarindo)',
         foodTime: '6:30 – 8:30 PM',
-        foods: buildParaisoDinnerOptions('e-d4', 'mon'),
+        foods: [
+          {
+            id: 'e-d4-fA',
+            letter: 'A',
+            title: 'Pangas Beach Club (Tamarindo)',
+            chips: [
+              { label: '$$–$$$ Especial', tone: 'price-mid' },
+              { label: 'Frente al mar / Mariscos', tone: 'neutral' },
+              { label: '40 min', tone: 'time' },
+              { label: 'Todos los días • 5–9 PM', tone: 'price-low' }
+            ],
+            desc: 'Icónico restaurante frente al mar junto al estero de Tamarindo; ambiente elegante y relajado con mariscos frescos, carnes y excelentes cocteles. Conviene reservar.',
+            mapsUrl: mapsQuery('Pangas Beach Club Tamarindo Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Pangas Beach Club Tamarindo Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d4-fB',
+            letter: 'B',
+            title: 'El Mercadito de Tamarindo',
+            chips: [
+              { label: '$$ $8–$18', tone: 'price-mid' },
+              { label: 'Food court gourmet', tone: 'neutral' },
+              { label: '35 min', tone: 'time' },
+              { label: 'Abierto lunes', tone: 'price-low' }
+            ],
+            desc: 'Mercado gastronómico al aire libre con ambiente nocturno muy agradable: tacos, poke, pizza a la leña, burgers, arepas y barra de bebidas para elegir sin complicaciones.',
+            mapsUrl: mapsQuery('El Mercadito de Tamarindo Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('El Mercadito de Tamarindo Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d4-fC',
+            letter: 'C',
+            title: 'Patagonia Argentinian Grill (Tamarindo)',
+            chips: [
+              { label: '$$–$$$ Parrilla', tone: 'price-mid' },
+              { label: 'Cortes argentinos / Vinos', tone: 'neutral' },
+              { label: '35–40 min', tone: 'time' },
+              { label: 'Clásico de Tamarindo', tone: 'price-low' }
+            ],
+            desc: 'Uno de los restaurantes más tradicionales de Tamarindo para cenar: cortes argentinos a la parrilla, pastas caseras, mariscos y una excelente selección de vinos.',
+            mapsUrl: mapsQuery('Patagonia Argentinian Grill and Restaurant Tamarindo Costa Rica'),
+            wazeUrl: wazeQuery('Patagonia Argentinian Grill and Restaurant Tamarindo Costa Rica')
+          }
+        ],
         beaches: [],
-        night: 'Regreso a Casa Paraíso y descanso.'
+        night: 'Regreso a Casa Paraíso (~35–40 min) y descanso.'
       },
       {
         id: 'd5',
         short: 'M12',
         label: 'Mar. 12 ene',
         badge: 'Día 5 • Martes 12 de enero',
-        title: 'Último día completo y cena especial',
-        shortPlace: 'Casa + Cena',
-        subtitle: 'Disfrutar la casa, cena de despedida y dejar maletas listas',
+        title: 'Último día + Cena en Flamingo / Potrero',
+        shortPlace: 'Cena: Flamingo',
+        subtitle: 'Cierre especial en Costa Norte (~50–60 min por asfalto) y maletas listas',
         grad: 'linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)',
         accent: '#D97706',
         morningIcon: 'sun',
-        morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
+        morningTitle: 'Día en Casa Paraíso (6:00 AM – 5:30 PM)',
         morningText:
-          'Último día completo en la casa: desayuno y almuerzo preparados por Ilse y Jeffry, piscina libre para Jeffry y último baño después de las 5:00 PM para Ilse sin sumergirse. Dejar todo empacado antes de dormir.',
-        tip: 'Excelente noche para una cena especial de despedida en Villa Deevena (abre martes, reservar antes) o repetir su favorito.',
-        foodLabel: '🌙 Cena de despedida',
+          'Último día completo en la casa: desayuno y almuerzo preparados por Ilse y Jeffry, piscina libre para Jeffry y último baño después de las 5:00 PM para Ilse sin sumergirse. Dejar gran parte del equipaje adelantado antes de salir a cenar.',
+        tip: 'Trayecto de 50–60 min por carretera asfaltada. Regresar a buena hora para dormir bien antes de salir a las 4:00 AM.',
+        foodLabel: '🌙 Cena de despedida (Costa Norte)',
         foodTime: '6:30 – 8:30 PM',
-        foods: buildParaisoDinnerOptions('e-d5', 'tue'),
+        foods: [
+          {
+            id: 'e-d5-fA',
+            letter: 'A',
+            title: 'Coco Loco (Playa Flamingo)',
+            chips: [
+              { label: '$$–$$$ Frente al mar', tone: 'price-mid' },
+              { label: 'Mariscos / Cocteles', tone: 'neutral' },
+              { label: '55 min', tone: 'time' },
+              { label: 'Reservar', tone: 'price-low' }
+            ],
+            desc: 'Clásico sobre la arena de Playa Flamingo: mariscos frescos, pescado entero, ceviches y coctelería tropical en un ambiente nocturno inolvidable junto al mar.',
+            mapsUrl: mapsQuery('Coco Loco Playa Flamingo Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Coco Loco Playa Flamingo Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d5-fB',
+            letter: 'B',
+            title: 'La Forketta (Playa Potrero / Surfside)',
+            chips: [
+              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: 'Italiano artesanal', tone: 'neutral' },
+              { label: '60 min', tone: 'time' },
+              { label: 'Favorito local', tone: 'price-low' }
+            ],
+            desc: 'Restaurante italiano muy querido en Potrero: pastas frescas hechas a mano, pizzas a la leña y una excelente cava de vinos en ambiente cálido y relajado.',
+            mapsUrl: mapsQuery('La Forketta Playa Potrero Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('La Forketta Playa Potrero Guanacaste Costa Rica')
+          },
+          {
+            id: 'e-d5-fC',
+            letter: 'C',
+            title: 'Patagonia del Mar (Playa Brasilito)',
+            chips: [
+              { label: '$$–$$$ Especial', tone: 'price-mid' },
+              { label: 'Carnes / Mariscos / Vinos', tone: 'neutral' },
+              { label: '50 min', tone: 'time' },
+              { label: 'Ambiente tranquilo', tone: 'price-low' }
+            ],
+            desc: 'Fusión de cortes a la parrilla y mariscos frescos en Brasilito con carta de vinos muy cuidada; excelente cierre de viaje sin entrar hasta Potrero.',
+            mapsUrl: mapsQuery('Patagonia del Mar Playa Brasilito Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Patagonia del Mar Playa Brasilito Guanacaste Costa Rica')
+          }
+        ],
         beaches: [],
         night: 'Dejar maletas, hielera y café listos para salir temprano a las 4:00 AM.'
       },
@@ -238,11 +350,11 @@ export const INITIAL_PASEOS: Paseo[] = [
       }
     ],
     checklist: [
-      { id: 'c1', text: 'Coordinar con Roger y Cristina llegada nocturna (vie. ~8:30–9:30 PM) y salida 4:00 AM (mié.)' },
+      { id: 'c1', text: 'Coordinar con Roger y Cristina llegada nocturna (vie. ~7:30–9:30 PM) y salida 4:00 AM (mié.)' },
       { id: 'c2', text: 'Confirmar el pin exacto de Casa Paraíso y descargar mapa offline de Guanacaste' },
       { id: 'c3', text: 'Kit post-láser CO₂ de Ilse: gotas, cremas indicadas, lentes UV400 y sombrero para traslados' },
       { id: 'c4', text: 'Compras de desayunos y almuerzos (Ilse y Jeffry) + hielera lista desde Santo Domingo' },
-      { id: 'c5', text: 'Reservar mesa con anticipación si van a Villa Deevena (+506 2653 2328)' },
+      { id: 'c5', text: 'Reservar mesa con anticipación en restaurantes especiales (Villa Deevena, Pangas o Coco Loco)' },
       { id: 'c6', text: 'Repelente de zancudos para la piscina después de las 5:00 PM y cenas nocturnas' },
       { id: 'c7', text: 'Entretenimiento bajo techo (libros, tablet/series descargadas, juegos de mesa)' },
       { id: 'c8', text: 'Colones en efectivo / SINPE Móvil y tarjeta para restaurantes' }
@@ -250,7 +362,7 @@ export const INITIAL_PASEOS: Paseo[] = [
     gallery: [
       {
         src: 'paseos/2027/casa-perro-loco/check-in-check-out.jpeg',
-        caption: 'Reserva vie. 8 al mié. 13 ene • Llegada nocturna y salida 4:00 AM'
+        caption: 'Reserva vie. 8 al mié. 13 ene • Salida vie. 3–5 PM y regreso mié. 4:00 AM'
       },
       {
         src: 'paseos/2027/casa-perro-loco/lugares-anfitriones.jpeg',
@@ -263,9 +375,9 @@ export const INITIAL_PASEOS: Paseo[] = [
     ],
     generalTips: [
       'Cuidado de Ilse (post-láser CO₂): Permanecer dentro de la casa durante el día sin exposición solar; piscina únicamente después de las 5:00 PM y sin sumergirse.',
-      'Traslados sin sol: Salida el viernes 4:00–5:00 PM y regreso el miércoles 4:00 AM para evitar el sol fuerte en carretera.',
+      'Traslados sin sol: Salida el viernes entre 3:00 y 5:00 PM y regreso el miércoles a las 4:00 AM para evitar el sol fuerte en carretera.',
       'Compras en el GAM: Llevar los víveres principales de desayunos y almuerzos desde Santo Domingo en hielera para no depender del horario nocturno de supermercados.',
-      'Cenas nocturnas: Revisar días de cierre (La Fogata cierra lunes; Villa Deevena opera mar–sáb y requiere reserva). Café Playa Negra abre todos los días hasta las 9:00 PM.',
+      'Cenas nocturnas variadas: Cada noche tiene una zona distinta (Junquillal/Playa Negra 8–15 min, Avellanas 25 min, Tamarindo 35–40 min y Flamingo/Potrero/Brasilito 50–60 min). Reservar con tiempo en temporada alta de enero.',
       'Repelente: Indispensable a partir de las 5:00 PM en la terraza/piscina y al salir a cenar.',
       'Mapa offline: Descargar Guanacaste sin conexión en Google Maps antes de salir, especialmente para manejar de noche y de madrugada.'
     ]
