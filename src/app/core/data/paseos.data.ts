@@ -96,7 +96,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'A',
             title: 'La Fogata Bar & Grill (Playa Junquillal)',
             chips: [
-              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: '$$ ~$12–$20/plato', tone: 'price-low' },
               { label: 'Fusión / Parrilla', tone: 'neutral' },
               { label: '8 min', tone: 'time' },
               { label: 'Hasta 11:00 PM', tone: 'price-low' }
@@ -110,7 +110,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'B',
             title: 'Café Playa Negra / Leche de Tigre (Playa Negra)',
             chips: [
-              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: '$$ ~$14–$24/plato', tone: 'price-mid' },
               { label: 'Fusión peruana / Mariscos', tone: 'neutral' },
               { label: '12 min', tone: 'time' },
               { label: 'Todos los días • 9:00 PM', tone: 'price-low' }
@@ -124,7 +124,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'C',
             title: 'Villa Deevena (Playa Negra)',
             chips: [
-              { label: '$$–$$$ Especial', tone: 'price-mid' },
+              { label: '$$$ Caro • ~$25–$45/plato', tone: 'price-mid' },
               { label: 'Cocina francesa / Autor', tone: 'neutral' },
               { label: '12–15 min', tone: 'time' },
               { label: 'Reservar • 5–9 PM', tone: 'price-low' }
@@ -159,7 +159,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'A',
             title: 'Il Rustico (Playa Avellanas)',
             chips: [
-              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: '$$ ~$12–$22/plato', tone: 'price-low' },
               { label: 'Italiano / Pizza', tone: 'neutral' },
               { label: '25 min', tone: 'time' },
               { label: '5:30 – 9:00 PM', tone: 'price-low' }
@@ -173,7 +173,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'B',
             title: 'La Esquina de Avellanas / Fuego Vivo',
             chips: [
-              { label: '$$ Razonable', tone: 'price-mid' },
+              { label: '$$ ~$10–$20/plato', tone: 'price-low' },
               { label: 'Asado / Patio gourmet', tone: 'neutral' },
               { label: '25 min', tone: 'time' },
               { label: 'Todos los días • 9:00 PM', tone: 'price-low' }
@@ -187,7 +187,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'C',
             title: 'Barumis (Playa Avellanas)',
             chips: [
-              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: '$$ ~$10–$18/plato', tone: 'price-low' },
               { label: 'Burgers / Cocteles', tone: 'neutral' },
               { label: '25 min', tone: 'time' },
               { label: 'Jue–Mar • 9:00 PM', tone: 'price-low' }
@@ -223,7 +223,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'A',
             title: 'Pangas Beach Club (Tamarindo)',
             chips: [
-              { label: '$$–$$$ Especial', tone: 'price-mid' },
+              { label: '$$$ Caro • ~$23–$45/plato', tone: 'price-mid' },
               { label: 'Frente al mar / Mariscos', tone: 'neutral' },
               { label: '40 min', tone: 'time' },
               { label: 'Todos los días • 5–9 PM', tone: 'price-low' }
@@ -237,7 +237,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'B',
             title: 'El Mercadito de Tamarindo',
             chips: [
-              { label: '$$ $8–$18', tone: 'price-mid' },
+              { label: '$–$$ ~$8–$18/plato', tone: 'price-low' },
               { label: 'Food court gourmet', tone: 'neutral' },
               { label: '35 min', tone: 'time' },
               { label: 'Abierto lunes', tone: 'price-low' }
@@ -251,7 +251,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'C',
             title: 'Patagonia Argentinian Grill (Tamarindo)',
             chips: [
-              { label: '$$–$$$ Parrilla', tone: 'price-mid' },
+              { label: '$$$ Caro • ~$22–$45/plato', tone: 'price-mid' },
               { label: 'Cortes argentinos / Vinos', tone: 'neutral' },
               { label: '35–40 min', tone: 'time' },
               { label: 'Clásico de Tamarindo', tone: 'price-low' }
@@ -287,7 +287,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'A',
             title: 'Coco Loco (Playa Flamingo)',
             chips: [
-              { label: '$$–$$$ Frente al mar', tone: 'price-mid' },
+              { label: '$$–$$$ ~$15–$35/plato', tone: 'price-mid' },
               { label: 'Mariscos / Cocteles', tone: 'neutral' },
               { label: '55 min', tone: 'time' },
               { label: 'Reservar', tone: 'price-low' }
@@ -301,7 +301,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'B',
             title: 'La Forketta (Playa Potrero / Surfside)',
             chips: [
-              { label: '$$ Moderado', tone: 'price-mid' },
+              { label: '$–$$ ~$11–$20/plato', tone: 'price-low' },
               { label: 'Italiano artesanal', tone: 'neutral' },
               { label: '60 min', tone: 'time' },
               { label: 'Favorito local', tone: 'price-low' }
@@ -315,7 +315,7 @@ export const INITIAL_PASEOS: Paseo[] = [
             letter: 'C',
             title: 'Patagonia del Mar (Playa Brasilito)',
             chips: [
-              { label: '$$–$$$ Especial', tone: 'price-mid' },
+              { label: '$$$ Caro • ~$22–$45/plato', tone: 'price-mid' },
               { label: 'Carnes / Mariscos / Vinos', tone: 'neutral' },
               { label: '50 min', tone: 'time' },
               { label: 'Ambiente tranquilo', tone: 'price-low' }
@@ -352,12 +352,12 @@ export const INITIAL_PASEOS: Paseo[] = [
     checklist: [
       { id: 'c1', text: 'Coordinar con Roger y Cristina llegada nocturna (vie. ~7:30–9:30 PM) y salida 4:00 AM (mié.)' },
       { id: 'c2', text: 'Confirmar el pin exacto de Casa Paraíso y descargar mapa offline de Guanacaste' },
-      { id: 'c3', text: 'Kit post-láser CO₂ de Ilse: gotas, cremas indicadas, lentes UV400 y sombrero para traslados' },
-      { id: 'c4', text: 'Compras de desayunos y almuerzos (Ilse y Jeffry) + hielera lista desde Santo Domingo' },
-      { id: 'c5', text: 'Reservar mesa con anticipación en restaurantes especiales (Villa Deevena, Pangas o Coco Loco)' },
-      { id: 'c6', text: 'Repelente de zancudos para la piscina después de las 5:00 PM y cenas nocturnas' },
-      { id: 'c7', text: 'Entretenimiento bajo techo (libros, tablet/series descargadas, juegos de mesa)' },
-      { id: 'c8', text: 'Colones en efectivo / SINPE Móvil y tarjeta para restaurantes' }
+      { id: 'c3', text: 'Kit post-láser CO₂ de Ilse: crema/ungüento recetado, gotas o lágrimas artificiales sin conservantes, suero fisiológico/agua termal y contacto del médico' },
+      { id: 'c4', text: 'Protección solar para traslados: parasol/cortina para ventana del carro, sombrero de ala ancha, lentes UV400 envolventes (sin roce) y bloqueador mineral (solo si el médico autorizó)' },
+      { id: 'c5', text: 'Higiene facial: fundas de almohada limpias extra (algodón suave o satén) y toalla limpia exclusiva para el rostro' },
+      { id: 'c6', text: 'Compras de desayunos y almuerzos (Ilse y Jeffry) + hielera lista desde Santo Domingo' },
+      { id: 'c7', text: 'Reservar mesa con anticipación en restaurantes especiales (Villa Deevena, Pangas o Coco Loco) y pedir mesa bajo techo lejos de humo/viento' },
+      { id: 'c8', text: 'Repelente de zancudos (aplicar lejos del rostro), entretenimiento bajo techo y efectivo/SINPE/tarjeta' }
     ],
     gallery: [
       {
@@ -374,12 +374,13 @@ export const INITIAL_PASEOS: Paseo[] = [
       }
     ],
     generalTips: [
-      'Cuidado de Ilse (post-láser CO₂): Permanecer dentro de la casa durante el día sin exposición solar; piscina únicamente después de las 5:00 PM y sin sumergirse.',
-      'Traslados sin sol: Salida el viernes entre 3:00 y 5:00 PM y regreso el miércoles a las 4:00 AM para evitar el sol fuerte en carretera.',
-      'Compras en el GAM: Llevar los víveres principales de desayunos y almuerzos desde Santo Domingo en hielera para no depender del horario nocturno de supermercados.',
-      'Cenas nocturnas variadas: Cada noche tiene una zona distinta (Junquillal/Playa Negra 8–15 min, Avellanas 25 min, Tamarindo 35–40 min y Flamingo/Potrero/Brasilito 50–60 min). Reservar con tiempo en temporada alta de enero.',
-      'Repelente: Indispensable a partir de las 5:00 PM en la terraza/piscina y al salir a cenar.',
-      'Mapa offline: Descargar Guanacaste sin conexión en Google Maps antes de salir, especialmente para manejar de noche y de madrugada.'
+      'Sol indirecto y traslados (3–5 PM y 4:00 AM): Los rayos UVA atraviesan vidrios del carro; usar parasol en la ventana de Ilse, lentes UV400 envolventes sin presión y cortinas cerradas en la casa de 9:00 AM a 4:00 PM.',
+      'Polvo, viento y A/C: En carretera y calles de lastre viajar con ventanas cerradas y A/C en recirculación (sin chorro directo a la cara). Usar lágrimas artificiales sin conservantes o agua termal si hay resequedad.',
+      'Calor, vapor y humo: Al cocinar evitar que Ilse reciba vapor caliente, calor del horno o salpicaduras; en restaurantes nocturnos elegir mesa bajo techo, lejos de parrillas/humo y del viento.',
+      'Piscina de agua salada (después de 5:00 PM): Ilse sin sumergirse y evitando cualquier salpicadura (la sal irrita mucho); secar siempre a toquecitos con toalla limpia exclusiva y tener suero fisiológico a mano.',
+      'Higiene y cicatrización: Dormir con cabeza elevada (2 almohadas), cambiar funda de almohada limpia con frecuencia, NO tocar ni arrancar costritas, y aplicar repelente solo en cuerpo/ropa lejos de la cara.',
+      'Cenas nocturnas variadas: Cada noche tiene una zona distinta (Junquillal/Playa Negra 8–15 min, Avellanas 25 min, Tamarindo 35–40 min y Flamingo/Potrero/Brasilito 50–60 min). Reservar con tiempo en temporada alta.',
+      'Respaldo médico: Tener guardado el WhatsApp del médico (consultar si hay dolor creciente, secreción o inflamación que empeora). Hay farmacias completas en Santa Cruz y Tamarindo.'
     ]
   },
   {
