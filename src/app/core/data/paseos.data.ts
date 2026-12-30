@@ -41,7 +41,7 @@ export const INITIAL_PASEOS: Paseo[] = [
       'Piscina (Jeffry): Acceso libre en cualquier momento del día.',
       'Piscina (Ilse): Únicamente después de las 5:00 PM y sin sumergirse (evitar mojar rostro y ojos).',
       'Desayunos y almuerzos: Preparados en Casa Paraíso por Ilse y Jeffry.',
-      'Noche (única salida): Salida opcional después del atardecer para cenar en distintas zonas (8 min hasta 1 h máx).'
+      'Noche (única salida): Salida opcional después del atardecer para cenar en opciones cercanas y a precio justo (8 a 35 min máx).'
     ],
     days: [
       {
@@ -79,35 +79,21 @@ export const INITIAL_PASEOS: Paseo[] = [
         short: 'S9',
         label: 'Sáb. 9 ene',
         badge: 'Día 2 • Sábado 9 de enero',
-        title: 'Descanso + Cena cercana (Junquillal / P. Negra)',
+        title: 'Descanso + Cena en Playa Negra',
         shortPlace: 'Cena: P. Negra',
-        subtitle: 'Día tranquilo en casa • Restaurantes muy cerca (8–15 min)',
+        subtitle: 'Día tranquilo en casa • Opciones cercanas a precio justo (12 min)',
         grad: 'linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%)',
         accent: '#0284C7',
         morningIcon: 'sun',
         morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
         morningText:
           'Mañana libre de piscina para Jeffry mientras Ilse descansa bajo techo sin sol. Desayuno y almuerzo preparados por Ilse y Jeffry. Después de las 5:00 PM, Ilse puede disfrutar la piscina sin sumergirse.',
-        foodLabel: '🌙 Opciones para cenar',
+        foodLabel: '🌙 Opciones para cenar (Playa Negra)',
         foodTime: '6:30 – 8:30 PM',
         foods: [
           {
             id: 'e-d2-fA',
             letter: 'A',
-            title: 'La Fogata Bar & Grill (Playa Junquillal)',
-            chips: [
-              { label: '$$ ~$12–$20/plato', tone: 'price-low' },
-              { label: 'Fusión / Parrilla', tone: 'neutral' },
-              { label: '8 min', tone: 'time' },
-              { label: 'Hasta 11:00 PM', tone: 'price-low' }
-            ],
-            desc: 'Restaurante familiar muy bien reseñado a pocos minutos de la casa: cocina tica con toques colombianos y peruanos, parrilla y mariscos en ambiente cálido y relajado.',
-            mapsUrl: mapsQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica'),
-            wazeUrl: wazeQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica')
-          },
-          {
-            id: 'e-d2-fB',
-            letter: 'B',
             title: 'Café Playa Negra / Leche de Tigre (Playa Negra)',
             chips: [
               { label: '$$ ~$14–$24/plato', tone: 'price-mid' },
@@ -120,22 +106,36 @@ export const INITIAL_PASEOS: Paseo[] = [
             wazeUrl: wazeQuery('Cafe Playa Negra Leche de Tigre Playa Negra Guanacaste Costa Rica')
           },
           {
+            id: 'e-d2-fB',
+            letter: 'B',
+            title: 'Pizzería Kon-Tiki / La Vida Buena (Playa Negra)',
+            chips: [
+              { label: '$–$$ ~$10–$18/plato', tone: 'price-low' },
+              { label: 'Pizza a la leña', tone: 'neutral' },
+              { label: '12 min', tone: 'time' },
+              { label: 'Ambiente casual', tone: 'price-low' }
+            ],
+            desc: 'Clásico rústico de Playa Negra con horno de barro: pizzas delgadas a la leña con ingredientes frescos, ensaladas y sangría a precios razonables.',
+            mapsUrl: mapsQuery('La Vida Buena Pizzeria Playa Negra Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('La Vida Buena Pizzeria Playa Negra Guanacaste Costa Rica')
+          },
+          {
             id: 'e-d2-fC',
             letter: 'C',
-            title: 'Villa Deevena (Playa Negra)',
+            title: 'Restaurante Latino (Playa Negra)',
             chips: [
-              { label: '$$$ Caro • ~$25–$45/plato', tone: 'price-mid' },
-              { label: 'Cocina francesa / Autor', tone: 'neutral' },
-              { label: '12–15 min', tone: 'time' },
-              { label: 'Reservar • 5–9 PM', tone: 'price-low' }
+              { label: '$–$$ ~$8–$16/plato', tone: 'price-low' },
+              { label: 'Mariscos / 3 B', tone: 'neutral' },
+              { label: '12 min', tone: 'time' },
+              { label: 'Precio local', tone: 'price-low' }
             ],
-            desc: 'Experiencia gastronómica íntima y especial en pareja: chef francés, pesca local fresca y cocina de autor. Abre mar–sáb; reservar al +506 2653 2328.',
-            mapsUrl: mapsQuery('Villa Deevena Playa Negra Guanacaste Costa Rica'),
-            wazeUrl: wazeQuery('Villa Deevena Playa Negra Guanacaste Costa Rica')
+            desc: 'Muy querido por locales por su relación calidad/precio: arroz con camarones, pescado a la plancha y pargo entero sin precios turísticos inflados.',
+            mapsUrl: mapsQuery('Restaurante Latino Playa Negra Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Restaurante Latino Playa Negra Guanacaste Costa Rica')
           }
         ],
         beaches: [],
-        night: 'Regreso corto a Casa Paraíso (~8–15 min) y noche tranquila.'
+        night: 'Regreso corto a Casa Paraíso (~12 min) y noche tranquila.'
       },
       {
         id: 'd3',
@@ -205,36 +205,22 @@ export const INITIAL_PASEOS: Paseo[] = [
         short: 'L11',
         label: 'Lun. 11 ene',
         badge: 'Día 4 • Lunes 11 de enero',
-        title: 'Lunes en casa + Cena en Tamarindo',
+        title: 'Lunes en casa + Cena en Tamarindo / Villarreal',
         shortPlace: 'Cena: Tamarindo',
-        subtitle: 'Ritmo lento bajo techo • Gran oferta nocturna abierta lunes (~35–40 min)',
+        subtitle: 'Opciones accesibles y abiertas lunes (~30–35 min)',
         grad: 'linear-gradient(135deg, #14B8A6 0%, #0284C7 100%)',
         accent: '#0D9488',
         morningIcon: 'sun',
         morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
         morningText:
           'Desayuno y almuerzo caseros preparados por Ilse y Jeffry. Piscina libre todo el día para Jeffry; Ilse dentro de la casa sin sol y piscina después de las 5:00 PM sin sumergirse.',
-        tip: 'Los lunes muchos locales pequeños de pueblos cercanos cierran; Tamarindo es ideal ese día porque casi todos los restaurantes operan con normalidad en la noche.',
-        foodLabel: '🌙 Opciones para cenar (Tamarindo)',
+        tip: 'Los lunes muchos locales pequeños cierran; estas 3 opciones en Villarreal y Tamarindo operan con normalidad los lunes y tienen precios muy justos.',
+        foodLabel: '🌙 Opciones para cenar (Villarreal / Tamarindo)',
         foodTime: '6:30 – 8:30 PM',
         foods: [
           {
             id: 'e-d4-fA',
             letter: 'A',
-            title: 'Pangas Beach Club (Tamarindo)',
-            chips: [
-              { label: '$$$ Caro • ~$23–$45/plato', tone: 'price-mid' },
-              { label: 'Frente al mar / Mariscos', tone: 'neutral' },
-              { label: '40 min', tone: 'time' },
-              { label: 'Todos los días • 5–9 PM', tone: 'price-low' }
-            ],
-            desc: 'Icónico restaurante frente al mar junto al estero de Tamarindo; ambiente elegante y relajado con mariscos frescos, carnes y excelentes cocteles. Conviene reservar.',
-            mapsUrl: mapsQuery('Pangas Beach Club Tamarindo Guanacaste Costa Rica'),
-            wazeUrl: wazeQuery('Pangas Beach Club Tamarindo Guanacaste Costa Rica')
-          },
-          {
-            id: 'e-d4-fB',
-            letter: 'B',
             title: 'El Mercadito de Tamarindo',
             chips: [
               { label: '$–$$ ~$8–$18/plato', tone: 'price-low' },
@@ -242,91 +228,105 @@ export const INITIAL_PASEOS: Paseo[] = [
               { label: '35 min', tone: 'time' },
               { label: 'Abierto lunes', tone: 'price-low' }
             ],
-            desc: 'Mercado gastronómico al aire libre con ambiente nocturno muy agradable: tacos, poke, pizza a la leña, burgers, arepas y barra de bebidas para elegir sin complicaciones.',
+            desc: 'Mercado gastronómico al aire libre con ambiente nocturno muy agradable: tacos, poke, pizza a la leña, burgers, arepas y barra de bebidas sin precios inflados.',
             mapsUrl: mapsQuery('El Mercadito de Tamarindo Guanacaste Costa Rica'),
             wazeUrl: wazeQuery('El Mercadito de Tamarindo Guanacaste Costa Rica')
           },
           {
+            id: 'e-d4-fB',
+            letter: 'B',
+            title: 'Little Lucha Taquería (Tamarindo)',
+            chips: [
+              { label: '$ ~$8–$14/persona', tone: 'price-low' },
+              { label: 'Tacos / Burritos', tone: 'neutral' },
+              { label: '35 min', tone: 'time' },
+              { label: 'Abierto lunes', tone: 'price-low' }
+            ],
+            desc: 'Taquería casual súper bien reseñada en Tamarindo: tacos mexicanos (~$4 c/u), burritos, quesadillas y guacamole fresco a precio accesible.',
+            mapsUrl: mapsQuery('Little Lucha Taqueria Tamarindo Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Little Lucha Taqueria Tamarindo Guanacaste Costa Rica')
+          },
+          {
             id: 'e-d4-fC',
             letter: 'C',
-            title: 'Patagonia Argentinian Grill (Tamarindo)',
+            title: 'Soda y Marisquería Marcela (Villarreal)',
             chips: [
-              { label: '$$$ Caro • ~$22–$45/plato', tone: 'price-mid' },
-              { label: 'Cortes argentinos / Vinos', tone: 'neutral' },
-              { label: '35–40 min', tone: 'time' },
-              { label: 'Clásico de Tamarindo', tone: 'price-low' }
+              { label: '$ ~$7–$14/plato', tone: 'price-low' },
+              { label: 'Típico / Mariscos', tone: 'neutral' },
+              { label: '30 min', tone: 'time' },
+              { label: 'Hasta 10:00 PM', tone: 'price-low' }
             ],
-            desc: 'Uno de los restaurantes más tradicionales de Tamarindo para cenar: cortes argentinos a la parrilla, pastas caseras, mariscos y una excelente selección de vinos.',
-            mapsUrl: mapsQuery('Patagonia Argentinian Grill and Restaurant Tamarindo Costa Rica'),
-            wazeUrl: wazeQuery('Patagonia Argentinian Grill and Restaurant Tamarindo Costa Rica')
+            desc: 'Clásico local en Villarreal sin precios turísticos: casados generosos, arroces con mariscos y pescado fresco; abierto hasta las 10:00 PM incluso lunes.',
+            mapsUrl: mapsQuery('Soda y Marisqueria Marcela Villarreal Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Soda y Marisqueria Marcela Villarreal Guanacaste Costa Rica')
           }
         ],
         beaches: [],
-        night: 'Regreso a Casa Paraíso (~35–40 min) y descanso.'
+        night: 'Regreso a Casa Paraíso (~30–35 min) y descanso.'
       },
       {
         id: 'd5',
         short: 'M12',
         label: 'Mar. 12 ene',
         badge: 'Día 5 • Martes 12 de enero',
-        title: 'Último día + Cena en Flamingo / Potrero',
-        shortPlace: 'Cena: Flamingo',
-        subtitle: 'Cierre especial en Costa Norte (~50–60 min por asfalto) y maletas listas',
+        title: 'Último día + Cena muy cerca (Junquillal)',
+        shortPlace: 'Cena: Junquillal',
+        subtitle: 'Cierre a 8–15 min de la casa para regresar temprano y dormir bien',
         grad: 'linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)',
         accent: '#D97706',
         morningIcon: 'sun',
-        morningTitle: 'Día en Casa Paraíso (6:00 AM – 5:30 PM)',
+        morningTitle: 'Día en Casa Paraíso (6:00 AM – 6:00 PM)',
         morningText:
-          'Último día completo en la casa: desayuno y almuerzo preparados por Ilse y Jeffry, piscina libre para Jeffry y último baño después de las 5:00 PM para Ilse sin sumergirse. Dejar gran parte del equipaje adelantado antes de salir a cenar.',
-        tip: 'Trayecto de 50–60 min por carretera asfaltada. Regresar a buena hora para dormir bien antes de salir a las 4:00 AM.',
-        foodLabel: '🌙 Cena de despedida (Costa Norte)',
+          'Último día completo en la casa: desayuno y almuerzo preparados por Ilse y Jeffry, piscina libre para Jeffry y último baño después de las 5:00 PM para Ilse sin sumergirse. Dejar maletas adelantadas antes de salir.',
+        tip: 'Ideal cenar muy cerca (8–15 min) para no trasnochar ni manejar lejos la noche antes de salir a las 4:00 AM.',
+        foodLabel: '🌙 Cena de despedida (Junquillal / 27 de Abril)',
         foodTime: '6:30 – 8:30 PM',
         foods: [
           {
             id: 'e-d5-fA',
             letter: 'A',
-            title: 'Coco Loco (Playa Flamingo)',
+            title: 'La Fogata Bar & Grill (Playa Junquillal)',
             chips: [
-              { label: '$$–$$$ ~$15–$35/plato', tone: 'price-mid' },
-              { label: 'Mariscos / Cocteles', tone: 'neutral' },
-              { label: '55 min', tone: 'time' },
-              { label: 'Reservar', tone: 'price-low' }
+              { label: '$$ ~$12–$20/plato', tone: 'price-low' },
+              { label: 'Fusión / Parrilla', tone: 'neutral' },
+              { label: '8 min', tone: 'time' },
+              { label: 'Mar–Dom • 10:00 PM', tone: 'price-low' }
             ],
-            desc: 'Clásico sobre la arena de Playa Flamingo: mariscos frescos, pescado entero, ceviches y coctelería tropical en un ambiente nocturno inolvidable junto al mar.',
-            mapsUrl: mapsQuery('Coco Loco Playa Flamingo Guanacaste Costa Rica'),
-            wazeUrl: wazeQuery('Coco Loco Playa Flamingo Guanacaste Costa Rica')
+            desc: 'Restaurante familiar muy bien reseñado a pocos minutos de la casa: cocina tica con toques colombianos y peruanos, parrilla y mariscos en ambiente cálido.',
+            mapsUrl: mapsQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('La Fogata Bar and Grill Playa Junquillal Guanacaste Costa Rica')
           },
           {
             id: 'e-d5-fB',
             letter: 'B',
-            title: 'La Forketta (Playa Potrero / Surfside)',
+            title: 'Guacamaya Lodge Restaurant (Playa Junquillal)',
             chips: [
-              { label: '$–$$ ~$11–$20/plato', tone: 'price-low' },
-              { label: 'Italiano artesanal', tone: 'neutral' },
-              { label: '60 min', tone: 'time' },
-              { label: 'Favorito local', tone: 'price-low' }
+              { label: '$$ ~$14–$22/plato', tone: 'price-mid' },
+              { label: 'Tico / Internacional', tone: 'neutral' },
+              { label: '8–10 min', tone: 'time' },
+              { label: 'Jardín tranquilo', tone: 'price-low' }
             ],
-            desc: 'Restaurante italiano muy querido en Potrero: pastas frescas hechas a mano, pizzas a la leña y una excelente cava de vinos en ambiente cálido y relajado.',
-            mapsUrl: mapsQuery('La Forketta Playa Potrero Guanacaste Costa Rica'),
-            wazeUrl: wazeQuery('La Forketta Playa Potrero Guanacaste Costa Rica')
+            desc: 'Ambiente íntimo y silencioso rodeado de jardín tropical: cocina costarricense e internacional con toques suizos; excelente cierre de viaje sin pagar precios exagerados.',
+            mapsUrl: mapsQuery('Guacamaya Lodge Playa Junquillal Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Guacamaya Lodge Playa Junquillal Guanacaste Costa Rica')
           },
           {
             id: 'e-d5-fC',
             letter: 'C',
-            title: 'Patagonia del Mar (Playa Brasilito)',
+            title: 'Grill Alvarito Q Tuanis (27 de Abril)',
             chips: [
-              { label: '$$$ Caro • ~$22–$45/plato', tone: 'price-mid' },
-              { label: 'Carnes / Mariscos / Vinos', tone: 'neutral' },
-              { label: '50 min', tone: 'time' },
-              { label: 'Ambiente tranquilo', tone: 'price-low' }
+              { label: '$–$$ ~$8–$15/plato', tone: 'price-low' },
+              { label: 'Grill típico', tone: 'neutral' },
+              { label: '15 min', tone: 'time' },
+              { label: 'Sabor casero', tone: 'price-low' }
             ],
-            desc: 'Fusión de cortes a la parrilla y mariscos frescos en Brasilito con carta de vinos muy cuidada; excelente cierre de viaje sin entrar hasta Potrero.',
-            mapsUrl: mapsQuery('Patagonia del Mar Playa Brasilito Guanacaste Costa Rica'),
-            wazeUrl: wazeQuery('Patagonia del Mar Playa Brasilito Guanacaste Costa Rica')
+            desc: 'Bar-restaurante típico guanacasteco muy valorado por porciones generosas, carnes a la parrilla y precios justos (alternativa cercana: Pizzería Tatanka en Junquillal a 8 min).',
+            mapsUrl: mapsQuery('Grill Alvarito Q Tuanis 27 de Abril Guanacaste Costa Rica'),
+            wazeUrl: wazeQuery('Grill Alvarito Q Tuanis 27 de Abril Guanacaste Costa Rica')
           }
         ],
         beaches: [],
-        night: 'Dejar maletas, hielera y café listos para salir temprano a las 4:00 AM.'
+        night: 'Regreso rápido (8–15 min), dejar maletas, hielera y café listos para salir a las 4:00 AM.'
       },
       {
         id: 'd6',
@@ -356,7 +356,7 @@ export const INITIAL_PASEOS: Paseo[] = [
       { id: 'c4', text: 'Protección solar para traslados: parasol/cortina para ventana del carro, sombrero de ala ancha, lentes UV400 envolventes (sin roce) y bloqueador mineral (solo si el médico autorizó)' },
       { id: 'c5', text: 'Higiene facial: fundas de almohada limpias extra (algodón suave o satén) y toalla limpia exclusiva para el rostro' },
       { id: 'c6', text: 'Compras de desayunos y almuerzos (Ilse y Jeffry) + hielera lista desde Santo Domingo' },
-      { id: 'c7', text: 'Reservar mesa con anticipación en restaurantes especiales (Villa Deevena, Pangas o Coco Loco) y pedir mesa bajo techo lejos de humo/viento' },
+      { id: 'c7', text: 'Si van a cenar en temporada alta, confirmar horario por WhatsApp y pedir mesa bajo techo lejos de humo/viento' },
       { id: 'c8', text: 'Repelente de zancudos (aplicar lejos del rostro), entretenimiento bajo techo y efectivo/SINPE/tarjeta' }
     ],
     gallery: [
@@ -379,7 +379,7 @@ export const INITIAL_PASEOS: Paseo[] = [
       'Calor, vapor y humo: Al cocinar evitar que Ilse reciba vapor caliente, calor del horno o salpicaduras; en restaurantes nocturnos elegir mesa bajo techo, lejos de parrillas/humo y del viento.',
       'Piscina de agua salada (después de 5:00 PM): Ilse sin sumergirse y evitando cualquier salpicadura (la sal irrita mucho); secar siempre a toquecitos con toalla limpia exclusiva y tener suero fisiológico a mano.',
       'Higiene y cicatrización: Dormir con cabeza elevada (2 almohadas), cambiar funda de almohada limpia con frecuencia, NO tocar ni arrancar costritas, y aplicar repelente solo en cuerpo/ropa lejos de la cara.',
-      'Cenas nocturnas variadas: Cada noche tiene una zona distinta (Junquillal/Playa Negra 8–15 min, Avellanas 25 min, Tamarindo 35–40 min y Flamingo/Potrero/Brasilito 50–60 min). Reservar con tiempo en temporada alta.',
+      'Cenas nocturnas cercanas y a precio justo: Todas quedan entre 8 y 35 min máx (Playa Negra 12 min, Avellanas 25 min, Villarreal/Tamarindo 30–35 min y Junquillal/27 de Abril 8–15 min), en rango de $7 a $24 por plato.',
       'Respaldo médico: Tener guardado el WhatsApp del médico (consultar si hay dolor creciente, secreción o inflamación que empeora). Hay farmacias completas en Santa Cruz y Tamarindo.'
     ]
   },
